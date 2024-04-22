@@ -1,4 +1,4 @@
 # vejaPedroIIBootstrap
 
 
-Projeto desenvolvido por diego, bruno e messias
+Projeto desenvolvido por Diego de Araújo, Messias Alves, Bruno Brito, Antonio Igor, Matheus, Daniel e Vitor.
