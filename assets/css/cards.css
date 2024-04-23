@@ -107,5 +107,6 @@ footer {
 
 /* Animação Hover */
 .card:hover {
+  color: #0b5749;
   transform: scale3d(1.1, 1.1, 1);
 }
