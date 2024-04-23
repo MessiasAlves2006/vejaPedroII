@@ -4,6 +4,10 @@
   margin: 5px 0 0 20px;
 }
 
+footer {
+  background-color: #118671;
+}
+
 .container {
   width: 100%;
   display: flex;
