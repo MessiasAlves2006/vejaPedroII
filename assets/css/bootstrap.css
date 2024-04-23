@@ -2248,6 +2248,7 @@ textarea.form-control-lg {
   min-height: 1.5rem;
   padding-left: 1.5em;
   margin-bottom: 0.125rem;
+  margin-left: 0.9rem;
 }
 .form-check .form-check-input {
   float: left;
@@ -2467,6 +2468,7 @@ textarea.form-control-lg {
 .form-floating > .form-select {
   height: calc(3.5rem + 2px);
   line-height: 1.25;
+  margin-top: 1rem;
 }
 .form-floating > label {
   position: absolute;
@@ -7756,6 +7758,11 @@ textarea.form-control-lg {
 
 .ms-5 {
   margin-left: 3rem !important;
+}
+
+.ms-6 {
+  margin-left: 9rem !important;
+  margin-top: 0.5rem;
 }
 
 .ms-auto {
