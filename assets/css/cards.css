@@ -1,13 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
-
-.brand {
-  margin: 5px 0 0 20px;
-}
-
-footer {
-  background-color: #118671;
-}
-
 .container {
   width: 100%;
   display: flex;
@@ -107,6 +98,5 @@ footer {
 
 /* Animação Hover */
 .card:hover {
-  color: #0b5749;
   transform: scale3d(1.1, 1.1, 1);
 }

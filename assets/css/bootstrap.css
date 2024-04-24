@@ -115,6 +115,11 @@ hr {
   opacity: 0.25;
 }
 
+.categoria-explorer {
+  margin: 20px 0 0 20px;
+  
+}
+
 h6, .h6, h5, .h5, h4, .h4, h3, .h3, h2, .h2, h1, .h1 {
   margin-top: 0;
   margin-bottom: 0.5rem;
@@ -6199,6 +6204,15 @@ textarea.form-control-lg {
     background-color: transparent !important;
   }
 }
+
+.brand {
+  margin: 5px 0 0 20px;
+}
+
+footer {
+  background-color: #118671;
+}
+
 
 @media (max-width: 767.98px) {
   .offcanvas-md {
