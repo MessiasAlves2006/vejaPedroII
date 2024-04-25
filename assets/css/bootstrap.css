@@ -5856,6 +5856,20 @@ textarea.form-control-lg {
   content: "";
 }
 
+.carousel-ponto {
+  position: relative;
+  width: 80%;
+  height: 25rem;
+  overflow: hidden;
+  margin: 20px auto 0 auto;
+  
+}
+.carousel-ponto::after {
+  display: block;
+  clear: both;
+  content: "";
+}
+
 .carousel-item {
   position: relative;
   display: none;
