@@ -4406,11 +4406,21 @@ textarea.form-control-lg {
   --bs-accordion-active-bg: #e7f1ff;
 }
 
+.accordion-item {
+  width: 80%;
+  margin: auto;
+}
+
+.m-left-50 {
+  margin: 3% 0 3% 35%;
+}
+
 .accordion-button {
   position: relative;
   display: flex;
   align-items: center;
   width: 100%;
+  margin: auto;
   padding: var(--bs-accordion-btn-padding-y) var(--bs-accordion-btn-padding-x);
   font-size: 1rem;
   color: var(--bs-accordion-btn-color);
@@ -5858,8 +5868,8 @@ textarea.form-control-lg {
 
 .carousel-ponto {
   position: relative;
-  width: 80%;
-  height: 25rem;
+  width: 90%;
+  height: 32rem;
   overflow: hidden;
   margin: 20px auto 0 auto;
   
