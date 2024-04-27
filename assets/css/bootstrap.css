@@ -120,6 +120,10 @@ hr {
   
 }
 
+.marginx {
+  margin: 10px 10px 10px 10px;
+}
+
 .lupa {
   margin: 6px 2px;
 }
