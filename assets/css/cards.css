@@ -37,7 +37,7 @@
 
 /* Card Body */
 .card-body {
-  height: 170px;
+  height: 220px;
   padding: 15px;
   text-align: center;
   font-family: "Poppins", sans-serif;
@@ -50,18 +50,19 @@
 
 .card-titulo {
   font-size: 32px;
-  margin: 15px 0;
+  white-space: normal;
+  margin: auto;
 }
 
 .card-texto {
   font-size: 12px;
   width: 250px;
-  margin: 0 auto;
+  margin: 1rem 0 0 1rem;
+  white-space: normal;
 }
 
 /* Card Footer */
 .card-footer {
-  margin-top: 20px;
   text-align: center;
   background-color: #000;
 }
@@ -76,55 +77,23 @@
 }
 
 /* Cores Cards */
-.card-1 .card-footer {
+.card .card-footer {
   background-color: #118671;
 }
 
-.card-1 .card-local {
-  color: #118671;
-}
-
-.card-2 .card-footer {
-  background-color: #118671;
-}
-
-.card-2 .card-local {
-  color: #118671;
-}
-
-.card-3 .card-footer {
-  background-color: #118671;
-}
-
-.card-3 .card-local {
-  color: #118671;
-}
-
-.card-4 .card-footer {
-  background-color: #118671;
-}
-
-.card-4 .card-local {
-  color: #118671;
-}
-
-.card-5 .card-footer {
-  background-color: #118671;
-}
-
-.card-5 .card-local {
-  color: #118671;
-}
-
-.card-6 .card-footer {
-  background-color: #118671;
-}
-
-.card-6 .card-local {
+.card .card-local {
   color: #118671;
 }
 
 /* Animação Hover */
 .card:hover {
   transform: scale3d(1.1, 1.1, 1);
+}
+
+.card-control-prev-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z'/%3e%3c/svg%3e");
+}
+
+.card-control-next-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
 }
