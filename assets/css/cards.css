@@ -1,13 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
 .container {
-  width: 100%;
   display: flex;
-  justify-content: space-evenly;
-  flex-wrap: wrap;
+  overflow-x: scroll; /* Ativa a barra de rolagem horizontal */
+  white-space: nowrap; /* Impede que o conteúdo quebre em várias linhas */
+
 }
 
 /* Card */
 .card {
+  flex: 0 0 auto; /* Não permite que os cartões sejam achatados */
   width: 300px;
   height: 460px;
   margin: 25px;
@@ -16,6 +18,8 @@
   overflow: hidden;
   box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.7);
   transition: 0.3s;
+  margin-right: 16px; /* Espaço entre os cartões */
+  scroll-snap-align: start;
 }
 
 /* Card Header*/
@@ -93,6 +97,30 @@
 }
 
 .card-3 .card-local {
+  color: #118671;
+}
+
+.card-4 .card-footer {
+  background-color: #118671;
+}
+
+.card-4 .card-local {
+  color: #118671;
+}
+
+.card-5 .card-footer {
+  background-color: #118671;
+}
+
+.card-5 .card-local {
+  color: #118671;
+}
+
+.card-6 .card-footer {
+  background-color: #118671;
+}
+
+.card-6 .card-local {
   color: #118671;
 }
 
