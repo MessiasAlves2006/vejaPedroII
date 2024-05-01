@@ -82,7 +82,9 @@
         <span class="visually-hidden">Next</span>
       </button>
     </div>
-    <div class="container">
+    <div class="container-wrapper">
+      <div class="container" id="cardContainer">
+        <!-- Seus cartões aqui -->
         <!-- Card 1 -->
         <div class="card">
           <!-- card-header -->
@@ -247,13 +249,11 @@
     </div>
     <!-- Card 6 -->
     <!-- Link Tutorial: https://youtu.be/UEm65E2_Y2Q -->
+      </div>
+      <button class="button-prev" onclick="scrollContainer(-1)">❮</button>
+      <button class="button-next" onclick="scrollContainer(1)">❯</button>
     </div>
-    <button>
-      <span class="card-control-prev-icon"></span>
-    </button>
-    <button>
-      <span class="card-control-next-icon"></span>
-    </button>
+    
     <footer class="py-3 my-4">
       <ul class="nav justify-content-center border-bottom pb-3 mb-3">
         <li class="nav-item"><a href="index.html" class="nav-link px-2 text-body-secondary">Início</a></li>
@@ -265,5 +265,13 @@
     </footer>
 </body>
 <script src="assets/js/bootstrap.bundle.min.js"></script>
+<script>
+  function scrollContainer(direction) {
+  var container = document.getElementById('cardContainer');
+  var scrollAmount = 332; // Largura do cartão + margem
+  container.scrollLeft += scrollAmount * direction;
+}
+
+
 </script>
 </html>
