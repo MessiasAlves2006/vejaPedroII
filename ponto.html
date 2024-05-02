@@ -8,118 +8,125 @@
     <title>Pagina Ponto</title>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary" style="background-color: #118671;">
-        <div class="container-fluid">
-          <a class="navbar-brand" href="index.html"><img src="assets/img/vejapedroii-logo-branca.png" alt=""></a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0 nav-underline">
-              <li class="nav-item">
-                <a class="nav-link" aria-current="page" href="index.html">Início</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="explore.html">Explore</a>
-              </li>
-              <li class="nav-item">
-                <a href="guias.html" class="nav-link">Guias</a>
-              </li>
-            </ul>
-            <form class="d-flex" role="search">
-              <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-              <button class="btn btn-outline-success" type="submit">
-                <span class="material-symbols-outlined lupa">
-                search
-                </span>
-              </button>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary" style="background-color: #118671;">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html"><img src="assets/img/vejapedroii-logo-branca.png" alt=""></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 nav-underline">
+            <li class="nav-item">
+              <a class="nav-link" aria-current="page" href="index.html">Início</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="explore.html">Explore</a>
+            </li>
+            <li class="nav-item">
+              <a href="guias.html" class="nav-link">Guias</a>
+            </li>
+          </ul>
+          <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+            <button class="btn btn-outline-success" type="submit">
+              <span class="material-symbols-outlined lupa">
+              search
+              </span>
+            </button>
+          </form>
+          <nav class="navbar bg-body-tertiary">
+            <form class="container-fluid justify-content-start">
+              <a href="login.html"><button class="btn btn-outline-success me-2 btn-sm" type="button">Entra</button></a>
+              <a href="cadastre-se.html"><button class="btn btn-outline-success me-2" type="button" href="cadastre-se.html">Cadastre-se</button></a>
             </form>
-            <nav class="navbar bg-body-tertiary">
-              <form class="container-fluid justify-content-start">
-                <a href="login.html"><button class="btn btn-outline-success me-2 btn-sm" type="button">Entra</button></a>
-                <a href="cadastre-se.html"><button class="btn btn-outline-success me-2" type="button" href="cadastre-se.html">Cadastre-se</button></a>
-              </form>
+          </nav>
+        </div>
+      </div>
+  </nav>
+  <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active" data-bs-interval="5000">
+          <img src="assets/img/gritador.jpg" class="d-block w-100" alt="...">
+        </div>
+        <div class="carousel-item" data-bs-interval="3000">
+          <img src="assets/img/urubu.jpg" class="d-block w-100" alt="...">
+        </div>
+        <div class="carousel-item" data-bs-interval="3000">
+          <img src="assets/img/cachu.jpg" class="d-block w-100" alt="...">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+  </div>
+  <br>
+  <h1 class="titulo-ponto">Praça da Matriz:</h1>
+  <div class="container-ponto">
+    <div class="row">
+      <div class="col-4 nav-ponto">
+        <nav id="navbar-example3" class="h-100 flex-column align-items-stretch pe-4 border-end">
+          <nav class="nav nav-pills flex-column">
+            <a class="nav-link-ponto" href="#item-1">Item 1</a>
+            <nav class="nav nav-pills flex-column">
+              <a class="nav-link-ponto ms-3 my-1" href="#item-1-1">Item 1-1</a>
+              <a class="nav-link-ponto ms-3 my-1" href="#item-1-2">Item 1-2</a>
             </nav>
-          </div>
-        </div>
-    </nav>
-    <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-ponto">
-          <div class="carousel-item active" data-bs-interval="5000">
-            <img src="assets/img/gritador.jpg" class="d-block w-100" alt="...">
-          </div>
-          <div class="carousel-item" data-bs-interval="3000">
-            <img src="assets/img/urubu.jpg" class="d-block w-100" alt="...">
-          </div>
-          <div class="carousel-item" data-bs-interval="3000">
-            <img src="assets/img/cachu.jpg" class="d-block w-100" alt="...">
-          </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Next</span>
-        </button>
+            <a class="nav-link-ponto" href="#item-2">Item 2</a>
+            <a class="nav-link-ponto" href="#item-3">Item 3</a>
+          </nav>
+        </nav>
       </div>
-      <h1 class="m-left-50">Praça da Matriz:</h1>
-      <div class="accordion" id="accordionExample">
-        <div class="accordion-item">
-          <h2 class="accordion-header">
-            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-              Descrição
-            </button>
-          </h2>
-          <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
-            <div class="accordion-body">
-                "Veja a Praça da Matriz!
-                Criada nos primórdios da cidade, é um dos marcos mais importantes da história de Pedro II. Geralmente, é o ponto focal da cidade.
-                
-                Caminhar por esse local é uma verdadeira viagem no tempo, onde você se encontra cercado por construções históricas e religiosas.
-                
-                Capture momentos inesquecíveis enquanto admira manifestações culturais, políticas e religiosas. Não deixe de frequentar a Praça da Matriz em sua próxima visita!"
-            </div>
+    
+      <div class="col-8">
+        <div class="scrollspy-example-2" id="pontoContainer">
+          <div id="item-1">
+            <h4>Item 1</h4>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Iure natus aspernatur facilis earum quia dicta ipsa. Maiores, optio? Rem culpa architecto aperiam non esse temporibus debitis nesciunt omnis recusandae ad. Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum harum omnis quis porro asperiores laborum, fugit provident adipisci maxime nostrum velit rerum suscipit repudiandae, consectetur officia sed magni totam aliquid.</p>
           </div>
-        </div>
-        <div class="accordion-item">
-          <h2 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-              Accordion Item #2
-            </button>
-          </h2>
-          <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-            <div class="accordion-body">
-              <strong>This is the second item's accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
-            </div>
+          <div id="item-1-1">
+            <h5>Item 1-1</h5>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quos quibusdam odio tempora quam libero. Amet, repellendus esse nulla sequi eos rerum quod expedita magni molestiae, nam sunt iure quo possimus! Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic quis suscipit voluptatem eligendi numquam! Quibusdam modi iste laborum! Nemo sequi asperiores commodi porro recusandae voluptatibus est magni qui voluptatem ipsum!</p>
           </div>
-        </div>
-        <div class="accordion-item">
-          <h2 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-              Accordion Item #3
-            </button>
-          </h2>
-          <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-            <div class="accordion-body">
-              <strong>This is the third item's accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
-            </div>
+          <div id="item-1-2">
+            <h5>Item 1-2</h5>
+            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Excepturi ratione, praesentium odio vel totam rerum soluta maiores perspiciatis a assumenda iste odit nemo provident ea mollitia obcaecati? Sed, eos at? Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsam ad voluptas natus, maxime odit eligendi dolores facere molestias quia magni reprehenderit, quam atque, nam sint velit delectus sed recusandae vel.</p>
           </div>
+          <div id="item-2">
+            <h4>Item 2</h4>
+            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ipsum iusto vero praesentium, voluptatibus quo delectus ipsam! Asperiores, laboriosam, labore explicabo culpa ut quis repellendus molestias quam at tempore laudantium esse. Lorem ipsum dolor sit, amet consectetur adipisicing elit. Similique asperiores commodi impedit enim corporis numquam voluptate eveniet quis unde? Voluptatibus obcaecati provident eum eius unde rerum molestias, soluta dolore magni.
+            </p>
+          </div>
+          <div id="item-3">
+            <h4>Item 3</h4>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure, laudantium iusto incidunt facere veniam molestiae eum dignissimos in alias debitis saepe vel ipsum, eligendi nisi tenetur ab expedita accusantium ratione.</p>
         </div>
       </div>
-      <footer class="py-3 my-4">
-        <ul class="nav justify-content-center border-bottom pb-3 mb-3">
-          <li class="nav-item"><a href="index.html" class="nav-link px-2 text-body-secondary">Início</a></li>
-          <li class="nav-item"><a href="explore.html" class="nav-link px-2 text-body-secondary">Explore</a>
-          </li>
-          <li class="nav-item">
-            <a href="guias.html" class="nav-link px-2 text-body-secondary">Guias</a>
-          </li>
-          <a class="brand" href="https://www.instagram.com/vejapedroii?igsh=MWJkZTl0YzZjY3E3aA==" target="_blank"><img src="assets/img/Instagram_icon-icons.com_66804.png" alt=""></a>
-        </ul>
-        <p class="text-center text-body-secondary">© 2024 VejaPedroII</p>
-      </footer>
+    </div>
+  </div>
+  <footer class="py-3 my-4">
+    <ul class="nav justify-content-center border-bottom pb-3 mb-3">
+      <li class="nav-item"><a href="index.html" class="nav-link px-2 text-body-secondary">Início</a></li>
+      <li class="nav-item"><a href="explore.html" class="nav-link px-2 text-body-secondary">Explore</a>
+      </li>
+      <li class="nav-item">
+        <a href="guias.html" class="nav-link px-2 text-body-secondary">Guias</a>
+      </li>
+      <a class="brand" href="https://www.instagram.com/vejapedroii?igsh=MWJkZTl0YzZjY3E3aA==" target="_blank"><img src="assets/img/Instagram_icon-icons.com_66804.png" alt=""></a>
+    </ul>
+    <p class="text-center text-body-secondary">© 2024 VejaPedroII</p>
+  </footer>
 </body>
 <script src="assets/js/bootstrap.bundle.min.js"></script>
-</h
+<script>
+  function scrollContainer(direction) {
+  var container = document.getElementById('pontoContainer');
+  var scrollAmount = 325;
+  container.scrollTop += scrollAmount * direction;
+}
+</script>
+</html>
