@@ -190,18 +190,15 @@ p {
 
 .container-ponto {
   max-width: 90vw;
-  margin: auto;
   position: relative;
-  height: 20rem; /* Largura para mostrar 3 cartões */
-  overflow: hidden;
+  height: 20rem; 
   margin: auto;
 }
 
-.scrollspy-example-2 {
+.pontoContainer {
   display: block;
-  overflow-y: scroll; 
-  white-space: pre-wrap; 
-  overflow: hidden;
+  overflow-y: scroll;
+  height: 20rem;
   scroll-behavior: smooth;
 }
 
