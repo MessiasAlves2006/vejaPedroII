@@ -1,7 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, session, flash, abort
 from flask_mail import Mail, Message
 from functools import wraps
-import hashlib
 import sqlite3
 import secrets
 import string
@@ -32,12 +31,6 @@ def superuser_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
-def gerar_hash_senha(senha):
-    hasher = hashlib.sha256()
-    hasher.update(senha.encode('utf-8'))
-    senha_hash = hasher.hexdigest()
-    return senha_hash
-
 app= Flask(__name__)
 app.config['SECRET_KEY'] = chave
 app.config['MAIL_SERVER'] = 'smtp-mail.outlook.com'
@@ -53,6 +46,7 @@ DATABASE = 'vp2.db'
 def conectar_bd():
     return sqlite3.connect(DATABASE)
 
+"""
 with conectar_bd() as con:
     con.execute('''CREATE TABLE IF NOT EXISTS pontos(id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT, descricao TEXT, quantidade_pessoas TEXT, valor_pessoa TEXT, descricao_resumida TEXT, fotos1 TEXT, fotos2 TEXT, fotos3 TEXT, categoria TEXT)''')
 
@@ -61,6 +55,7 @@ with conectar_bd() as con:
 
 with conectar_bd() as con:
     con.execute('''CREATE TABLE IF NOT EXISTS usuarios(id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT, email TEXT, senha TEXT, is_superuser BOOLEAN)''')
+"""
 
 @app.route('/')
 def index():
@@ -126,6 +121,7 @@ def adicionar_ponto():
     categoria = request.form['categoria']
     with conectar_bd() as con:
         con.execute('INSERT INTO pontos (nome, descricao, quantidade_pessoas, valor_pessoa, descricao_resumida, fotos1, fotos2, fotos3, categoria) VALUES (?,?,?,?,?,?,?,?,?)', (nome, descricao, quantidade_pessoas, valor_pessoa, descricao_resumida, fotos1, fotos2, fotos3, categoria))
+        con.commit()
     return redirect(url_for('listar_Ponto'))
 
 @app.route('/editar/<int:id>')
@@ -149,6 +145,7 @@ def atualizar_ponto(id):
     categoria = request.form['categoria']
     with conectar_bd() as con:
         con.execute('UPDATE pontos SET nome=?, descricao=?, quantidade_pessoas=?, valor_pessoa=?, descricao_resumida=?, fotos1=?, fotos2=?, fotos3=?, categoria=? WHERE id=?', (nome, descricao, quantidade_pessoas, valor_pessoa, descricao_resumida, fotos1, fotos2, fotos3, categoria, id))
+        con.commit()
     return redirect(url_for('listar_Ponto'))
 
 @app.route('/excluir/<int:id>')
@@ -156,6 +153,7 @@ def atualizar_ponto(id):
 def excluir_ponto(id):
     with conectar_bd() as con:
         con.execute('DELETE FROM pontos WHERE id = ?', (id,))
+        con.commit()
     return redirect(url_for('listar_Ponto'))
 
 @app.route('/listar_guias')
@@ -180,6 +178,7 @@ def adicionar_guia():
     foto = request.form['foto']
     with conectar_bd() as con:
         con.execute('INSERT INTO guias (nome, formacao, telefone, instagram, foto) VALUES (?,?,?,?,?)', (nome, formacao, telefone, instagram, foto))
+        con.commit()
     return redirect(url_for('listar_Guia'))
 
 @app.route('/editar_guia/<int:id>')
@@ -199,6 +198,7 @@ def atualizar_guia(id):
     foto = request.form['foto']
     with conectar_bd() as con:
         con.execute('UPDATE guias SET nome=?, formacao=?, telefone=?, instagram=?, foto=? WHERE id=?', (nome, formacao, telefone, instagram, foto, id))
+        con.commit()
     return redirect(url_for('listar_Guia'))
 
 @app.route('/excluir_guia/<int:id>')
@@ -206,6 +206,7 @@ def atualizar_guia(id):
 def excluir_guia(id):
     with conectar_bd() as con:
         con.execute('DELETE FROM guias WHERE id = ?', (id,))
+        con.commit()
     return redirect(url_for('listar_Guia'))
 
 @app.route('/login')
@@ -216,16 +217,18 @@ def login():
 def login_usuario():
     email = request.form['email']
     senha = request.form['senha']
-    hash_senha = gerar_hash_senha(senha)
+    
     with conectar_bd() as con:
         cursor = con.cursor()
-        cursor.execute("SELECT * FROM usuarios WHERE email = ? AND senha = ?", (email, hash_senha))
+        cursor.execute("SELECT * FROM usuarios WHERE email = ?", (email,))
         usuario = cursor.fetchone()
-        if usuario:
-            session['usuario_logado'] = True
+        
+        if usuario and usuario[3] == senha:
+            session['usuario_logado'] = usuario[0]
             return redirect(url_for('index'))
         else:
-            return render_template('login.html', login_falhou=True)
+            flash('Credenciais incorretas. Tente novamente.', 'error')
+            return render_template('login.html')
 
 @app.route('/cadastro_usuario')
 def inserir_user():
@@ -236,7 +239,6 @@ def cadastrar_usuario():
     nome = request.form['nome']
     email = request.form['email']
     senha = request.form['senha']
-    hash_senha = gerar_hash_senha(senha)
     with conectar_bd() as con:
         cursor = con.cursor()
         cursor.execute('SELECT * FROM usuarios WHERE email = ?', (email,))
@@ -245,7 +247,7 @@ def cadastrar_usuario():
             flash('E-mail já cadastrado. Tente outro e-mail.', 'error')
             return redirect(url_for('inserir_user'))  
         else:
-            cursor.execute('INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)', (nome, email, hash_senha))
+            cursor.execute('INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)', (nome, email, senha))
             con.commit()
             flash('Cadastro realizado com sucesso!', 'success')
             return redirect(url_for('login'))
@@ -253,24 +255,46 @@ def cadastrar_usuario():
 @app.route('/recuperar_senha', methods=['GET', 'POST'])
 def recuperar_senha():
     if request.method == 'POST':
-        email = request.form['email']
-        with conectar_bd() as con:
-            cursor = con.cursor()
-            cursor.execute("SELECT * FROM usuarios WHERE email = ?", (email,))
-            email_verificado = cursor.fetchone()
-            if email_verificado:
-                codigo_recuperacao = secrets.randbelow(1000000)
-                while codigo_recuperacao < 100000:
+        if 'email' in request.form:
+            email = request.form['email']
+            with conectar_bd() as con:
+                cursor = con.cursor()
+                cursor.execute("SELECT * FROM usuarios WHERE email = ?", (email,))
+                email_verificado = cursor.fetchone()
+                if email_verificado:
                     codigo_recuperacao = secrets.randbelow(1000000)
-                msg = Message('Recuperação de Senha', sender='no-reply.vejapedroii@outlook.com', recipients=[email])
-                msg.body = f'Seu código de recuperação é: {codigo_recuperacao}'
-                mail.send(msg)
-                flash('Um e-mail foi enviado com o código de verificação.', 'info')
-                return redirect(url_for('index'))
-            else:
-                flash('E-mail não encontrado.', 'error')
-                return render_template('recuperar_senha.html')      
+                    while codigo_recuperacao < 100000:
+                        codigo_recuperacao = secrets.randbelow(1000000)
+                    
+                    # Salvar o código de recuperação no banco de dados para verificação posterior
+                    cursor.execute("UPDATE usuarios SET codigo_recuperacao = ? WHERE email = ?", (codigo_recuperacao, email))
+                    con.commit()
+                    
+                    msg = Message('Recuperação de Senha', sender='no-reply.vejapedroii@outlook.com', recipients=[email])
+                    msg.html = render_template('email_recuperacao_senha.html', codigo=codigo_recuperacao)
+                    
+                    mail.send(msg)
+                    flash('Um e-mail foi enviado com o código de verificação.', 'info')
+                    session['codigo_enviado'] = True 
+                    return redirect(url_for('recuperar_senha'))
+                else:
+                    flash('E-mail não encontrado.', 'error')
+
+        elif 'codigo' in request.form:
+            codigo_usuario = request.form['codigo']
+            with conectar_bd() as con:
+                cursor = con.cursor()
+                cursor.execute("SELECT * FROM usuarios WHERE codigo_recuperacao = ?", (codigo_usuario,))
+                usuario = cursor.fetchone()
+                if usuario:
+                    senha = usuario[3]
+                    flash(f'Código verificado com sucesso. Sua senha é {senha}.', 'success')
+                    session.pop('codigo_enviado', None)
+                    return redirect(url_for('recuperar_senha'))
+                else:
+                    flash('Código de recuperação inválido.', 'error')
     return render_template('recuperar_senha.html')
+
 
 @app.route('/configurar_perfil', methods=['GET', 'POST'])
 def exibir_perfil():
@@ -291,11 +315,25 @@ def atualizar_usuario(id):
     nome = request.form['nome']
     email = request.form['email']
     senha = request.form['senha']
-    hash_senha = gerar_hash_senha(senha)
     with conectar_bd() as con:
-        con.execute('UPDATE usuarios SET nome=?, email=?, senha=? WHERE id=?', (nome, email, hash_senha, id))
+        con.execute('UPDATE usuarios SET nome=?, email=?, senha=? WHERE id=?', (nome, email, senha, id))
+        con.commit()
     flash('Credenciais alterado com sucesso', 'info')
     return redirect(url_for('exibir_perfil'))
+
+@app.route('/logout')
+def logout():
+    # Verificar se o usuário está logado antes de tentar fazer logout
+    if 'usuario_logado' in session:
+        # Limpar a sessão do usuário logado
+        session.pop('usuario_logado', None)
+        flash('Você saiu com sucesso.', 'info')
+        return redirect(url_for('index'))
+    else:
+        flash('Você não está logado.', 'error')
+    # Redirecionar para a página de login
+    return redirect(url_for('login'))
+
 
 if __name__ == '__main__':
     app.run(debug=True)
