@@ -266,7 +266,6 @@ def recuperar_senha():
                     while codigo_recuperacao < 100000:
                         codigo_recuperacao = secrets.randbelow(1000000)
                     
-                    # Salvar o código de recuperação no banco de dados para verificação posterior
                     cursor.execute("UPDATE usuarios SET codigo_recuperacao = ? WHERE email = ?", (codigo_recuperacao, email))
                     con.commit()
                     
@@ -292,9 +291,8 @@ def recuperar_senha():
                     session.pop('codigo_enviado', None)
                     return redirect(url_for('recuperar_senha'))
                 else:
-                    flash('Código de recuperação inválido.', 'error')
+                    flash('Código de recuperação inválido.', 'danger')
     return render_template('recuperar_senha.html')
-
 
 @app.route('/configurar_perfil', methods=['GET', 'POST'])
 def exibir_perfil():
@@ -303,7 +301,7 @@ def exibir_perfil():
         with conectar_bd() as con:
             usuario = con.execute('SELECT * FROM usuarios WHERE id = ?', (usuario_id,)).fetchone()
         if usuario:
-            return render_template('configurar_perfil.html', usuario=usuario)
+            return render_template('configurar_perfil.html', usuario=usuario, is_superuser=is_superuser(usuario_id))
         else:
             flash('Usuário não encontrado', 'error')
             return redirect(url_for('index'))
