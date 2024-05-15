@@ -53,14 +53,14 @@
         {% for guia in guias %}
         <div class="card mb-3">
           <div class="row g-0">
-            <div class="col-md-4">
-              <img src="{{ guia [5] }}" class="img-fluid rounded-start w-100" alt="...">
+            <div class="col-md-3" style="max-width: 26rem;">
+              <img src="{{ guia [5] }}" class="img-fluid rounded-start w-100 " alt="...">
             </div>
             <div class="col-md-8">
               <div class="card-body">
                 <h5 class="card-title">{{ guia [1] }}</h5>
                 <p class="card-text">{{ guia [2] }}</p>
-                <a class="brand" href="https://api.whatsapp.com/send?phone=55{{ guia [3] }}&text=Ol%C3%A1!%20Vi%20sobre%20os%20passeios%20tur%C3%ADsticos%20no%20Veja%20Pedro%20II%20e%20fiquei%20realmente%20interessado.%20Gostaria%20de%20obter%20mais%20informa%C3%A7%C3%B5es%20sobre%20as%20op%C3%A7%C3%B5es%20de%20roteiros%20e%20como%20posso%20participar.%20Aguardo%20ansiosamente%20a%20oportunidade%20de%20explorar%20as%20belezas%20da%20regi%C3%A3o.%20Obrigado!
+                <a class="brand" href="https://api.whatsapp.com/send?phone=55{{ guia [3] }}&text=Olá!%20Vi%20sobre%20os%20passeios%20turísticos%20no%20Veja%20Pedro%20II.%20Gostaria%20de%20obter%20informações%20sobre%20as%20opções%20de%20roteiros%20e%20como%20participar.
                 " target="_blank"><img src="{{url_for('static', filename='img/whatsapp_icon-icons.com_62756.png')}}" alt=""></a>
                 <a class="brand" href="https://www.instagram.com/{{ guia [4] }}?igsh=MWJkZTl0YzZjY3E3aA==" target="_blank"><img src="{{url_for('static', filename='img/Instagram_icon-icons.com_66804.png')}}" alt=""></a>
               </div>
