@@ -34,8 +34,8 @@
         <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="nome" name="nome">
       </div>
       <div class="mx-5 py-3">
-        <label for="exampleInputEmail1" class="form-label">Descrição</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="descricao" name="descricao">
+        <label for="exampleFormControlTextarea1" class="form-label">Descrição</label>
+        <textarea class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="descricao" name="descricao" rows="3" id="exampleFormControlTextarea1"></textarea>
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Quantidade de Pessoas</label>
@@ -46,8 +46,11 @@
         <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="valor_pessoa" name="valor_pessoa">
       </div>
       <div class="mx-5 py-3">
-        <label for="exampleInputEmail1" class="form-label">Descrição resumida</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="descricao_resumida" name="descricao_resumida">
+        <label for="exampleFormControlTextarea1" class="form-label">Descrição resumida</label>
+        <textarea class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="descricao_resumida" name="descricao_resumida" rows="3" id="exampleFormControlTextarea1" maxlength="230" oninput="updateCounterDescricaoResumida(this)"></textarea>
+        <small id="descricao_resumida_counter" class="form-text text-muted">
+          0/230
+        </small>
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Foto 1</label>
@@ -96,4 +99,14 @@
     </footer>
 </body>
 <script src="{{url_for('static', filename='bootstrap.bundle.min.js')}}"></script>
+<script>
+  function updateCounterDescricaoResumida(textarea) {
+    var counter = document.getElementById('descricao_resumida_counter');
+    counter.innerText = textarea.value.length + '/230';
+  }
+  window.onload = function() {
+    var descricaoResumida = document.getElementById('descricao_resumida');
+    updateCounterDescricaoResumida(descricaoResumida);
+  };
+  </script>
 </html>
