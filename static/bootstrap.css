@@ -7422,6 +7422,10 @@ footer {
   min-width: 100vw !important;
 }
 
+.h-c {
+  max-height: 35rem;
+}
+
 .h-25 {
   height: 25% !important;
 }

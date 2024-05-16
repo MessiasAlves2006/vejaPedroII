@@ -50,33 +50,33 @@
     <main>
         <section id="trilhasecachoeiras">
             <h3 class="categoria-explorer">Trilhas e Cachoeiras</h3>
-            {% for dado in trilhas_cachoeiras %}
+            {% for ponto in trilhas_cachoeiras %}
             <div class="card mb-3">
               <div class="row g-0">
                 <div class="col-md-4">
                   <div id="carouselExampleFade" id="carouselExampleInterval" class="carousel slide carousel-fade" data-bs-ride="carousel">
                     <div class="carousel-inner">
                       <div class="carousel-item active" data-bs-interval="3000">
-                        <img src="{{ dado [6] }}" class="d-block w-100" alt="...">
+                        <img src="{{ ponto [6] }}" class="d-block w-100" alt="...">
                       </div>
                       <div class="carousel-item" data-bs-interval="3000">
-                        <img src="{{ dado [7] }}" class="d-block w-100" alt="...">
+                        <img src="{{ ponto [7] }}" class="d-block w-100" alt="...">
                       </div>
                       <div class="carousel-item" data-bs-interval="3000">
-                        <img src="{{ dado [8] }}" class="d-block w-100" alt="...">
+                        <img src="{{ ponto [8] }}" class="d-block w-100" alt="...">
                       </div>
                     </div>
                     </div>
                 </div>
                 <div class="col-md-8">
                   <div class="card-body">
-                    <a href="/ponto/{{ dado [0] }}" style="text-decoration: none;"><h5 class="card-title">{{ dado [1] }}</h5></a>
-                    <p class="card-text">{{ dado [5] }}</p>
+                    <a href="/ponto/{{ ponto [0] }}" style="text-decoration: none;"><h5 class="card-title">{{ ponto [1] }}</h5></a>
+                    <p class="card-text">{{ ponto [5] }}</p>
                     <p class="text-body-secondary" style="display: flex; gap: 10px;">
                       <span class="material-symbols-outlined" style="color: #118671;">group</span>
-                      {{ dado [3] }} Pessoas
+                      {{ ponto [3] }} Pessoas
                       <span class="material-symbols-outlined" style="color: #118671;">attach_money</span>
-                      Apartir de R${{ dado [4] }} / Pessoa
+                      Apartir de R${{ ponto [4] }} / Pessoa
                     </p>
                   </div>
                 </div>
@@ -87,33 +87,33 @@
 
         <section id="mirantesepaisagens">
             <h3 class="categoria-explorer">Mirantes e Paisagens</h3>
-            {% for dado in mirantes_paisagens %}
+            {% for ponto in mirantes_paisagens %}
             <div class="card mb-3">
               <div class="row g-0">
                 <div class="col-md-4">
                   <div id="carouselExampleFade" id="carouselExampleInterval" class="carousel slide carousel-fade" data-bs-ride="carousel">
                     <div class="carousel-inner">
                       <div class="carousel-item active" data-bs-interval="3000">
-                        <img src="{{ dado [6] }}" class="d-block w-100" alt="...">
+                        <img src="{{ ponto [6] }}" class="d-block w-100" alt="...">
                       </div>
                       <div class="carousel-item" data-bs-interval="3000">
-                        <img src="{{ dado [7] }}" class="d-block w-100" alt="...">
+                        <img src="{{ ponto [7] }}" class="d-block w-100" alt="...">
                       </div>
                       <div class="carousel-item" data-bs-interval="3000">
-                        <img src="{{ dado [8] }}" class="d-block w-100" alt="...">
+                        <img src="{{ ponto [8] }}" class="d-block w-100" alt="...">
                       </div>
                     </div>
                     </div>
                 </div>
                 <div class="col-md-8">
                   <div class="card-body">
-                    <a href="/ponto/{{ dado [0] }}" style="text-decoration: none;"><h5 class="card-title">{{ dado [1] }}</h5></a>
-                    <p class="card-text">{{ dado [5] }}</p>
+                    <a href="/ponto/{{ ponto [0] }}" style="text-decoration: none;"><h5 class="card-title">{{ ponto [1] }}</h5></a>
+                    <p class="card-text">{{ ponto [5] }}</p>
                     <p class="text-body-secondary" style="display: flex; gap: 10px;">
                       <span class="material-symbols-outlined" style="color: #118671;">group</span>
-                      {{ dado [3] }} Pessoas
+                      {{ ponto [3] }} Pessoas
                       <span class="material-symbols-outlined" style="color: #118671;">attach_money</span>
-                      Apartir de R${{ dado [4] }} / Pessoa
+                      Apartir de R${{ ponto [4] }} / Pessoa
                     </p>
                   </div>
                 </div>
@@ -124,33 +124,33 @@
 
         <section id="historiaecultura">
             <h3 class="categoria-explorer">Histórico e Cultural</h3>
-            {% for dado in historico_cultural %}
+            {% for ponto in historico_cultural %}
             <div class="card mb-3">
               <div class="row g-0">
                 <div class="col-md-4">
                   <div id="carouselExampleFade" id="carouselExampleInterval" class="carousel slide carousel-fade" data-bs-ride="carousel">
                     <div class="carousel-inner">
                       <div class="carousel-item active" data-bs-interval="3000">
-                        <img src="{{ dado [6] }}" class="d-block w-100" alt="...">
+                        <img src="{{ ponto [6] }}" class="d-block w-100" alt="...">
                       </div>
                       <div class="carousel-item" data-bs-interval="3000">
-                        <img src="{{ dado [7] }}" class="d-block w-100" alt="...">
+                        <img src="{{ ponto [7] }}" class="d-block w-100" alt="...">
                       </div>
                       <div class="carousel-item" data-bs-interval="3000">
-                        <img src="{{ dado [8] }}" class="d-block w-100" alt="...">
+                        <img src="{{ ponto [8] }}" class="d-block w-100" alt="...">
                       </div>
                     </div>
                     </div>
                 </div>
                 <div class="col-md-8">
                   <div class="card-body">
-                    <a href="/ponto/{{ dado [0] }}" style="text-decoration: none;"><h5 class="card-title">{{ dado [1] }}</h5></a>
-                    <p class="card-text">{{ dado [5] }}</p>
+                    <a href="/ponto/{{ ponto [0] }}" style="text-decoration: none;"><h5 class="card-title">{{ ponto [1] }}</h5></a>
+                    <p class="card-text">{{ ponto [5] }}</p>
                     <p class="text-body-secondary" style="display: flex; gap: 10px;">
                       <span class="material-symbols-outlined" style="color: #118671;">group</span>
-                      {{ dado [3] }} Pessoas
+                      {{ ponto [3] }} Pessoas
                       <span class="material-symbols-outlined" style="color: #118671;">attach_money</span>
-                       Apartir de  R${{ dado [4] }} / Pessoa
+                       Apartir de  R${{ ponto [4] }} / Pessoa
                     </p>
                   </div>
                 </div>

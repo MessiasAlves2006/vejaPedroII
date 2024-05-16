@@ -28,38 +28,38 @@
           </div>
         </div>
     </nav>
-    <form action="{{ url_for('atualizar_ponto', id=dado[0]) }}" method="post">
+    <form action="{{ url_for('atualizar_ponto', id=ponto[0]) }}" method="post">
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Nome</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="nome" name="nome" value="{{ dado[1] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="nome" name="nome" value="{{ ponto[1] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Descrição</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="descricao" name="descricao" value="{{ dado[2] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="descricao" name="descricao" value="{{ ponto[2] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Quantidade de Pessoas</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="quantidade_pessoas" name="quantidade_pessoas" value="{{ dado[3] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="quantidade_pessoas" name="quantidade_pessoas" value="{{ ponto[3] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Valor por pessoa</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="valor_pessoa" name="valor_pessoa" value="{{ dado[4] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="valor_pessoa" name="valor_pessoa" value="{{ ponto[4] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Descrição resumida</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="descricao_resumida" name="descricao_resumida" value="{{ dado[5] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="descricao_resumida" name="descricao_resumida" value="{{ ponto[5] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Foto 1</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="fotos1" name="fotos1" value="{{ dado[6] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="fotos1" name="fotos1" value="{{ ponto[6] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Foto 2</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="fotos2" name="fotos2" value="{{ dado[7] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="fotos2" name="fotos2" value="{{ ponto[7] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Foto 3</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="fotos3" name="fotos3" value="{{ dado[8] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="fotos3" name="fotos3" value="{{ ponto[8] }}">
       </div>
       <div class="form-check mx-5 py-3">
         <input class="form-check-input" type="radio" id="categoria" name="categoria" value="Trilhas e Cachoeiras">

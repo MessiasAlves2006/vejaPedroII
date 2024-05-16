@@ -60,8 +60,8 @@ with conectar_bd() as con:
 @app.route('/')
 def index():
     with conectar_bd() as con:
-        dados = con.execute('SELECT * FROM pontos').fetchall()
-    return render_template('index.html', dados=dados)
+        pontos = con.execute('SELECT * FROM pontos').fetchall()
+    return render_template('index.html', pontos=pontos)
 
 @app.route('/search', methods=['POST'])
 def search():
@@ -77,17 +77,17 @@ def search():
 @app.route('/explorer')
 def explorer():
     with conectar_bd() as con:
-        dados = con.execute('SELECT * FROM pontos').fetchall()
-        trilhas_cachoeiras = [dado for dado in dados if dado[9] == "Trilhas e Cachoeiras"]
-        mirantes_paisagens = [dado for dado in dados if dado[9] == "Mirantes e Paisagens"]
-        historico_cultural = [dado for dado in dados if dado[9] == "Histórico e Cultural"]
+        pontos = con.execute('SELECT * FROM pontos').fetchall()
+        trilhas_cachoeiras = [ponto for ponto in pontos if ponto[9] == "Trilhas e Cachoeiras"]
+        mirantes_paisagens = [ponto for ponto in pontos if ponto[9] == "Mirantes e Paisagens"]
+        historico_cultural = [ponto for ponto in pontos if ponto[9] == "Histórico e Cultural"]
     return render_template('explorer.html', trilhas_cachoeiras=trilhas_cachoeiras, mirantes_paisagens=mirantes_paisagens, historico_cultural=historico_cultural) 
 
 @app.route('/ponto/<int:id>')
 def exibir_ponto(id):
     with conectar_bd() as con:
-        dado = con.execute('SELECT * FROM pontos WHERE id = ?', (id,)).fetchone()
-    return render_template('ponto.html', dado=dado)
+        ponto = con.execute('SELECT * FROM pontos WHERE id = ?', (id,)).fetchone()
+    return render_template('ponto.html', ponto=ponto)
 
 @app.route('/guias')
 def guias():
@@ -99,8 +99,8 @@ def guias():
 @superuser_required
 def listar_Ponto():
     with conectar_bd() as con:
-        dados = con.execute('SELECT * FROM pontos').fetchall()
-    return render_template('listar_ponto.html', dados=dados)
+        pontos = con.execute('SELECT * FROM pontos').fetchall()
+    return render_template('listar_ponto.html', pontos=pontos)
 
 @app.route('/adicionar')
 @superuser_required
@@ -128,8 +128,8 @@ def adicionar_ponto():
 @superuser_required
 def editar_ponto(id):
     with conectar_bd() as con:
-        dado = con.execute('SELECT * FROM pontos WHERE id = ?', (id,)).fetchone()
-    return render_template('editar_ponto.html', dado=dado)
+        ponto = con.execute('SELECT * FROM pontos WHERE id = ?', (id,)).fetchone()
+    return render_template('editar_ponto.html', ponto=ponto)
 
 @app.route('/atualizar/<int:id>', methods=['POST'])
 @superuser_required

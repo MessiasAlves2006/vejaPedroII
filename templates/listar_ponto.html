@@ -38,17 +38,17 @@
         <th >Categoria</th>
         <th >Opções</th>
         </tr>
-        {% for dado in dados %}
+        {% for ponto in pontos %}
         <tr>
-        <td>{{ dado[0] }}</td>
-        <td><a href="/ponto/{{ dado [0] }}" style="text-decoration: none;">{{ dado[1] }}</a></td>
-        <td><img src="{{ dado[6] }}" alt="" style="max-width: 5rem;"></img></td>
-        <td>{{ dado[9] }}</td>
+        <td>{{ ponto[0] }}</td>
+        <td><a href="/ponto/{{ ponto [0] }}" style="text-decoration: none;">{{ ponto[1] }}</a></td>
+        <td><img src="{{ ponto[6] }}" alt="" style="max-width: 5rem;"></img></td>
+        <td>{{ ponto[9] }}</td>
         <td>
             <a href="{{url_for('editar_ponto',
-            id=dado[0])}}">Editar</a>
+            id=ponto[0])}}">Editar</a>
             <a href="{{url_for('excluir_ponto',
-            id=dado[0])}}">Excluir</a>
+            id=ponto[0])}}">Excluir</a>
         </td>
         </tr>
         <tr>

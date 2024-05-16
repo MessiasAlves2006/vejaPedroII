@@ -51,13 +51,13 @@
   <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
       <div class="carousel-inner">
         <div class="carousel-item active" data-bs-interval="5000">
-          <img src="{{ dado [6] }}" class="d-block w-100" alt="...">
+          <img src="{{ ponto [6] }}" class="d-block w-100 h-c" alt="..." >
         </div>
         <div class="carousel-item" data-bs-interval="3000">
-          <img src="{{ dado [7] }}" class="d-block w-100" alt="...">
+          <img src="{{ ponto [7] }}" class="d-block w-100 h-c" alt="...">
         </div>
         <div class="carousel-item" data-bs-interval="3000">
-          <img src="{{ dado [8] }}" class="d-block w-100" alt="...">
+          <img src="{{ ponto [8] }}" class="d-block w-100 h-c" alt="...">
         </div>
       </div>
       <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
@@ -70,7 +70,7 @@
       </button>
   </div>
   <br>
-  <h1 class="titulo-ponto">{{ dado [1] }}</h1>
+  <h1 class="titulo-ponto">{{ ponto [1] }}</h1>
   <div class="container-ponto">
     <div class="row">
       <div class="col-4 nav-ponto">
@@ -80,6 +80,7 @@
             <a class="nav-link-ponto" href="#item-2">Valores</a>
             <a class="nav-link-ponto" href="#item-3">Resumo</a>
           </nav>
+          <a href="https://api.whatsapp.com/send?phone=55 62 9442-0340&text=Olá!%20Vi%20sobre%20o%20{{ ponto [1] }}%20no%20Veja%20Pedro%20II.%20Gostaria%20de%20obter%20informações%20sobre%20as%20opções%20de%20roteiros%20e%20como%20participar." class="btn btn-primary col-md-6 my-2">Tenho Interesse</a>
         </nav>
       </div>
     
@@ -87,18 +88,18 @@
         <div class="pontoContainer">
           <div id="item-1">
             <h4>Descrição</h4>
-            <p>{{ dado [2] }}</p>
+            <p>{{ ponto [2] }}</p>
           </div>
           <div id="item-2">
             <h4>Valores</h4>
             <p style="display: flex; gap: 10px;">
-              <span class="material-symbols-outlined" style="color: #118671;">group</span>{{ dado [3] }} Pessoas
-              <span class="material-symbols-outlined" style="color: #118671;">attach_money</span> Apartir de  R${{ dado [4] }} / Pessoa
+              <span class="material-symbols-outlined" style="color: #118671;">group</span>{{ ponto [3] }} Pessoas
+              <span class="material-symbols-outlined" style="color: #118671;">attach_money</span> Apartir de  R${{ ponto [4] }} / Pessoa
             </p>
           </div>
           <div id="item-3">
             <h4>Resumo</h4>
-            <p>{{ dado [5] }}</p>
+            <p>{{ ponto [5] }}</p>
         </div>
       </div>
     </div>
