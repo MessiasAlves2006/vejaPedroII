@@ -94,7 +94,7 @@ def listar_Ponto():
 
 @app.route('/adicionar')
 @superuser_required
-def inserir_dado():
+def inserir_dado():                   
     return render_template('cadastrar_ponto.html')
 
 @app.route('/adicionar2', methods=['POST'])
