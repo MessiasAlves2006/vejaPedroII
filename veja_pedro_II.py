@@ -111,8 +111,9 @@ def adicionar_ponto():
     fotos2 = request.form['fotos2']
     fotos3 = request.form['fotos3']
     categoria = request.form['categoria']
+    grau_dificuldade = request.form['grau_dificuldade']
     with conectar_bd() as con:
-        con.execute('INSERT INTO pontos (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria) VALUES (?,?,?,?,?,?,?,?,?,?,?)', (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria))
+        con.execute('INSERT INTO pontos (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria, grau_dificuldade) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria, grau_dificuldade))
         con.commit()
     return redirect(url_for('listar_Ponto'))
 
@@ -137,8 +138,9 @@ def atualizar_ponto(id):
     fotos2 = request.form['fotos2']
     fotos3 = request.form['fotos3']
     categoria = request.form['categoria']
+    grau_dificuldade = request.form['grau_dificuldade']
     with conectar_bd() as con:
-        con.execute('UPDATE pontos SET nome=?, descricao=?, valor_uma_pessoa=?, valor_duas_cinco_pessoas=?, valor_seis_dez_pessoas=?, valor_acima_dez_pessoas=?, descricao_resumida=?, fotos1=?, fotos2=?, fotos3=?, categoria=? WHERE id=?', (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria, id))
+        con.execute('UPDATE pontos SET nome=?, descricao=?, valor_uma_pessoa=?, valor_duas_cinco_pessoas=?, valor_seis_dez_pessoas=?, valor_acima_dez_pessoas=?, descricao_resumida=?, fotos1=?, fotos2=?, fotos3=?, categoria=?, grau_dificuldade=? WHERE id=?', (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria, grau_dificuldade, id))
         con.commit()
     return redirect(url_for('listar_Ponto'))
 
