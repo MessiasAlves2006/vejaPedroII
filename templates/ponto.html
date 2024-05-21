@@ -51,13 +51,13 @@
   <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
       <div class="carousel-inner">
         <div class="carousel-item active" data-bs-interval="5000">
-          <img src="{{ ponto [6] }}" class="d-block w-100 h-c" alt="..." >
+          <img src="/{{ ponto[8] }}" class="d-block w-100 h-c" alt="..." >
         </div>
         <div class="carousel-item" data-bs-interval="3000">
-          <img src="{{ ponto [7] }}" class="d-block w-100 h-c" alt="...">
+          <img src="/{{ ponto [9] }}" class="d-block w-100 h-c" alt="...">
         </div>
         <div class="carousel-item" data-bs-interval="3000">
-          <img src="{{ ponto [8] }}" class="d-block w-100 h-c" alt="...">
+          <img src="/{{ ponto [10] }}" class="d-block w-100 h-c" alt="...">
         </div>
       </div>
       <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
@@ -92,14 +92,32 @@
           </div>
           <div id="item-2">
             <h4>Valores</h4>
-            <p style="display: flex; gap: 10px;">
-              <span class="material-symbols-outlined" style="color: #118671;">group</span>{{ ponto [3] }} Pessoas
-              <span class="material-symbols-outlined" style="color: #118671;">attach_money</span> Apartir de  R${{ ponto [4] }} / Pessoa
-            </p>
+              <table class="table-sm container-fluid my-5">
+              <tr>
+              <th >Quantidade de Pessoas</th>
+              <th >Preços</th>
+              </tr>
+              <tr class="table table-striped">
+              <td>1</td>
+              <td><span style="color: #118671;">R$</span> {{ ponto[3] }}</td>
+              </tr>
+              <tr>
+              <td>2 a 5</td>
+              <td><span style="color: #118671;">R$</span> {{ ponto[4] }}</td>
+              </tr>
+              <tr class="table table-striped">
+              <td>6 a 10</td>
+              <td><span style="color: #118671;">R$</span> {{ ponto[5] }}</td>
+              </tr>
+              <tr>
+              <td>acima de 10</td>
+              <td><span style="color: #118671;">R$</span> {{ ponto[6] }} / Pessoa</td>
+              </tr>
+              </table>
           </div>
           <div id="item-3">
             <h4>Resumo</h4>
-            <p>{{ ponto [5] }}</p>
+            <p>{{ ponto [7] }}</p>
         </div>
       </div>
     </div>

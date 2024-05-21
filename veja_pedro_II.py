@@ -46,16 +46,6 @@ DATABASE = 'vp2.db'
 def conectar_bd():
     return sqlite3.connect(DATABASE)
 
-"""
-with conectar_bd() as con:
-    con.execute('''CREATE TABLE IF NOT EXISTS pontos(id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT, descricao TEXT, quantidade_pessoas TEXT, valor_pessoa TEXT, descricao_resumida TEXT, fotos1 TEXT, fotos2 TEXT, fotos3 TEXT, categoria TEXT)''')
-
-with conectar_bd() as con:
-    con.execute('''CREATE TABLE IF NOT EXISTS guias(id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT, formacao TEXT, telefone TEXT, instagram TEXT, foto TEXT)''')
-
-with conectar_bd() as con:
-    con.execute('''CREATE TABLE IF NOT EXISTS usuarios(id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT, email TEXT, senha TEXT, is_superuser BOOLEAN)''')
-"""
 
 @app.route('/')
 def index():
@@ -78,9 +68,9 @@ def search():
 def explorer():
     with conectar_bd() as con:
         pontos = con.execute('SELECT * FROM pontos').fetchall()
-        trilhas_cachoeiras = [ponto for ponto in pontos if ponto[9] == "Trilhas e Cachoeiras"]
-        mirantes_paisagens = [ponto for ponto in pontos if ponto[9] == "Mirantes e Paisagens"]
-        historico_cultural = [ponto for ponto in pontos if ponto[9] == "Histórico e Cultural"]
+        trilhas_cachoeiras = [ponto for ponto in pontos if ponto[11] == "Trilhas e Cachoeiras"]
+        mirantes_paisagens = [ponto for ponto in pontos if ponto[11] == "Mirantes e Paisagens"]
+        historico_cultural = [ponto for ponto in pontos if ponto[11] == "Histórico e Cultural"]
     return render_template('explorer.html', trilhas_cachoeiras=trilhas_cachoeiras, mirantes_paisagens=mirantes_paisagens, historico_cultural=historico_cultural) 
 
 @app.route('/ponto/<int:id>')
@@ -112,15 +102,17 @@ def inserir_dado():
 def adicionar_ponto():
     nome = request.form['nome']
     descricao = request.form['descricao']
-    quantidade_pessoas = request.form['quantidade_pessoas']
-    valor_pessoa = request.form['valor_pessoa']
+    valor_uma_pessoa = request.form['valor_uma_pessoa']
+    valor_duas_cinco_pessoas = request.form['valor_duas_cinco_pessoas']
+    valor_seis_dez_pessoas = request.form['valor_seis_dez_pessoas']
+    valor_acima_dez_pessoas = request.form['valor_acima_dez_pessoas']
     descricao_resumida = request.form['descricao_resumida']
     fotos1 = request.form['fotos1']
     fotos2 = request.form['fotos2']
     fotos3 = request.form['fotos3']
     categoria = request.form['categoria']
     with conectar_bd() as con:
-        con.execute('INSERT INTO pontos (nome, descricao, quantidade_pessoas, valor_pessoa, descricao_resumida, fotos1, fotos2, fotos3, categoria) VALUES (?,?,?,?,?,?,?,?,?)', (nome, descricao, quantidade_pessoas, valor_pessoa, descricao_resumida, fotos1, fotos2, fotos3, categoria))
+        con.execute('INSERT INTO pontos (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria) VALUES (?,?,?,?,?,?,?,?,?,?,?)', (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria))
         con.commit()
     return redirect(url_for('listar_Ponto'))
 
@@ -136,15 +128,17 @@ def editar_ponto(id):
 def atualizar_ponto(id):
     nome = request.form['nome']
     descricao = request.form['descricao']
-    quantidade_pessoas = request.form['quantidade_pessoas']
-    valor_pessoa = request.form['valor_pessoa']
+    valor_uma_pessoa = request.form['valor_uma_pessoa']
+    valor_duas_cinco_pessoas = request.form['valor_duas_cinco_pessoas']
+    valor_seis_dez_pessoas = request.form['valor_seis_dez_pessoas']
+    valor_acima_dez_pessoas = request.form['valor_acima_dez_pessoas']
     descricao_resumida = request.form['descricao_resumida']
     fotos1 = request.form['fotos1']
     fotos2 = request.form['fotos2']
     fotos3 = request.form['fotos3']
     categoria = request.form['categoria']
     with conectar_bd() as con:
-        con.execute('UPDATE pontos SET nome=?, descricao=?, quantidade_pessoas=?, valor_pessoa=?, descricao_resumida=?, fotos1=?, fotos2=?, fotos3=?, categoria=? WHERE id=?', (nome, descricao, quantidade_pessoas, valor_pessoa, descricao_resumida, fotos1, fotos2, fotos3, categoria, id))
+        con.execute('UPDATE pontos SET nome=?, descricao=?, valor_uma_pessoa=?, valor_duas_cinco_pessoas=?, valor_seis_dez_pessoas=?, valor_acima_dez_pessoas=?, descricao_resumida=?, fotos1=?, fotos2=?, fotos3=?, categoria=? WHERE id=?', (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria, id))
         con.commit()
     return redirect(url_for('listar_Ponto'))
 
