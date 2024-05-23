@@ -169,11 +169,10 @@ def inserir_guia():
 def adicionar_guia():
     nome = request.form['nome']
     formacao = request.form['formacao']
-    telefone = request.form['telefone']
     instagram = request.form['instagram']
     foto = request.form['foto']
     with conectar_bd() as con:
-        con.execute('INSERT INTO guias (nome, formacao, telefone, instagram, foto) VALUES (?,?,?,?,?)', (nome, formacao, telefone, instagram, foto))
+        con.execute('INSERT INTO guias (nome, formacao, instagram, foto) VALUES (?,?,?,?,?)', (nome, formacao, instagram, foto))
         con.commit()
     return redirect(url_for('listar_Guia'))
 
@@ -189,11 +188,10 @@ def editar_guia(id):
 def atualizar_guia(id):
     nome = request.form['nome']
     formacao = request.form['formacao']
-    telefone = request.form['telefone']
     instagram = request.form['instagram']
     foto = request.form['foto']
     with conectar_bd() as con:
-        con.execute('UPDATE guias SET nome=?, formacao=?, telefone=?, instagram=?, foto=? WHERE id=?', (nome, formacao, telefone, instagram, foto, id))
+        con.execute('UPDATE guias SET nome=?, formacao=?, instagram=?, foto=? WHERE id=?', (nome, formacao, instagram, foto, id))
         con.commit()
     return redirect(url_for('listar_Guia'))
 
