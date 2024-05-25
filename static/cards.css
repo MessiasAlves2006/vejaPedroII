@@ -46,7 +46,7 @@
 }
 
 /* Card Body */
-.card-body {
+.cartao-body {
   height: 220px;
   padding: 15px;
   text-align: center;
@@ -59,7 +59,7 @@
 }
 
 .card-titulo {
-  font-size: 25px;
+  font-size: 20px;
   white-space: normal;
   margin: auto;
 }
