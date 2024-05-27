@@ -47,7 +47,6 @@
         </div>
       </div>
   </nav>
-  
   <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
       <div class="carousel-inner">
         <div class="carousel-item active" data-bs-interval="5000">
@@ -78,7 +77,8 @@
           <nav class="nav nav-pills flex-column">
             <a class="nav-link-ponto" href="#item-1">Descrição</a>
             <a class="nav-link-ponto" href="#item-2">Valores</a>
-            <a class="nav-link-ponto" href="#item-3">Resumo</a>
+            <a class="nav-link-ponto" href="#item-3">Distância</a>
+            <a class="nav-link-ponto" href="#item-4">Resumo</a>
           </nav>
           <a href="https://api.whatsapp.com/send?phone=55 86 9410-9118&text=Olá!%20Vi%20sobre%20o%20{{ ponto [1] }}%20no%20Veja%20Pedro%20II.%20Gostaria%20de%20obter%20informações%20sobre%20as%20opções%20de%20roteiros%20e%20como%20participar." class="btn btn-primary col-md-6 my-2">Tenho Interesse</a>
         </nav>
@@ -116,9 +116,13 @@
               </table>
           </div>
           <div id="item-3">
+            <h4>Distância</h4>
+            <p>{{ ponto [13] }}</p>
+          </div>
+          <div id="item-4">
             <h4>Resumo</h4>
             <p>{{ ponto [7] }}</p>
-        </div>
+          </div>
       </div>
     </div>
     </div>
