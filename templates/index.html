@@ -86,23 +86,25 @@
       
         <!-- Card  -->
         {% for ponto in pontos %}
-        <div class="card">
-          <!-- card-header -->
-          <div class="card-header">
-            <img src="{{ ponto[9] }}" class="card-img" />
+        <a href="/ponto/{{ ponto [0] }}"  style="text-decoration: none;">
+          <div class="card">
+            <!-- card-header -->
+            <div class="card-header">
+              <img src="{{ ponto[9] }}" class="card-img" />
+            </div>
+            <!-- card-header -->
+    
+            <!-- card-body -->
+            <div class="cartao-body">
+              <h3 class="card-local">{{ ponto [11] }}</h3>
+              <h2 class="card-titulo">{{ ponto [1] }}</h2>
+              <p class="card-texto">
+                {{ ponto [7] }}
+              </p>
+            </div>
+            <!-- card-body -->
           </div>
-          <!-- card-header -->
-  
-          <!-- card-body -->
-          <div class="cartao-body">
-            <h3 class="card-local">{{ ponto [11] }}</h3>
-            <h2 class="card-titulo"><a href="/ponto/{{ ponto [0] }}"  style="text-decoration: none;">{{ ponto [1] }}</a></h2>
-            <p class="card-texto">
-              {{ ponto [7] }}
-            </p>
-          </div>
-          <!-- card-body -->
-        </div>
+        </a>
         {% endfor %}
       </div>
       <button class="button-prev" onclick="scrollContainer(-1)">❮</button>
