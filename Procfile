@@ -1,0 +1,1 @@
+web: gunicorn veja_pedro_ll:app
