@@ -77,37 +77,37 @@
         <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="fotos3" name="fotos3" value="{{ ponto[10] }}">
       </div>
       <div class="form-check mx-5 py-3">
-        <input class="form-check-input" type="radio" id="categoria" name="categoria" value="Trilhas e Cachoeiras">
+        <input class="form-check-input" type="radio" id="categoria" name="categoria" value="Trilhas e Cachoeiras" {% if ponto[11] == "Trilhas e Cachoeiras" %} checked {% endif %}>
         <label class="form-check-label" for="flexRadioDefault1">
           Trilhas e Cachoeiras
         </label>
       </div>
       <div class="form-check mx-5 py-3">
-        <input class="form-check-input" type="radio" id="categoria" name="categoria" id="categoria" name="categoria" value="Mirantes e Paisagens">
+        <input class="form-check-input" type="radio" id="categoria" name="categoria" id="categoria" name="categoria" value="Mirantes e Paisagens" {% if ponto[11] == "Mirantes e Paisagens" %} checked {% endif %}>
         <label class="form-check-label" for="flexRadioDefault3">
           Mirantes e Paisagens
         </label>
       </div>
       <div class="form-check mx-5 py-3">
-        <input class="form-check-input" type="radio" id="categoria" name="categoria" id="categoria" name="categoria" value="Histórico e Cultural">
+        <input class="form-check-input" type="radio" id="categoria" name="categoria" id="categoria" name="categoria" value="Histórico e Cultural" {% if ponto[11] == "Histórico e Cultural" %} checked {% endif %}>
         <label class="form-check-label" for="flexRadioDefault2">
           Histórico e Cultural
         </label>
       </div>
       <div class="form-check mx-5 py-3">
-        <input class="form-check-input" type="radio" id="grau_dificuldade" name="grau_dificuldade" value="Facil ou Leve">
+        <input class="form-check-input" type="radio" id="grau_dificuldade" name="grau_dificuldade" value="Facil ou Leve" {% if ponto[12] == "Facil ou Leve" %} checked {% endif %}>
         <label class="form-check-label" for="flexRadioDefault1">
           Facil ou Leve
         </label>
       </div>
       <div class="form-check mx-5 py-3">
-        <input class="form-check-input" type="radio" id="grau_dificuldade" name="grau_dificuldade" value="Medio ou Moderado">
+        <input class="form-check-input" type="radio" id="grau_dificuldade" name="grau_dificuldade" value="Medio ou Moderado" {% if ponto[12] == "Medio ou Moderado" %} checked {% endif %}>
         <label class="form-check-label" for="flexRadioDefault3">
           Medio ou Moderado
         </label>
       </div>
       <div class="form-check mx-5 py-3">
-        <input class="form-check-input" type="radio" id="grau_dificuldade" name="grau_dificuldade" value="Dificil ou Alto">
+        <input class="form-check-input" type="radio" id="grau_dificuldade" name="grau_dificuldade" value="Dificil ou Alto" {% if ponto[12] == "Dificil ou Alto" %} checked {% endif %}>
         <label class="form-check-label" for="flexRadioDefault2">
           Dificil ou Alto
         </label>
