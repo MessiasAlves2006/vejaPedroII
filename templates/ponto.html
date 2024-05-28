@@ -71,21 +71,24 @@
   <br>
   <h1 class="titulo-ponto">{{ ponto [1] }}</h1>
   <div class="container-ponto">
-    <div class="row">
-      <div class="col-4 nav-ponto">
-        <nav id="navbar-example3" class="h-100 flex-column align-items-stretch pe-4 border-end">
-          <nav class="nav nav-pills flex-column">
-            <a class="nav-link-ponto" href="#item-1">Descrição</a>
-            <a class="nav-link-ponto" href="#item-2">Valores</a>
-            <a class="nav-link-ponto" href="#item-3">Distância</a>
-            <a class="nav-link-ponto" href="#item-4">Resumo</a>
-          </nav>
-          <a href="https://api.whatsapp.com/send?phone=55 86 9410-9118&text=Olá!%20Vi%20sobre%20o%20{{ ponto [1] }}%20no%20Veja%20Pedro%20II.%20Gostaria%20de%20obter%20informações%20sobre%20as%20opções%20de%20roteiros%20e%20como%20participar." class="btn btn-primary col-md-6 my-2">Tenho Interesse</a>
+        <nav class="nav nav-pills flex-column my-3">
+          <ul class="nav">
+            <li class="nav-item">
+              <a class="nav-link-ponto" href="#item-1">Descrição</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-ponto" href="#item-2">Valores</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-ponto" href="#item-3">Distância</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link-ponto" href="#item-4">Resumo</a>
+            </li>
+              
+          </ul>
         </nav>
-      </div>
-    
-      <div class="col-8">
-        <div class="pontoContainer">
+        <div class="pontoContainer h-75">
           <div id="item-1">
             <h4>Descrição</h4>
             <p>{{ ponto [2] }}</p>
@@ -122,10 +125,9 @@
           <div id="item-4">
             <h4>Resumo</h4>
             <p>{{ ponto [7] }}</p>
+            <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=55 86 9410-9118&text=Olá!%20Vi%20sobre%20o%20{{ ponto [1] }}%20no%20Veja%20Pedro%20II.%20Gostaria%20de%20obter%20informações%20sobre%20as%20opções%20de%20roteiros%20e%20como%20participar.">Tenho Interesse</a>
           </div>
-      </div>
-    </div>
-    </div>
+        </div>
   </div>
   <footer class="py-3 my-0">
     <ul class="nav justify-content-center border-bottom pb-3 mb-3">
