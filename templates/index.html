@@ -65,16 +65,29 @@
         <div class="carousel-item active">
           <a href="/ponto/5">
             <img src="{{url_for('static', filename='img/mirante_gritador1.png')}}" class="d-block w-100 h-c" alt="...">
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Mirante do Gritador</h5>
+              <p>Contato direto com a natureza, 30 min. de transporte em estrada pavimentada para se chegar um Ponto de Contemplação da paisagem, com vista bucólica a 729m de Altitude.</p>
+            </div>
           </a>
         </div>
         <div class="carousel-item">
           <a href="/ponto/4">
             <img src="{{url_for('static', filename='img/city_tour2.png')}}" class="d-block w-100 h-c" alt="...">
+            <div class="carousel-caption d-none d-md-block">
+              <h5>City Tour</h5>
+              <p>Visita panorâmica ao Casario do final do século XIX.</p>
+            </div>
           </a>
         </div>
         <div class="carousel-item">
           <a href="/ponto/3">
-            <img src="{{url_for('static', filename='img/circuito_minerais4.png')}}" class="d-block w-100 h-c" alt="...">
+            <img src="{{url_for('static', filename='img/circuito_minerais1.png')}}" class="d-block w-100 h-c" alt="...">
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Circuitos dos minerais</h5>
+              <p>Passeio panorâmico nos garimpos de extração da pedra Opala e finalizando com visita na cidade, aos centros de beneficiamento e confecção de joias artesanais em arranjos produtivos.
+              </p>
+            </div>
           </a>
         </div>
       </div>
@@ -136,7 +149,7 @@
 <script>
   function scrollContainer(direction) {
   var container = document.getElementById('cardContainer');
-  var scrollAmount = 325; // Largura do cartão + margem
+  var scrollAmount = 320; // Largura do cartão + margem
   container.scrollLeft += scrollAmount * direction;
 }
 </script>

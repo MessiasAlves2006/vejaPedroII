@@ -6087,9 +6087,9 @@ textarea.form-control-lg {
 
 .carousel-caption {
   position: absolute;
-  right: 45%;
+  right: 15%;
   bottom: 1.25rem;
-  left: 80%;
+  left: 15%;
   padding-top: 1.25rem;
   padding-bottom: 1.25rem;
   color: #fff;
@@ -7470,7 +7470,7 @@ footer {
   border-radius: 16px;
   position: fixed;
   bottom: 10px;
-  right: 50px;
+  right: 10px;
   z-index: 1000;
 }
 
