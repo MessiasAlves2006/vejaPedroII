@@ -46,6 +46,9 @@ DATABASE = 'vp2.db'
 def conectar_bd():
     return sqlite3.connect(DATABASE)
 
+@app.route('/.well-known/pki-validation/D512163BF020FACB9CF9FB238CA9AD23.txt')
+def validation():
+    return render_template('D512163BF020FACB9CF9FB238CA9AD23.txt')
 
 @app.route('/')
 def index():
