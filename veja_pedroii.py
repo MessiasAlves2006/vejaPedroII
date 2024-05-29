@@ -6,16 +6,6 @@ import secrets
 import string
 import os
 
-def gerar_chave_aleatoria(tamanho):
-    caracteres = string.ascii_letters + string.digits + string.punctuation
-    chave_aleatoria = ''.join(secrets.choice(caracteres) for i in range(tamanho))
-    return chave_aleatoria
-
-if 'CHAVE_SECRETA' not in os.environ:
-    tamanho_da_chave = 16  
-    chave = gerar_chave_aleatoria(tamanho_da_chave)
-    os.environ['CHAVE_SECRETA'] = chave  
-
 chave_secreta = os.getenv('CHAVE_SECRETA')
   
 def is_superuser(usuario_id):
