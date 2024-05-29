@@ -6,7 +6,17 @@ import secrets
 import string
 import os
 
-chave = "vejap2"
+def gerar_chave_aleatoria(tamanho):
+    caracteres = string.ascii_letters + string.digits + string.punctuation
+    chave_aleatoria = ''.join(secrets.choice(caracteres) for i in range(tamanho))
+    return chave_aleatoria
+
+if 'CHAVE_SECRETA' not in os.environ:
+    tamanho_da_chave = 16  
+    chave = gerar_chave_aleatoria(tamanho_da_chave)
+    os.environ['CHAVE_SECRETA'] = chave  
+
+chave_secreta = os.getenv('CHAVE_SECRETA')
   
 def is_superuser(usuario_id):
     with conectar_bd() as con:
@@ -25,7 +35,7 @@ def superuser_required(f):
     return decorated_function
 
 app= Flask(__name__)
-app.config['SECRET_KEY'] = chave
+app.config['SECRET_KEY'] = chave_secreta
 app.config['MAIL_SERVER'] = 'smtp-mail.outlook.com'
 app.config['MAIL_PORT'] = 587
 app.config['MAIL_USE_TLS'] = True
@@ -33,7 +43,7 @@ app.config['MAIL_USERNAME'] = 'no-reply.vejapedroii@outlook.com'
 app.config['MAIL_PASSWORD'] = 'rcLS6t9Sf_i.vM:'
 app.config['MAIL_DEFAULT_SENDER'] = 'no-reply.vejapedroii@outlook.com'
 mail = Mail(app)
-app.secret_key = chave
+app.secret_key = chave_secreta
 DATABASE = 'vp2.db'
 
 def conectar_bd():
@@ -47,9 +57,9 @@ def index():
 
 @app.route('/search', methods=['POST'])
 def search():
-    pesquisa = request.form['pesquisar']
+    pesquisa = request.form['pesquisar'].upper()
     with conectar_bd() as con:
-        resultado = con.execute('SELECT id FROM pontos WHERE nome = ?', (pesquisa,)).fetchone()
+        resultado = con.execute('SELECT id FROM pontos WHERE UPPER(nome) = ?', (pesquisa,)).fetchone()
         if resultado:
             return redirect(url_for('exibir_ponto', id=resultado[0]))
         else:
