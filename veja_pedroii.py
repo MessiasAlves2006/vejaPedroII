@@ -6,14 +6,7 @@ import secrets
 import string
 import os
 
-def gerar_chave_aleatoria(tamanho):
-    caracteres = string.ascii_letters + string.digits + string.punctuation
-    chave_aleatoria = ''.join(secrets.choice(caracteres) for i in range(tamanho))
-    return chave_aleatoria
-
-os.environ['TAMANHO_DA_CHAVE'] = '16'
-tamanho_da_chave = int(os.getenv('TAMANHO_DA_CHAVE'))
-chave = gerar_chave_aleatoria(tamanho_da_chave)
+chave = "corithians"
   
 def is_superuser(usuario_id):
     with conectar_bd() as con:
