@@ -6,7 +6,7 @@ import secrets
 import string
 import os
 
-chave = "corithians"
+chave = "vejap2"
   
 def is_superuser(usuario_id):
     with conectar_bd() as con:
