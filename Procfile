@@ -1,1 +1,1 @@
-web: uwsgi --http :5000 --wsgi-file veja_pedroii.py --callable app --stats 127.0.0.1:9191
+web: gunicorn veja_pedroii:app
