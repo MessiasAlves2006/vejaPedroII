@@ -1,12 +1,14 @@
 from flask import Flask, render_template, request, redirect, url_for, session, flash, abort
 from flask_mail import Mail, Message
 from functools import wraps
+from dotenv import load_dotenv
 import sqlite3
 import secrets
 import string
 import os
 
-chave_secreta = os.getenv('CHAVE_SECRETA')
+load_dotenv()  
+chave = os.environ['chave']
   
 def is_superuser(usuario_id):
     with conectar_bd() as con:
@@ -25,7 +27,7 @@ def superuser_required(f):
     return decorated_function
 
 app= Flask(__name__)
-app.config['SECRET_KEY'] = chave_secreta
+app.config['SECRET_KEY'] = chave
 app.config['MAIL_SERVER'] = 'smtp-mail.outlook.com'
 app.config['MAIL_PORT'] = 587
 app.config['MAIL_USE_TLS'] = True
@@ -33,7 +35,7 @@ app.config['MAIL_USERNAME'] = 'no-reply.vejapedroii@outlook.com'
 app.config['MAIL_PASSWORD'] = 'rcLS6t9Sf_i.vM:'
 app.config['MAIL_DEFAULT_SENDER'] = 'no-reply.vejapedroii@outlook.com'
 mail = Mail(app)
-app.secret_key = chave_secreta
+app.secret_key = chave
 DATABASE = 'vp2.db'
 
 def conectar_bd():
