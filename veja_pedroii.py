@@ -2,18 +2,54 @@ from flask import Flask, render_template, request, redirect, url_for, session, f
 from flask_mail import Mail, Message
 from functools import wraps
 from dotenv import load_dotenv
-import sqlite3
+import mysql.connector
 import secrets
 import string
 import os
 
 load_dotenv()  
 chave = os.environ['chave']
-  
+
+app= Flask(__name__)
+app.config['SECRET_KEY'] = chave
+app.config['MAIL_SERVER'] = 'smtp-mail.outlook.com'
+app.config['MAIL_PORT'] = 587
+app.config['MAIL_USE_TLS'] = True
+app.config['MAIL_USERNAME'] = 'no-reply.vejapedroii@outlook.com'
+app.config['MAIL_PASSWORD'] = 'rcLS6t9Sf_i.vM:'
+app.config['MAIL_DEFAULT_SENDER'] = 'no-reply.vejapedroii@outlook.com'
+mail = Mail(app)
+app.secret_key = chave
+
+app.config['MYSQL_HOST'] = 'localhost'
+app.config['MYSQL_USER'] = 'root'
+app.config['MYSQL_PASSWORD'] = '120506'
+app.config['MYSQL_DB'] = 'vp2'
+
+mysql_conn = mysql.connector.connect(
+    host=app.config['MYSQL_HOST'],
+    user=app.config['MYSQL_USER'],
+    password=app.config['MYSQL_PASSWORD'],
+    database=app.config['MYSQL_DB']
+)
+
+def conectar_bd():
+    return mysql.connector.connect(
+        host='localhost',
+        user='root',
+        password='120506',
+        database='vp2'
+    )
+db = conectar_bd()
+cursor = db.cursor()
+cursor.close()
+db.close()
+
+
 def is_superuser(usuario_id):
     with conectar_bd() as con:
-        cursor = con.cursor()
-        cursor.execute('SELECT is_superuser FROM usuarios WHERE id = ?', (usuario_id,))
+        cursor = mysql_conn.cursor()
+        cursor.execute('SELECT is_superuser FROM usuarios WHERE id = %s', (usuario_id,))
         resultado = cursor.fetchone()
         return resultado and resultado[0] == 1
 
@@ -26,32 +62,19 @@ def superuser_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
-app= Flask(__name__)
-app.config['SECRET_KEY'] = chave
-app.config['MAIL_SERVER'] = 'smtp-mail.outlook.com'
-app.config['MAIL_PORT'] = 587
-app.config['MAIL_USE_TLS'] = True
-app.config['MAIL_USERNAME'] = 'no-reply.vejapedroii@outlook.com'
-app.config['MAIL_PASSWORD'] = 'rcLS6t9Sf_i.vM:'
-app.config['MAIL_DEFAULT_SENDER'] = 'no-reply.vejapedroii@outlook.com'
-mail = Mail(app)
-app.secret_key = chave
-DATABASE = 'vp2.db'
-
-def conectar_bd():
-    return sqlite3.connect(DATABASE)
-
 @app.route('/')
 def index():
-    with conectar_bd() as con:
-        pontos = con.execute('SELECT * FROM pontos').fetchall()
+    cursor = mysql_conn.cursor()
+    cursor.execute('SELECT * FROM pontos')
+    pontos = cursor.fetchall()
     return render_template('index.html', pontos=pontos)
 
 @app.route('/search', methods=['POST'])
 def search():
     pesquisa = request.form['pesquisar'].upper()
     with conectar_bd() as con:
-        resultado = con.execute('SELECT id FROM pontos WHERE UPPER(nome) = ?', (pesquisa,)).fetchone()
+        cursor = mysql_conn.cursor()
+        resultado = cursor.execute('SELECT id FROM pontos WHERE UPPER(nome) = ?', (pesquisa,)).fetchone()
         if resultado:
             return redirect(url_for('exibir_ponto', id=resultado[0]))
         else:
@@ -61,7 +84,9 @@ def search():
 @app.route('/explorer')
 def explorer():
     with conectar_bd() as con:
-        pontos = con.execute('SELECT * FROM pontos').fetchall()
+        cursor = mysql_conn.cursor()
+        cursor.execute('SELECT * FROM pontos')
+        pontos = cursor.fetchall()
         trilhas_cachoeiras = [ponto for ponto in pontos if ponto[11] == "Trilhas e Cachoeiras"]
         mirantes_paisagens = [ponto for ponto in pontos if ponto[11] == "Mirantes e Paisagens"]
         historico_cultural = [ponto for ponto in pontos if ponto[11] == "Histórico e Cultural"]
@@ -70,20 +95,24 @@ def explorer():
 @app.route('/ponto/<int:id>')
 def exibir_ponto(id):
     with conectar_bd() as con:
-        ponto = con.execute('SELECT * FROM pontos WHERE id = ?', (id,)).fetchone()
+        cursor = mysql_conn.cursor()
+        ponto = cursor.execute('SELECT * FROM pontos WHERE id = ?', (id,)).fetchone()
     return render_template('ponto.html', ponto=ponto)
 
 @app.route('/guias')
 def guias():
     with conectar_bd() as con:
-        guias = con.execute('SELECT * FROM guias').fetchall()
+        cursor = mysql_conn.cursor()
+        guias = cursor.execute('SELECT * FROM guias').fetchall()
     return render_template('guias.html', guias=guias)
 
 @app.route('/listar')
 @superuser_required
 def listar_Ponto():
     with conectar_bd() as con:
-        pontos = con.execute('SELECT * FROM pontos').fetchall()
+        cursor = mysql_conn.cursor()
+        cursor.execute('SELECT * FROM pontos')
+        pontos = cursor.fetchall()
     return render_template('listar_ponto.html', pontos=pontos)
 
 @app.route('/adicionar')
@@ -108,15 +137,15 @@ def adicionar_ponto():
     grau_dificuldade = request.form['grau_dificuldade']
     distancia = request.form['distancia']
     with conectar_bd() as con:
-        con.execute('INSERT INTO pontos (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria, grau_dificuldade, distancia) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)', (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria, grau_dificuldade, distancia))
-        con.commit()
+        cursor = mysql_conn.cursor()
+        cursor.execute('INSERT INTO pontos (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria, grau_dificuldade, distancia) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)', (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria, grau_dificuldade, distancia))
     return redirect(url_for('listar_Ponto'))
 
 @app.route('/editar/<int:id>')
 @superuser_required
 def editar_ponto(id):
-    with conectar_bd() as con:
-        ponto = con.execute('SELECT * FROM pontos WHERE id = ?', (id,)).fetchone()
+    with conectar_bd() as cursor:
+        ponto = cursor.execute('SELECT * FROM pontos WHERE id = ?', (id,)).fetchone()
     return render_template('editar_ponto.html', ponto=ponto)
 
 @app.route('/atualizar/<int:id>', methods=['POST'])
@@ -136,23 +165,26 @@ def atualizar_ponto(id):
     grau_dificuldade = request.form['grau_dificuldade']
     distancia = request.form['distancia']
     with conectar_bd() as con:
-        con.execute('UPDATE pontos SET nome=?, descricao=?, valor_uma_pessoa=?, valor_duas_cinco_pessoas=?, valor_seis_dez_pessoas=?, valor_acima_dez_pessoas=?, descricao_resumida=?, fotos1=?, fotos2=?, fotos3=?, categoria=?, grau_dificuldade=?, distancia=? WHERE id=?', (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria, grau_dificuldade, distancia, id))
-        con.commit()
+        cursor = mysql_conn.cursor()
+        cursor.execute('UPDATE pontos SET nome=%s, descricao=%s, valor_uma_pessoa=%s, valor_duas_cinco_pessoas=%s, valor_seis_dez_pessoas=%s, valor_acima_dez_pessoas=%s, descricao_resumida=%s, fotos1=%s, fotos2=%s, fotos3=%s, categoria=%s, grau_dificuldade=%s, distancia=%s WHERE id=%s', (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria, grau_dificuldade, distancia, id))
+        cursor.commit()
     return redirect(url_for('listar_Ponto'))
 
 @app.route('/excluir/<int:id>')
 @superuser_required
 def excluir_ponto(id):
     with conectar_bd() as con:
-        con.execute('DELETE FROM pontos WHERE id = ?', (id,))
-        con.commit()
+        cursor = mysql_conn.cursor()
+        cursor.execute('DELETE FROM pontos WHERE id = ?', (id,))
+        cursor.commit()
     return redirect(url_for('listar_Ponto'))
 
 @app.route('/listar_guias')
 @superuser_required
 def listar_Guia():
     with conectar_bd() as con:
-        guias = con.execute('SELECT * FROM Guias').fetchall()
+        cursor = mysql_conn.cursor()
+        guias = cursor.execute('SELECT * FROM Guias').fetchall()
     return render_template('listar_guia.html', guias=guias)
 
 @app.route('/adicionar_guias')
@@ -168,15 +200,17 @@ def adicionar_guia():
     instagram = request.form['instagram']
     foto = request.form['foto']
     with conectar_bd() as con:
-        con.execute('INSERT INTO guias (nome, formacao, instagram, foto) VALUES (?,?,?,?,?)', (nome, formacao, instagram, foto))
-        con.commit()
+        cursor = mysql_conn.cursor()
+        cursor.execute('INSERT INTO guias (nome, formacao, instagram, foto) VALUES (?,?,?,?,?)', (nome, formacao, instagram, foto))
+        cursor.commit()
     return redirect(url_for('listar_Guia'))
 
 @app.route('/editar_guia/<int:id>')
 @superuser_required
 def editar_guia(id):
     with conectar_bd() as con:
-        guia = con.execute('SELECT * FROM guias WHERE id = ?', (id,)).fetchone()
+        cursor = mysql_conn.cursor()
+        guia = cursor.execute('SELECT * FROM guias WHERE id = ?', (id,)).fetchone()
     return render_template('editar_guia.html', guia=guia)
 
 @app.route('/atualizar_guia/<int:id>', methods=['POST'])
@@ -187,16 +221,18 @@ def atualizar_guia(id):
     instagram = request.form['instagram']
     foto = request.form['foto']
     with conectar_bd() as con:
-        con.execute('UPDATE guias SET nome=?, formacao=?, instagram=?, foto=? WHERE id=?', (nome, formacao, instagram, foto, id))
-        con.commit()
+        cursor = mysql_conn.cursor()
+        cursor.execute('UPDATE guias SET nome=?, formacao=?, instagram=?, foto=? WHERE id=?', (nome, formacao, instagram, foto, id))
+        cursor.commit()
     return redirect(url_for('listar_Guia'))
 
 @app.route('/excluir_guia/<int:id>')
 @superuser_required
 def excluir_guia(id):
     with conectar_bd() as con:
-        con.execute('DELETE FROM guias WHERE id = ?', (id,))
-        con.commit()
+        cursor = mysql_conn.cursor()
+        cursor.execute('DELETE FROM guias WHERE id = ?', (id,))
+        cursor.commit()
     return redirect(url_for('listar_Guia'))
 
 @app.route('/login')
@@ -209,8 +245,8 @@ def login_usuario():
     senha = request.form['senha']
     
     with conectar_bd() as con:
-        cursor = con.cursor()
-        cursor.execute("SELECT * FROM usuarios WHERE email = ?", (email,))
+        cursor = mysql_conn.cursor()
+        cursor.execute("SELECT * FROM usuarios WHERE email = %s", (email,))
         usuario = cursor.fetchone()
         
         if usuario and usuario[3] == senha:
@@ -230,7 +266,7 @@ def cadastrar_usuario():
     email = request.form['email']
     senha = request.form['senha']
     with conectar_bd() as con:
-        cursor = con.cursor()
+        cursor = mysql_conn.cursor()
         cursor.execute('SELECT * FROM usuarios WHERE email = ?', (email,))
         usuario_existente = cursor.fetchone()
         if usuario_existente:
@@ -238,7 +274,7 @@ def cadastrar_usuario():
             return redirect(url_for('inserir_user'))  
         else:
             cursor.execute('INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)', (nome, email, senha))
-            con.commit()
+            cursor.commit()
             flash('Cadastro realizado com sucesso!', 'success')
             return redirect(url_for('login'))
 
@@ -248,7 +284,7 @@ def recuperar_senha():
         if 'email' in request.form:
             email = request.form['email']
             with conectar_bd() as con:
-                cursor = con.cursor()
+                cursor = mysql_conn.cursor()
                 cursor.execute("SELECT * FROM usuarios WHERE email = ?", (email,))
                 email_verificado = cursor.fetchone()
                 if email_verificado:
@@ -257,7 +293,7 @@ def recuperar_senha():
                         codigo_recuperacao = secrets.randbelow(1000000)
                     
                     cursor.execute("UPDATE usuarios SET codigo_recuperacao = ? WHERE email = ?", (codigo_recuperacao, email))
-                    con.commit()
+                    cursor.commit()
                     
                     msg = Message('Recuperação de Senha', sender='no-reply.vejapedroii@outlook.com', recipients=[email])
                     msg.html = render_template('email_recuperacao_senha.html', codigo=codigo_recuperacao)
@@ -271,8 +307,7 @@ def recuperar_senha():
 
         elif 'codigo' in request.form:
             codigo_usuario = request.form['codigo']
-            with conectar_bd() as con:
-                cursor = con.cursor()
+            with conectar_bd() as cursor:
                 cursor.execute("SELECT * FROM usuarios WHERE codigo_recuperacao = ?", (codigo_usuario,))
                 usuario = cursor.fetchone()
                 if usuario:
@@ -289,7 +324,9 @@ def exibir_perfil():
     usuario_id = session.get('usuario_logado')
     if usuario_id:
         with conectar_bd() as con:
-            usuario = con.execute('SELECT * FROM usuarios WHERE id = ?', (usuario_id,)).fetchone()
+            cursor = mysql_conn.cursor()
+            cursor.execute('SELECT * FROM usuarios WHERE id = %s', (usuario_id,))
+            usuario = cursor.fetchone()
         if usuario:
             return render_template('configurar_perfil.html', usuario=usuario, is_superuser=is_superuser(usuario_id))
         else:
@@ -304,8 +341,9 @@ def atualizar_usuario(id):
     email = request.form['email']
     senha = request.form['senha']
     with conectar_bd() as con:
-        con.execute('UPDATE usuarios SET nome=?, email=?, senha=? WHERE id=?', (nome, email, senha, id))
-        con.commit()
+        cursor = mysql_conn.cursor()
+        cursor.execute('UPDATE usuarios SET nome=?, email=?, senha=? WHERE id=?', (nome, email, senha, id))
+        cursor.commit()
     flash('Credenciais alterado com sucesso', 'info')
     return redirect(url_for('exibir_perfil'))
 

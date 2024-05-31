@@ -3871,6 +3871,13 @@ textarea.form-control-lg {
   width: 15.5rem;
 }
 
+.text-body-secondary{
+  display: flex; 
+  gap: 5px;
+  white-space: nowrap;
+
+}
+
 .navbar-brand {
   padding-top: var(--bs-navbar-brand-padding-y);
   padding-bottom: var(--bs-navbar-brand-padding-y);
