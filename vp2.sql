@@ -1,3 +1,4 @@
+-- SQLBook: Code
 CREATE DATABASE vp2;
 
 USE vp2;

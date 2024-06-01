@@ -3871,7 +3871,7 @@ textarea.form-control-lg {
   width: 15.5rem;
 }
 
-.text-body-secondary{
+.text-body-secondary-explorer{
   display: flex; 
   gap: 5px;
   white-space: nowrap;
