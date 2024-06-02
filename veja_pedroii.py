@@ -31,6 +31,7 @@ def is_superuser(usuario_id):
     cursor = conn.cursor()
     cursor.execute('SELECT is_superuser FROM usuarios WHERE id = %s', (usuario_id,))
     resultado = cursor.fetchone()
+    cursor.close()
     return resultado and resultado[0] == 1
 
 def superuser_required(f):
@@ -181,7 +182,6 @@ def atualizar_ponto(id):
     cursor.execute(query, values)
     conn.commit()
     cursor.close()
-    conn.close()
     return redirect(url_for('listar_Ponto'))
 
 @app.route('/excluir/<int:id>')
