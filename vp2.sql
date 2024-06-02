@@ -1,7 +1,6 @@
--- SQLBook: Code
-CREATE DATABASE vp2;
 
-USE vp2;
+
+USE freedb_vejap2;
 
 CREATE TABLE pontos (
     id INTEGER PRIMARY KEY AUTO_INCREMENT,
