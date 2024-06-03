@@ -195,14 +195,14 @@ p {
 .container-ponto {
   max-width: 90vw;
   position: relative;
-  height: 18rem; 
+  height: 25rem; 
   margin: auto;
 }
 
 .pontoContainer {
   display: block;
   overflow-y: scroll;
-  height: 18rem;
+  height: 22rem;
   scroll-behavior: smooth;
 }
 
