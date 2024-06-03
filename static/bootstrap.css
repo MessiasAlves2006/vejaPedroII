@@ -3871,6 +3871,10 @@ textarea.form-control-lg {
   width: 15.5rem;
 }
 
+.footer-z{
+  z-index: 1000;
+}
+
 .text-body-secondary-explorer{
   display: flex; 
   gap: 5px;
