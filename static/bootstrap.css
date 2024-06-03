@@ -202,7 +202,7 @@ p {
 .pontoContainer {
   display: block;
   overflow-y: scroll;
-  height: 22rem;
+  height: 25rem;
   scroll-behavior: smooth;
 }
 
@@ -3871,8 +3871,8 @@ textarea.form-control-lg {
   width: 15.5rem;
 }
 
-.footer-z{
-  z-index: 1000;
+.footer{
+  margin-top: 2rem;
 }
 
 .text-body-secondary-explorer{
