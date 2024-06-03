@@ -195,8 +195,9 @@ p {
 .container-ponto {
   max-width: 90vw;
   position: relative;
-  height: 20rem; 
+  height: 25rem; 
   margin: auto;
+  margin-bottom: 2rem;
 }
 
 .pontoContainer {
