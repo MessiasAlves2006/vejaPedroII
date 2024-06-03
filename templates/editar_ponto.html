@@ -58,10 +58,6 @@
         <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="valor_seis_dez_pessoas" name="valor_seis_dez_pessoas" value="{{ ponto [5] }}">
       </div>
       <div class="mx-5 py-3">
-        <label for="exampleInputEmail1" class="form-label">Valor acima de dez pessoas</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="valor_acima_dez_pessoas" name="valor_acima_dez_pessoas" value="{{ ponto [6] }}">
-      </div>
-      <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Distância</label>
         <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="distancia" name="distancia" value="{{ ponto [13] }}">
       </div>
@@ -85,9 +81,9 @@
         <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="fotos3" name="fotos3" value="{{ ponto[10] }}">
       </div>
       <div class="form-check mx-5 py-3">
-        <input class="form-check-input" type="radio" id="categoria" name="categoria" value="Trilhas e Cachoeiras" {% if ponto[11] == "Trilhas e Cachoeiras" %} checked {% endif %}>
+        <input class="form-check-input" type="radio" id="categoria" name="categoria" value="Cachoeiras" {% if ponto[11] == "Cachoeiras" %} checked {% endif %}>
         <label class="form-check-label" for="flexRadioDefault1">
-          Trilhas e Cachoeiras
+          Cachoeiras
         </label>
       </div>
       <div class="form-check mx-5 py-3">

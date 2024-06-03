@@ -13,15 +13,17 @@ host = os.environ['host']
 user = os.environ['user']
 password = os.environ['password']
 database = os.environ['database']
+email = os.environ['email']
+email_senha = os.environ['email_senha']
 
 app= Flask(__name__)
 app.config['SECRET_KEY'] = chave
 app.config['MAIL_SERVER'] = 'smtp-mail.outlook.com'
 app.config['MAIL_PORT'] = 587
 app.config['MAIL_USE_TLS'] = True
-app.config['MAIL_USERNAME'] = 'no-reply.vejapedroii@outlook.com'
-app.config['MAIL_PASSWORD'] = 'rcLS6t9Sf_i.vM:'
-app.config['MAIL_DEFAULT_SENDER'] = 'no-reply.vejapedroii@outlook.com'
+app.config['MAIL_USERNAME'] = email
+app.config['MAIL_PASSWORD'] = email_senha
+app.config['MAIL_DEFAULT_SENDER'] = email
 mail = Mail(app)
 app.secret_key = chave
 
@@ -76,10 +78,10 @@ def explorer():
     pontos = cursor.fetchall()
     cursor.close()
     conn.close()
-    trilhas_cachoeiras = [ponto for ponto in pontos if ponto[11] == "Trilhas e Cachoeiras"]
+    cachoeiras = [ponto for ponto in pontos if ponto[11] == "Cachoeiras"]
     mirantes_paisagens = [ponto for ponto in pontos if ponto[11] == "Mirantes e Paisagens"]
     historico_cultural = [ponto for ponto in pontos if ponto[11] == "Histórico e Cultural"]
-    return render_template('explorer.html', trilhas_cachoeiras=trilhas_cachoeiras, mirantes_paisagens=mirantes_paisagens, historico_cultural=historico_cultural) 
+    return render_template('explorer.html', cachoeiras=cachoeiras, mirantes_paisagens=mirantes_paisagens, historico_cultural=historico_cultural) 
 
 @app.route('/ponto/<int:id>')
 def exibir_ponto(id):
@@ -125,7 +127,8 @@ def adicionar_ponto():
     valor_uma_pessoa = request.form['valor_uma_pessoa']
     valor_duas_cinco_pessoas = request.form['valor_duas_cinco_pessoas']
     valor_seis_dez_pessoas = request.form['valor_seis_dez_pessoas']
-    valor_acima_dez_pessoas = request.form['valor_acima_dez_pessoas']
+    valor_acima_dez = float(valor_seis_dez_pessoas)
+    valor_acima_dez_pessoas = str((valor_acima_dez * 0.1))
     descricao_resumida = request.form['descricao_resumida']
     fotos1 = request.form['fotos1']
     fotos2 = request.form['fotos2']
@@ -163,7 +166,8 @@ def atualizar_ponto(id):
     valor_uma_pessoa = request.form['valor_uma_pessoa']
     valor_duas_cinco_pessoas = request.form['valor_duas_cinco_pessoas']
     valor_seis_dez_pessoas = request.form['valor_seis_dez_pessoas']
-    valor_acima_dez_pessoas = request.form['valor_acima_dez_pessoas']
+    valor_acima_dez = float(valor_seis_dez_pessoas)
+    valor_acima_dez_pessoas = str((valor_acima_dez * 0.1))
     descricao_resumida = request.form['descricao_resumida']
     fotos1 = request.form['fotos1']
     fotos2 = request.form['fotos2']
@@ -455,7 +459,6 @@ def logout():
     else:
         flash('Você não está logado.', 'error')
     return redirect(url_for('login'))
-
 
 if __name__ == '__main__':
     app.run(debug=True)
