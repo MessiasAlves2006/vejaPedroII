@@ -6935,6 +6935,14 @@ footer {
   margin-top: 150px;
 }
 
+.text-body{
+  align-items: center;
+  font-size: 20px;
+  width: 600px;
+  margin: 1rem 0 0 1rem;
+  white-space: normal;
+}
+
 .fixed-bottom {
   position: fixed;
   right: 0;
