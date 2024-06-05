@@ -1,1 +1,1 @@
-web: gunicorn veja_pedroii:app
+web: gunicorn main:app
