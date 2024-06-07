@@ -38,7 +38,7 @@
     </div>
   </nav>
     <main class="form-signin w-50 m-auto">
-        <form action="/login_usuario2" method="post">
+        <form action="{{ url_for('usuarios.login_usuario')}}" method="post">
           <div class="form-floating">
             <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" id="email" name="email">
             <label for="floatingInput">Email</label>
@@ -47,7 +47,7 @@
             <input type="password" class="form-control" id="floatingPassword" placeholder="Password" id="senha" name="senha">
             <label for="floatingPassword">Password</label>
           </div>
-          <p class="ms-2"><a href="/recuperar_senha">Esqueceu sua senha?</a></p>
+          <p class="ms-2"><a href="{{ url_for('usuarios.recuperar_senha')}}">Esqueceu sua senha?</a></p>
           <button class="btn btn-success ms-6 w-50 my-5" type="submit">Entra</button>
         </form>
         {% with messages = get_flashed_messages(with_categories=true) %}

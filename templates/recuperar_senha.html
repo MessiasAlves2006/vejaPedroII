@@ -57,7 +57,7 @@
         
         {% if 'codigo_enviado' in session %}
         <main class="form-signin w-50 m-auto">
-            <form action="/recuperar_senha" method="post">
+            <form action="{{ url_for('usuarios.recuperar_senha')}}" method="post">
               <div class="form-floating">
                 <input type="text" class="form-control" id="codigo" name="codigo" placeholder="Código de Recuperação" required>
                 <label for="codigo">Código de Recuperação</label>

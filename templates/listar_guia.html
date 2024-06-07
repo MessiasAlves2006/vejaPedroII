@@ -51,9 +51,9 @@
         <td>{{ guia[1] }}</td>
         <td><img src="{{ guia[5] }}" alt="" style="max-width: 5rem;"></img></td>
         <td>
-            <a href="{{url_for('editar_guia',
+            <a href="{{url_for('guias.editar_guia',
             id=guia[0])}}">Editar</a>
-            <a href="{{url_for('excluir_guia',
+            <a href="{{url_for('guias.excluir_guia',
             id=guia[0])}}">Excluir</a>
         </td>
         </tr>
@@ -61,7 +61,7 @@
         {% endfor %}
     </table>
     </div>
-    <a href="/adicionar_guias"><button type="submit" class="btn btn-primary mx-4 px-3 my-5">Cadastrar</button></a>
+    <a href="{{ url_for('guias.inserir_guia')}}"><button type="submit" class="btn btn-primary mx-4 px-3 my-5">Cadastrar</button></a>
     <footer class="py-3 my-0">
         <ul class="nav justify-content-center border-bottom pb-3 mb-3">
           <li class="nav-item"><a href="/" class="nav-link px-2 text-body-secondary">Início</a></li>

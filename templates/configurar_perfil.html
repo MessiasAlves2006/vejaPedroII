@@ -43,7 +43,7 @@
         {% endfor %}
       {% endif %}
     {% endwith %}
-    <form action="{{ url_for('atualizar_usuario', id=usuario[0]) }}" method="post">
+    <form action="{{ url_for('usuarios.atualizar_usuario', id=usuario[0]) }}" method="post">
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Nome</label>
         <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="nome" name="nome" value="{{ usuario[1] }}">

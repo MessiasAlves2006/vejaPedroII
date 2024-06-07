@@ -36,7 +36,7 @@
           </div>
         </div>
     </nav>
-    <form action="{{ url_for('atualizar_guia', id=guia[0]) }}" method="post">
+    <form action="{{ url_for('guias.atualizar_guia', id=guia[0]) }}" method="post">
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Nome</label>
         <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="nome" name="nome" value="{{ guia[1] }}">
@@ -47,11 +47,11 @@
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Instagram</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="instagram" name="instagram" value="{{ guia[4] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="instagram" name="instagram" value="{{ guia[3] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Foto 1</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="foto" name="foto" value="{{ guia[5] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="foto" name="foto" value="{{ guia[4] }}">
       </div>
       <button type="submit" value="Inserir" class="btn btn-primary mx-3 px-3 my-4">Cadastrar</button>
     </form>

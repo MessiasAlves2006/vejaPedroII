@@ -1,26 +1,42 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, url_for, request, redirect
+from dotenv import load_dotenv
+from functools import wraps
+import mysql.connector
+import secrets
+import string
+import os
+from routes.usuarios import superuser_required
 
 guias_route = Blueprint('guias', __name__)
 
-@guias_route.route('/guias')
-def guias():
+load_dotenv()  
+host = os.environ['host']
+user = os.environ['user']
+password = os.environ['password']
+database = os.environ['database']
+
+def obter_guias():
     conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
     cursor = conn.cursor()
     cursor.execute('SELECT * FROM guias')
     guias = cursor.fetchall()
     cursor.close()
     conn.close()
-    return render_template('guias.html', guias=guias)
+    return guias
+
+def selecionando_guia(id):
+    conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
+    cursor = conn.cursor()
+    cursor.execute('SELECT * FROM guias WHERE id = %s', (id,))
+    guia = cursor.fetchone()
+    cursor.close()
+    conn.close()
+    return guia
 
 @guias_route.route('/listar_guias')
 @superuser_required
 def listar_Guia(): 
-    conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor()
-    cursor.execute('SELECT * FROM Guias')
-    guias = cursor.fetchall()
-    cursor.close()
-    conn.close()
+    guias = obter_guias()
     return render_template('listar_guia.html', guias=guias)
 
 @guias_route.route('/adicionar_guias')
@@ -43,17 +59,12 @@ def adicionar_guia():
     conn.commit()
     cursor.close()
     conn.close()
-    return redirect(url_for('listar_Guia'))
+    return redirect(url_for('guias.listar_Guia'))
 
 @guias_route.route('/editar_guia/<int:id>')
 @superuser_required
 def editar_guia(id):
-    conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor()
-    cursor.execute('SELECT * FROM guias WHERE id = %s', (id,))
-    guia = cursor.fetchone()
-    cursor.close()
-    conn.close()
+    guia = selecionando_guia(id)
     return render_template('editar_guia.html', guia=guia)
 
 @guias_route.route('/atualizar_guia/<int:id>', methods=['POST'])
@@ -63,12 +74,13 @@ def atualizar_guia(id):
     formacao = request.form['formacao']
     instagram = request.form['instagram']
     foto = request.form['foto']
+
     query = """
         UPDATE guias
         SET nome = %s,
             formacao = %s,
             instagram = %s,
-            foto = %s,
+            foto = %s
         WHERE id = %s
     """
     values = (
@@ -80,7 +92,7 @@ def atualizar_guia(id):
     conn.commit()
     cursor.close()
     conn.close()
-    return redirect(url_for('listar_Guia'))
+    return redirect(url_for('guias.listar_Guia'))
 
 @guias_route.route('/excluir_guia/<int:id>')
 @superuser_required
@@ -93,4 +105,7 @@ def excluir_guia(id):
     conn.commit()
     cursor.close()
     conn.close()
-    return redirect(url_for('listar_Guia'))
+    return redirect(url_for('guias.listar_Guia'))
+
+if __name__ == '__main__':
+    app.run(debug=True)

@@ -36,7 +36,7 @@
           </div>
         </div>
     </nav>
-    <form action="/adicionar_guias2" method="post">
+    <form action="{{ url_for('guias.adicionar_guia')}}" method="post">
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Nome</label>
         <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="nome" name="nome">

@@ -1,20 +1,35 @@
-from flask import Blueprint, render_template
+from flask import Flask, Blueprint, render_template, session, flash, url_for, abort, request, app, redirect
+from dotenv import load_dotenv
+from flask_mail import Mail, Message
+from functools import wraps
+import mysql.connector
+import secrets
+import string
+import os
 
-usuarios_route = Blueprint('usuarios', __name__)
-
+load_dotenv()
 chave = os.environ['chave']
 email = os.environ['email']
 email_senha = os.environ['email_senha']
 
-app.config['SECRET_KEY'] = chave
-app.config['MAIL_SERVER'] = 'smtp-mail.outlook.com'
-app.config['MAIL_PORT'] = 587
-app.config['MAIL_USE_TLS'] = True
-app.config['MAIL_USERNAME'] = email
-app.config['MAIL_PASSWORD'] = email_senha
-app.config['MAIL_DEFAULT_SENDER'] = email
-mail = Mail(app)
+usuarios_route = Blueprint('usuarios', __name__)
+
+SECRET_KEY = chave
+MAIL_PORT = 587 
+MAIL_USE_TLS = True
+MAIL_SERVER = 'smtp-mail.outlook.com'
+MAIL_DEFAULT_SENDER = email
+MAIL_USERNAME = email
+MAIL_PASSWORD = email_senha
+mail = Mail()
+mail.usuarios(app)
 app.secret_key = chave
+
+load_dotenv()  
+host = os.environ['host']
+user = os.environ['user']
+password = os.environ['password']
+database = os.environ['database']
 
 def is_superuser(usuario_id):
     conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
@@ -23,7 +38,7 @@ def is_superuser(usuario_id):
     resultado = cursor.fetchone()
     cursor.close()
     conn.close()
-    return resultado and resultado[0] == 1
+    return resultado[0] == 1
 
 def superuser_required(f):
     @wraps(f)
@@ -52,7 +67,7 @@ def login_usuario():
     
     if usuario and usuario[3] == senha:
         session['usuario_logado'] = usuario[0]
-        return redirect(url_for('index'))
+        return redirect(url_for('home.index'))
     else:
         flash('Credenciais incorretas. Tente novamente.', 'error')
         return render_template('login.html')
@@ -73,7 +88,7 @@ def cadastrar_usuario():
     usuario_existente = cursor.fetchone()
     if usuario_existente:
         flash('E-mail já cadastrado. Tente outro e-mail.', 'error')
-        return redirect(url_for('inserir_user'))  
+        return redirect(url_for('usuarios.inserir_user'))  
     else:
         insert_query = 'INSERT INTO usuarios (nome, email, senha) VALUES (%s, %s, %s)'
         values = (nome, email, senha)
@@ -82,7 +97,25 @@ def cadastrar_usuario():
         cursor.close()
         conn.close()
         flash('Cadastro realizado com sucesso!', 'success')
-        return redirect(url_for('login'))
+        return redirect(url_for('usuarios.login'))
+
+@usuarios_route.route('/configurar_perfil', methods=['GET', 'POST'])
+def exibir_perfil():
+    usuario_id = session.get('usuario_logado')
+    if usuario_id:
+        conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM usuarios WHERE id = %s', (usuario_id,))
+        usuario = cursor.fetchone()
+        cursor.close()
+        conn.close()
+        if usuario:
+            return render_template('configurar_perfil.html', usuario=usuario, is_superuser=is_superuser(usuario_id))
+        else:
+            flash('Usuário não encontrado', 'error')
+            return redirect(url_for('home.index'))
+    else:
+        return redirect(url_for('usuarios.login'))
 
 @usuarios_route.route('/recuperar_senha', methods=['GET', 'POST'])
 def recuperar_senha():
@@ -121,7 +154,7 @@ def recuperar_senha():
                 mail.send(msg)
                 flash('Um e-mail foi enviado com o código de verificação.', 'info')
                 session['codigo_enviado'] = True 
-                return redirect(url_for('recuperar_senha'))
+                return redirect(url_for('usuarios.recuperar_senha'))
             else:
                 flash('E-mail não encontrado.', 'error')
 
@@ -135,28 +168,10 @@ def recuperar_senha():
                 senha = usuario[3]
                 flash(f'Código verificado com sucesso. Sua senha é {senha}.', 'success')
                 session.pop('codigo_enviado', None)
-                return redirect(url_for('recuperar_senha'))
+                return redirect(url_for('usuarios.recuperar_senha'))
             else:
                 flash('Código de recuperação inválido.', 'danger')
     return render_template('recuperar_senha.html')
-
-@usuarios_route.route('/configurar_perfil', methods=['GET', 'POST'])
-def exibir_perfil():
-    usuario_id = session.get('usuario_logado')
-    if usuario_id:
-        conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-        cursor = conn.cursor()
-        cursor.execute('SELECT * FROM usuarios WHERE id = %s', (usuario_id,))
-        usuario = cursor.fetchone()
-        cursor.close()
-        conn.close()
-        if usuario:
-            return render_template('configurar_perfil.html', usuario=usuario, is_superuser=is_superuser(usuario_id))
-        else:
-            flash('Usuário não encontrado', 'error')
-            return redirect(url_for('index'))
-    else:
-        return redirect(url_for('login'))
 
 @usuarios_route.route('/atualizar_usuario/<int:id>', methods=['POST'])
 def atualizar_usuario(id):
@@ -180,14 +195,17 @@ def atualizar_usuario(id):
     cursor.close()
     conn.close()
     flash('Credenciais alterado com sucesso', 'info')
-    return redirect(url_for('exibir_perfil'))
+    return redirect(url_for('usuarios.exibir_perfil'))
 
 @usuarios_route.route('/logout')
 def logout():
     if 'usuario_logado' in session:
         session.pop('usuario_logado', None)
         flash('Você saiu com sucesso.', 'info')
-        return redirect(url_for('index'))
+        return redirect(url_for('home.index'))
     else:
         flash('Você não está logado.', 'error')
-    return redirect(url_for('login'))
+    return redirect(url_for('usuarios.login'))
+
+if __name__ == '__main__':
+    app.run(debug=True)
