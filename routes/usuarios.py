@@ -9,27 +9,13 @@ import os
 
 load_dotenv()
 chave = os.environ['chave']
-email = os.environ['email']
-email_senha = os.environ['email_senha']
-
-usuarios_route = Blueprint('usuarios', __name__)
-
-SECRET_KEY = chave
-MAIL_PORT = 587 
-MAIL_USE_TLS = True
-MAIL_SERVER = 'smtp-mail.outlook.com'
-MAIL_DEFAULT_SENDER = email
-MAIL_USERNAME = email
-MAIL_PASSWORD = email_senha
-mail = Mail()
-mail.usuarios(app)
-app.secret_key = chave
-
-load_dotenv()  
 host = os.environ['host']
 user = os.environ['user']
 password = os.environ['password']
 database = os.environ['database']
+app.secret_key = chave
+
+usuarios_route = Blueprint('usuarios', __name__)
 
 def is_superuser(usuario_id):
     conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
@@ -116,62 +102,6 @@ def exibir_perfil():
             return redirect(url_for('home.index'))
     else:
         return redirect(url_for('usuarios.login'))
-
-@usuarios_route.route('/recuperar_senha', methods=['GET', 'POST'])
-def recuperar_senha():
-    if request.method == 'POST':
-        if 'email' in request.form:
-            email = request.form['email']
-            conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-            cursor = conn.cursor()
-            cursor.execute("SELECT * FROM usuarios WHERE email = %s", (email,))
-            email_verificado = cursor.fetchone()
-            cursor.close()
-            conn.close()
-            if email_verificado:
-                codigo_recuperacao = secrets.randbelow(1000000)
-                while codigo_recuperacao < 100000:
-                    codigo_recuperacao = secrets.randbelow(1000000)
-                
-                query = """
-                    UPDATE usuarios
-                    SET codigo_recuperacao = %s
-                    WHERE email = %s
-                """
-                values = (
-                    codigo_recuperacao, email
-                )
-                conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-                cursor = conn.cursor()
-                cursor.execute(query, values)
-                conn.commit()
-                cursor.close()
-                conn.close()
-
-                msg = Message('Recuperação de Senha', sender='no-reply.vejapedroii@outlook.com', recipients=[email])
-                msg.html = render_template('email_recuperacao_senha.html', codigo=codigo_recuperacao)
-                
-                mail.send(msg)
-                flash('Um e-mail foi enviado com o código de verificação.', 'info')
-                session['codigo_enviado'] = True 
-                return redirect(url_for('usuarios.recuperar_senha'))
-            else:
-                flash('E-mail não encontrado.', 'error')
-
-        elif 'codigo' in request.form:
-            codigo_usuario = request.form['codigo']
-            cursor = conn.cursor()
-            cursor.execute("SELECT * FROM usuarios WHERE codigo_recuperacao = %s", (codigo_usuario,))
-            usuario = cursor.fetchone()
-            cursor.close()
-            if usuario:
-                senha = usuario[3]
-                flash(f'Código verificado com sucesso. Sua senha é {senha}.', 'success')
-                session.pop('codigo_enviado', None)
-                return redirect(url_for('usuarios.recuperar_senha'))
-            else:
-                flash('Código de recuperação inválido.', 'danger')
-    return render_template('recuperar_senha.html')
 
 @usuarios_route.route('/atualizar_usuario/<int:id>', methods=['POST'])
 def atualizar_usuario(id):
