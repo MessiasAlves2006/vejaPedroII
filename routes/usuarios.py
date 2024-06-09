@@ -63,7 +63,7 @@ def login_usuario():
         flash('Credenciais incorretas. Tente novamente.', 'error')
         return render_template('login.html')
 
-@usuarios_route.route('/cadastro_usuario')
+@usuarios_route.route('cadastro_usuario')
 def inserir_user():
     return render_template('cadastre-se.html')
 
