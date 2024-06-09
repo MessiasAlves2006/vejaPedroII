@@ -19,7 +19,7 @@ email_senha = os.environ['email_senha']
 app.secret_key = chave
 
 
-usuarios_route = Blueprint('usuarios', __name__, url_prefix="/usuario")
+usuarios_route = Blueprint('usuarios', __name__)
 app.secret_key = chave
 
 def is_superuser(usuario_id):

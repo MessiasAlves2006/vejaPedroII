@@ -13,9 +13,9 @@ app= Flask(__name__)
 app.secret_key = chave
 
 app.register_blueprint(home_route)
-app.register_blueprint(usuarios_route)
-app.register_blueprint(pontos_route)
-app.register_blueprint(guias_route)
+app.register_blueprint(usuarios_route, url_prefix="/usuario")
+app.register_blueprint(pontos_route, url_prefix="/pontos")
+app.register_blueprint(guias_route, url_prefix="/guias")
 
 if __name__ == '__main__':
     app.run(debug=True)
