@@ -7,7 +7,7 @@ import string
 import os
 from routes.usuarios import superuser_required
 
-pontos_route = Blueprint('pontos', __name__)
+pontos_route = Blueprint('pontos', __name__, url_prefix="/pontos")
 
 load_dotenv()  
 host = os.environ['host']

@@ -7,7 +7,7 @@ import string
 import os
 from routes.usuarios import superuser_required
 
-guias_route = Blueprint('guias', __name__)
+guias_route = Blueprint('guias', __name__, url_prefix="/guias")
 
 load_dotenv()  
 host = os.environ['host']
