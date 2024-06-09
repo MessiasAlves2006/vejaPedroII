@@ -46,10 +46,10 @@
             <nav class="navbar bg-body-tertiary">
               <form class="container-fluid justify-content-start">
                 {% if 'usuario_logado' not in session %}
-                  <a href="/login"><button class="btn btn-outline-success me-2 btn-sm" type="button">Entra</button></a>
-                  <a href="/cadastro_usuario"><button class="btn btn-outline-success me-2" type="button">Cadastre-se</button></a>
+                  <a href="/usuario/login"><button class="btn btn-outline-success me-2 btn-sm" type="button">Entra</button></a>
+                  <a href="/usuario/cadastro_usuario"><button class="btn btn-outline-success me-2" type="button">Cadastre-se</button></a>
                 {% else %}
-                <a href="/configurar_perfil"><button class="btn btn-outline-success me-2" type="button">Perfil</button></a>
+                <a href="/usuario/configurar_perfil"><button class="btn btn-outline-success me-2" type="button">Perfil</button></a>
                 {% endif %}
               </form>
             </nav>
