@@ -2,7 +2,8 @@ from flask import Flask, Blueprint, render_template, session, flash, url_for, ab
 from dotenv import load_dotenv
 from flask_mail import Mail, Message
 from functools import wraps
-from routes.email import enviar_email
+import smtplib
+from email.mime.text import MIMEText
 import mysql.connector
 import secrets
 import string
@@ -14,9 +15,12 @@ host = os.environ['host']
 user = os.environ['user']
 password = os.environ['password']
 database = os.environ['database']
+email_senha = os.environ['email_senha']
 app.secret_key = chave
 
+
 usuarios_route = Blueprint('usuarios', __name__)
+app.secret_key = chave
 
 def is_superuser(usuario_id):
     conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
@@ -135,7 +139,16 @@ def recuperar_senha():
                 cursor.close()
                 conn.close()
 
-                enviar_email(codigo_recuperacao)
+                corpo_email = render_template('email_recuperacao_senha.html', codigo=codigo_recuperacao)
+                msg = MIMEText(corpo_email, 'html')
+                msg['Subject'] = "Recuperação de Senha"
+                msg['From'] = 'no-reply.vejapedroii@outlook.com'
+                msg['To'] = email
+                s = smtplib.SMTP('smtp-mail.outlook.com:587')
+                s.starttls()
+                s.login(msg['From'], email_senha)
+                s.sendmail(msg['From'], msg['To'], msg.as_string().encode('utf-8'))
+                s.quit()
                 flash('Um e-mail foi enviado com o código de verificação.', 'info')
                 session['codigo_enviado'] = True
                 return redirect(url_for('usuarios.recuperar_senha'))
@@ -145,10 +158,12 @@ def recuperar_senha():
 
         elif 'codigo' in request.form:
             codigo_usuario = request.form['codigo']
+            conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
             cursor = conn.cursor()
             cursor.execute("SELECT * FROM usuarios WHERE codigo_recuperacao = %s", (codigo_usuario,))
             usuario = cursor.fetchone()
             cursor.close()
+            conn.close()
             if usuario:
                 senha = usuario[3]
                 flash(f'Código verificado com sucesso. Sua senha é {senha}.', 'success')
