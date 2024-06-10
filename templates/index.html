@@ -109,12 +109,11 @@
       </button>
     </div>
 
-    <h3 class="categoria-explorer">Cachoeiras</h3>
     <div class="container-wrapper">
-      <div class="container" id="cachoeiras">
+      <div class="container" id="cardcontainer">
       
         <!-- Card  -->
-        {% for ponto in cachoeiras %}
+        {% for ponto in pontos %}
         <a href="/ponto/{{ ponto ['id'] }}"  style="text-decoration: none;">
           <div class="card">
             <!-- card-header -->
@@ -139,65 +138,6 @@
       <button class="button-next" onclick="scrollContainer(1)">❯</button>
     </div>
 
-    <h3 class="categoria-explorer">Mirantes e Paisagens</h3>
-    <div class="container-wrapper">
-      <div class="container" id="mirantesepaisagens">
-      
-        <!-- Card  -->
-        {% for ponto in mirantes_paisagens %}
-        <a href="/ponto/{{ ponto ['id'] }}"  style="text-decoration: none;">
-          <div class="card">
-            <!-- card-header -->
-            <div class="card-header">
-              <img src="/{{ ponto['fotos1'] }}" class="card-img" />
-            </div>
-            <!-- card-header -->
-    
-            <!-- card-body -->
-            <div class="cartao-body">
-              <h2 class="card-titulo">{{ ponto ['nome'] }}</h2>
-              <p class="card-texto">
-                {{ ponto ['descricao_resumida'] }}
-              </p>
-            </div>
-            <!-- card-body -->
-          </div>
-        </a>
-        {% endfor %}
-      </div>
-      <button class="button-prev" onclick="scrollContainer(-1)">❮</button>
-      <button class="button-next" onclick="scrollContainer(1)">❯</button>
-    </div>
-
-    <h3 class="categoria-explorer">Histórico e Cultural</h3>
-    <div class="container-wrapper">
-      <div class="container" id="historiaecultura">
-      
-        <!-- Card  -->
-        {% for ponto in historico_cultural %}
-        <a href="/ponto/{{ ponto ['id'] }}"  style="text-decoration: none;">
-          <div class="card">
-            <!-- card-header -->
-            <div class="card-header">
-              <img src="/{{ ponto['fotos1'] }}" class="card-img" />
-            </div>
-            <!-- card-header -->
-    
-            <!-- card-body -->
-            <div class="cartao-body">
-              <h2 class="card-titulo">{{ ponto ['nome'] }}</h2>
-              <p class="card-texto">
-                {{ ponto ['descricao_resumida'] }}
-              </p>
-            </div>
-            <!-- card-body -->
-          </div>
-        </a>
-        {% endfor %}
-      </div>
-      <button class="button-prev" onclick="scrollContainer(-1)">❮</button>
-      <button class="button-next" onclick="scrollContainer(1)">❯</button>
-    </div>
 
     <div class="container my-5">
       <div class="row pt-lg-2 align-items-center rounded-3 border shadow-lg my-0 cvb">
@@ -235,20 +175,10 @@
 </body>
 <script src="{{url_for('static', filename='bootstrap.bundle.min.js')}}"></script>
 <script>
-  function scrollContainercachoeira(direction) {
-  var container = document.getElementById('cachoeiras');
+  function scrollContainer(direction) {
+  var container = document.getElementById('cardcontainer');
   var scrollAmount = 300; // Largura do cartão + margem
   container.scrollLeft += scrollAmount * direction;
 }
-  function scrollContainermiranteepaisagem(direction) {
-    var container = document.getElementById('mirantesepaisagens');
-    var scrollAmount = 300; // Largura do cartão + margem
-    container.scrollLeft += scrollAmount * direction;
-  }
-  function scrollContainerhistoricoecultural(direction) {
-    var container = document.getElementById('historiaecultura');
-    var scrollAmount = 300; // Largura do cartão + margem
-    container.scrollLeft += scrollAmount * direction;
-  }
 </script>
 </html>

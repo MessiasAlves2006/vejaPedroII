@@ -54,6 +54,14 @@ def filtrando_pontos():
     }
     return pontos_filtrados
 
+def pontos_pg_inicial():
+    pontos = obter_pontos()
+    ponto = [ponto for ponto in pontos if float(ponto['valor_uma_pessoa']) >= 120.00]
+    pontos_inicial = {
+        'pontos': ponto
+    }
+    return pontos_inicial
+
 @pontos_route.route('/listar')
 @superuser_required
 def listar_Ponto():

@@ -1,16 +1,14 @@
 from flask import Blueprint, render_template, flash, url_for, request, redirect
-from .pontos import pesquisar_ponto, selecionando_ponto, filtrando_pontos
+from .pontos import pesquisar_ponto, selecionando_ponto, filtrando_pontos, pontos_pg_inicial
 from .guias import obter_guias
 
 home_route = Blueprint('home', __name__)
 
 @home_route.route('/')
 def index():
-    pontos_filtrados = filtrando_pontos()
-    cachoeiras = pontos_filtrados['Cachoeiras']
-    mirantes_paisagens = pontos_filtrados['Mirantes e Paisagens']
-    historico_cultural = pontos_filtrados['Histórico e Cultural']
-    return render_template('index.html', cachoeiras=cachoeiras, mirantes_paisagens=mirantes_paisagens, historico_cultural=historico_cultural)
+    pontos_inicial = pontos_pg_inicial()
+    ponto = pontos_inicial['pontos']
+    return render_template('index.html', pontos=ponto)
 
 @home_route.route('/search', methods=['POST'])
 def search():
