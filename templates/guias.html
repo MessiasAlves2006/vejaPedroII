@@ -62,13 +62,13 @@
         <div class="card mb-3">
           <div class="row g-0">
             <div class="col-md-3" style="max-width: 26rem;">
-              <img src="{{ guia [5] }}" class="img-fluid rounded-start w-100 " alt="...">
+              <img src="{{ guia ['foto'] }}" class="img-fluid rounded-start w-100 " alt="...">
             </div>
             <div class="col-md-8">
               <div class="card-body">
-                <h5 class="card-title">{{ guia [1] }}</h5>
-                <p class="card-text">{{ guia [2] }}</p>
-                <a class="brand" href="https://www.instagram.com/{{ guia [3] }}?igsh=MWJkZTl0YzZjY3E3aA==" target="_blank"><img src="{{url_for('static', filename='img/Instagram_icon-icons.com_66804.png')}}" alt=""></a>
+                <h5 class="card-title">{{ guia ['nome'] }}</h5>
+                <p class="card-text">{{ guia ['formacao'] }}</p>
+                <a class="brand" href="https://www.instagram.com/{{ guia ['instagram'] }}?igsh=MWJkZTl0YzZjY3E3aA==" target="_blank"><img src="{{url_for('static', filename='img/Instagram_icon-icons.com_66804.png')}}" alt=""></a>
               </div>
             </div>
           </div>

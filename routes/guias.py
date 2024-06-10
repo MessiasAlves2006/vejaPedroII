@@ -17,7 +17,7 @@ database = os.environ['database']
 
 def obter_guias():
     conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor()
+    cursor = conn.cursor(dictionary=True)
     cursor.execute('SELECT * FROM guias')
     guias = cursor.fetchall()
     cursor.close()
@@ -26,7 +26,7 @@ def obter_guias():
 
 def selecionando_guia(id):
     conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor()
+    cursor = conn.cursor(dictionary=True)
     cursor.execute('SELECT * FROM guias WHERE id = %s', (id,))
     guia = cursor.fetchone()
     cursor.close()

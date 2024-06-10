@@ -108,25 +108,26 @@
         <span class="visually-hidden">Next</span>
       </button>
     </div>
+
+    <h3 class="categoria-explorer">Cachoeiras</h3>
     <div class="container-wrapper">
-      <div class="container" id="cardContainer">
+      <div class="container" id="cachoeiras">
       
         <!-- Card  -->
-        {% for ponto in pontos %}
-        <a href="/ponto/{{ ponto [0] }}"  style="text-decoration: none;">
+        {% for ponto in cachoeiras %}
+        <a href="/ponto/{{ ponto ['id'] }}"  style="text-decoration: none;">
           <div class="card">
             <!-- card-header -->
             <div class="card-header">
-              <img src="/{{ ponto[8] }}" class="card-img" />
+              <img src="/{{ ponto['fotos1'] }}" class="card-img" />
             </div>
             <!-- card-header -->
     
             <!-- card-body -->
             <div class="cartao-body">
-              <h3 class="card-local">{{ ponto [11] }}</h3>
-              <h2 class="card-titulo">{{ ponto [1] }}</h2>
+              <h2 class="card-titulo">{{ ponto ['nome'] }}</h2>
               <p class="card-texto">
-                {{ ponto [7] }}
+                {{ ponto ['descricao_resumida'] }}
               </p>
             </div>
             <!-- card-body -->
@@ -137,6 +138,67 @@
       <button class="button-prev" onclick="scrollContainer(-1)">❮</button>
       <button class="button-next" onclick="scrollContainer(1)">❯</button>
     </div>
+
+    <h3 class="categoria-explorer">Mirantes e Paisagens</h3>
+    <div class="container-wrapper">
+      <div class="container" id="mirantesepaisagens">
+      
+        <!-- Card  -->
+        {% for ponto in mirantes_paisagens %}
+        <a href="/ponto/{{ ponto ['id'] }}"  style="text-decoration: none;">
+          <div class="card">
+            <!-- card-header -->
+            <div class="card-header">
+              <img src="/{{ ponto['fotos1'] }}" class="card-img" />
+            </div>
+            <!-- card-header -->
+    
+            <!-- card-body -->
+            <div class="cartao-body">
+              <h2 class="card-titulo">{{ ponto ['nome'] }}</h2>
+              <p class="card-texto">
+                {{ ponto ['descricao_resumida'] }}
+              </p>
+            </div>
+            <!-- card-body -->
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      <button class="button-prev" onclick="scrollContainer(-1)">❮</button>
+      <button class="button-next" onclick="scrollContainer(1)">❯</button>
+    </div>
+
+    <h3 class="categoria-explorer">Histórico e Cultural</h3>
+    <div class="container-wrapper">
+      <div class="container" id="historiaecultura">
+      
+        <!-- Card  -->
+        {% for ponto in historico_cultural %}
+        <a href="/ponto/{{ ponto ['id'] }}"  style="text-decoration: none;">
+          <div class="card">
+            <!-- card-header -->
+            <div class="card-header">
+              <img src="/{{ ponto['fotos1'] }}" class="card-img" />
+            </div>
+            <!-- card-header -->
+    
+            <!-- card-body -->
+            <div class="cartao-body">
+              <h2 class="card-titulo">{{ ponto ['nome'] }}</h2>
+              <p class="card-texto">
+                {{ ponto ['descricao_resumida'] }}
+              </p>
+            </div>
+            <!-- card-body -->
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      <button class="button-prev" onclick="scrollContainer(-1)">❮</button>
+      <button class="button-next" onclick="scrollContainer(1)">❯</button>
+    </div>
+
     <div class="container my-5">
       <div class="row pt-lg-2 align-items-center rounded-3 border shadow-lg my-0 cvb">
         <div class="col-lg-7 p-2 p-lg-5 pt-lg-1 ">
@@ -173,10 +235,20 @@
 </body>
 <script src="{{url_for('static', filename='bootstrap.bundle.min.js')}}"></script>
 <script>
-  function scrollContainer(direction) {
-  var container = document.getElementById('cardContainer');
+  function scrollContainercachoeira(direction) {
+  var container = document.getElementById('cachoeiras');
   var scrollAmount = 300; // Largura do cartão + margem
   container.scrollLeft += scrollAmount * direction;
 }
+  function scrollContainermiranteepaisagem(direction) {
+    var container = document.getElementById('mirantesepaisagens');
+    var scrollAmount = 300; // Largura do cartão + margem
+    container.scrollLeft += scrollAmount * direction;
+  }
+  function scrollContainerhistoricoecultural(direction) {
+    var container = document.getElementById('historiaecultura');
+    var scrollAmount = 300; // Largura do cartão + margem
+    container.scrollLeft += scrollAmount * direction;
+  }
 </script>
 </html>

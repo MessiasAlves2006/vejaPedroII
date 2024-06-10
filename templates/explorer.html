@@ -78,30 +78,30 @@
                 <div id="carouselExampleFade" id="carouselExampleInterval" class="carousel slide carousel-fade" data-bs-ride="carousel">
                   <div class="carousel-inner">
                     <div class="carousel-item active" data-bs-interval="3000">
-                      <img src="{{ ponto [8] }}" class="d-block w-100" alt="...">
+                      <img src="{{ ponto ['fotos1'] }}" class="d-block w-100" alt="...">
                     </div>
                     <div class="carousel-item" data-bs-interval="3000">
-                      <img src="{{ ponto [9] }}" class="d-block w-100" alt="...">
+                      <img src="{{ ponto ['fotos2'] }}" class="d-block w-100" alt="...">
                     </div>
                     <div class="carousel-item" data-bs-interval="3000">
-                      <img src="{{ ponto [10] }}" class="d-block w-100" alt="...">
+                      <img src="{{ ponto ['fotos3'] }}" class="d-block w-100" alt="...">
                     </div>
                   </div>
                   </div>
               </div>
                 <div class="col-md-4">
                   <div class="card-body">
-                    <a href="/ponto/{{ ponto [0] }}" style="text-decoration: none;"><h5 class="card-title">{{ ponto [1] }}</h5></a>
-                    <p class="card-text">{{ ponto [7] }}</p>
+                    <a href="/ponto/{{ ponto ['id'] }}" style="text-decoration: none;"><h5 class="card-title">{{ ponto ['nome'] }}</h5></a>
+                    <p class="card-text">{{ ponto ['descricao_resumida'] }}</p>
                     <p class="text-body-secondary-explorer">
                       <span class="material-symbols-outlined" style="color: #118671;">attach_money</span>
-                      Apartir de R${{ ponto [3] }}
+                      Apartir de R${{ ponto ['valor_uma_pessoa'] }}
                       <span class="material-symbols-outlined" style="color: #118671;">distance</span>
-                      {{ ponto [13] }} KM
+                      {{ ponto ['distancia'] }} KM
                       <span class="material-symbols-outlined" style="color: #118671;">warning</span>
-                      {{ ponto [12] }}
+                      {{ ponto ['grau_dificuldade'] }}
                     </p>
-                    <a href="https://api.whatsapp.com/send?phone=55 86 9410-9118&text=Olá!%20Vi%20sobre%20o%20{{ ponto [1] }}%20no%20Veja%20Pedro%20II.%20Gostaria%20de%20obter%20informações%20sobre%20as%20opções%20de%20roteiros%20e%20como%20participar." class="btn btn-primary">Tenho Interesse</a>
+                    <a href="https://api.whatsapp.com/send?phone=55 86 9410-9118&text=Olá!%20Vi%20sobre%20o%20{{ ponto ['nome'] }}%20no%20Veja%20Pedro%20II.%20Gostaria%20de%20obter%20informações%20sobre%20as%20opções%20de%20roteiros%20e%20como%20participar." class="btn btn-primary">Tenho Interesse</a>
                   </div>
                 </div>
             </div>
@@ -119,30 +119,30 @@
                 <div id="carouselExampleFade" id="carouselExampleInterval" class="carousel slide carousel-fade" data-bs-ride="carousel">
                   <div class="carousel-inner">
                     <div class="carousel-item active" data-bs-interval="3000">
-                      <img src="{{ ponto [8] }}" class="d-block w-100" alt="...">
+                      <img src="{{ ponto ['fotos1'] }}" class="d-block w-100" alt="...">
                     </div>
                     <div class="carousel-item" data-bs-interval="3000">
-                      <img src="{{ ponto [9] }}" class="d-block w-100" alt="...">
+                      <img src="{{ ponto ['fotos2'] }}" class="d-block w-100" alt="...">
                     </div>
                     <div class="carousel-item" data-bs-interval="3000">
-                      <img src="{{ ponto [10] }}" class="d-block w-100" alt="...">
+                      <img src="{{ ponto ['fotos3'] }}" class="d-block w-100" alt="...">
                     </div>
                   </div>
                   </div>
               </div>
               <div class="col-md-4">
                 <div class="card-body">
-                  <a href="/ponto/{{ ponto [0] }}" style="text-decoration: none;"><h5 class="card-title">{{ ponto [1] }}</h5></a>
-                  <p class="card-text">{{ ponto [7] }}</p>
+                  <a href="/ponto/{{ ponto ['id'] }}" style="text-decoration: none;"><h5 class="card-title">{{ ponto ['nome'] }}</h5></a>
+                  <p class="card-text">{{ ponto ['descricao_resumida'] }}</p>
                   <p class="text-body-secondary-explorer">
                     <span class="material-symbols-outlined" style="color: #118671;">attach_money</span>
-                      Apartir de R${{ ponto [3] }}
+                      Apartir de R${{ ponto ['valor_uma_pessoa'] }}
                     <span class="material-symbols-outlined" style="color: #118671;">distance</span>
-                    {{ ponto [13] }} KM
+                    {{ ponto ['distancia'] }} KM
                     <span class="material-symbols-outlined" style="color: #118671;">warning</span>
-                      {{ ponto [12] }}
+                      {{ ponto ['grau_dificuldade'] }}
                   </p>
-                  <a href="https://api.whatsapp.com/send?phone=55 86 9410-9118&text=Olá!%20Vi%20sobre%20o%20{{ ponto [1] }}%20no%20Veja%20Pedro%20II.%20Gostaria%20de%20obter%20informações%20sobre%20as%20opções%20de%20roteiros%20e%20como%20participar." class="btn btn-primary">Tenho Interesse</a>
+                  <a href="https://api.whatsapp.com/send?phone=55 86 9410-9118&text=Olá!%20Vi%20sobre%20o%20{{ ponto ['nome'] }}%20no%20Veja%20Pedro%20II.%20Gostaria%20de%20obter%20informações%20sobre%20as%20opções%20de%20roteiros%20e%20como%20participar." class="btn btn-primary">Tenho Interesse</a>
                 </div>
               </div>
             </div>
@@ -160,30 +160,30 @@
                 <div id="carouselExampleFade" id="carouselExampleInterval" class="carousel slide carousel-fade" data-bs-ride="carousel">
                   <div class="carousel-inner">
                     <div class="carousel-item active" data-bs-interval="3000">
-                      <img src="{{ ponto [8] }}" class="d-block w-100" alt="...">
+                      <img src="{{ ponto ['fotos1'] }}" class="d-block w-100" alt="...">
                     </div>
                     <div class="carousel-item" data-bs-interval="3000">
-                      <img src="{{ ponto [9] }}" class="d-block w-100" alt="...">
+                      <img src="{{ ponto ['fotos2'] }}" class="d-block w-100" alt="...">
                     </div>
                     <div class="carousel-item" data-bs-interval="3000">
-                      <img src="{{ ponto [10] }}" class="d-block w-100" alt="...">
+                      <img src="{{ ponto ['fotos3'] }}" class="d-block w-100" alt="...">
                     </div>
                   </div>
                   </div>
               </div>
               <div class="col-md-4">
                 <div class="card-body">
-                  <a href="/ponto/{{ ponto [0] }}" style="text-decoration: none;"><h5 class="card-title">{{ ponto [1] }}</h5></a>
-                  <p class="card-text">{{ ponto [7] }}</p>
+                  <a href="/ponto/{{ ponto ['id'] }}" style="text-decoration: none;"><h5 class="card-title">{{ ponto ['nome'] }}</h5></a>
+                  <p class="card-text">{{ ponto ['descricao_resumida'] }}</p>
                   <p class="text-body-secondary-explorer">
                     <span class="material-symbols-outlined" style="color: #118671;">attach_money</span>
-                      Apartir de  R${{ ponto [3] }}
+                      Apartir de  R${{ ponto ['valor_uma_pessoa'] }}
                     <span class="material-symbols-outlined" style="color: #118671;">distance</span>
-                      {{ ponto [13] }} KM
+                      {{ ponto ['distancia'] }} KM
                     <span class="material-symbols-outlined" style="color: #118671;">warning</span>
-                      {{ ponto [12] }}
+                      {{ ponto ['grau_dificuldade'] }}
                   </p>
-                  <a href="https://api.whatsapp.com/send?phone=55 86 9410-9118&text=Olá!%20Vi%20sobre%20o%20{{ ponto [1] }}%20no%20Veja%20Pedro%20II.%20Gostaria%20de%20obter%20informações%20sobre%20as%20opções%20de%20roteiros%20e%20como%20participar." class="btn btn-primary">Tenho Interesse</a>
+                  <a href="https://api.whatsapp.com/send?phone=55 86 9410-9118&text=Olá!%20Vi%20sobre%20o%20{{ ponto ['nome'] }}%20no%20Veja%20Pedro%20II.%20Gostaria%20de%20obter%20informações%20sobre%20as%20opções%20de%20roteiros%20e%20como%20participar." class="btn btn-primary">Tenho Interesse</a>
                 </div>
               </div>
             </div>

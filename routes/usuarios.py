@@ -24,12 +24,12 @@ app.secret_key = chave
 
 def is_superuser(usuario_id):
     conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor()
+    cursor = conn.cursor(dictionary=True)
     cursor.execute('SELECT is_superuser FROM usuarios WHERE id = %s', (usuario_id,))
     resultado = cursor.fetchone()
     cursor.close()
     conn.close()
-    return resultado[0] == 1
+    return resultado['is_superuser'] == 1
 
 def superuser_required(f):
     @wraps(f)
@@ -50,14 +50,14 @@ def login_usuario():
     senha = request.form['senha']
 
     conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor()
+    cursor = conn.cursor(dictionary=True)
     cursor.execute("SELECT * FROM usuarios WHERE email = %s", (email,))
     usuario = cursor.fetchone()
     cursor.close()
     conn.close()
     
-    if usuario and usuario[3] == senha:
-        session['usuario_logado'] = usuario[0]
+    if usuario and usuario['senha'] == senha:
+        session['usuario_logado'] = usuario['id']
         return redirect(url_for('home.index'))
     else:
         flash('Credenciais incorretas. Tente novamente.', 'error')
@@ -74,7 +74,7 @@ def cadastrar_usuario():
     senha = request.form['senha'] 
 
     conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor()
+    cursor = conn.cursor(dictionary=True)
     cursor.execute('SELECT * FROM usuarios WHERE email = %s', (email,))
     usuario_existente = cursor.fetchone()
     if usuario_existente:
@@ -95,7 +95,7 @@ def exibir_perfil():
     usuario_id = session.get('usuario_logado')
     if usuario_id:
         conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-        cursor = conn.cursor()
+        cursor = conn.cursor(dictionary=True)
         cursor.execute('SELECT * FROM usuarios WHERE id = %s', (usuario_id,))
         usuario = cursor.fetchone()
         cursor.close()

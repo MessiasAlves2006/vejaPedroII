@@ -58,13 +58,13 @@
   <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
       <div class="carousel-inner">
         <div class="carousel-item active" data-bs-interval="5000">
-          <img src="/{{ ponto[8] }}" class="d-block w-100 h-c" alt="..." >
+          <img src="/{{ ponto['fotos1'] }}" class="d-block w-100 h-c" alt="..." >
         </div>
         <div class="carousel-item" data-bs-interval="3000">
-          <img src="/{{ ponto [9] }}" class="d-block w-100 h-c" alt="...">
+          <img src="/{{ ponto ['fotos2'] }}" class="d-block w-100 h-c" alt="...">
         </div>
         <div class="carousel-item" data-bs-interval="3000">
-          <img src="/{{ ponto [10] }}" class="d-block w-100 h-c" alt="...">
+          <img src="/{{ ponto ['fotos3'] }}" class="d-block w-100 h-c" alt="...">
         </div>
       </div>
       <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
@@ -77,7 +77,7 @@
       </button>
   </div>
   <br>
-  <h1 class="titulo-ponto">{{ ponto [1] }}</h1>
+  <h1 class="titulo-ponto">{{ ponto ['nome'] }}</h1>
   <div class="container-ponto">
         <nav class="nav nav-pills flex-column my-3">
           <ul class="nav">
@@ -98,7 +98,7 @@
         <div class="pontoContainer h-75">
           <div id="item-1">
             <h4>Descrição</h4>
-            <p>{{ ponto [2] }}</p>
+            <p>{{ ponto ['descricao'] }}</p>
           </div>
           <div id="item-2">
             <h4>Valores</h4>
@@ -109,30 +109,30 @@
               </tr>
               <tr class="table table-striped">
               <td>1</td>
-              <td><span style="color: #118671;">R$</span> {{ ponto[3] }}</td>
+              <td><span style="color: #118671;">R$</span> {{ ponto['valor_uma_pessoa'] }}</td>
               </tr>
               <tr>
               <td>2 a 5</td>
-              <td><span style="color: #118671;">R$</span> {{ ponto[4] }}</td>
+              <td><span style="color: #118671;">R$</span> {{ ponto['valor_duas_cinco_pessoas'] }}</td>
               </tr>
               <tr class="table table-striped">
               <td>6 a 10</td>
-              <td><span style="color: #118671;">R$</span> {{ ponto[5] }}</td>
+              <td><span style="color: #118671;">R$</span> {{ ponto['valor_seis_dez_pessoas'] }}</td>
               </tr>
               <tr>
               <td>acima de 10</td>
-              <td><span style="color: #118671;">R$</span> {{ ponto[6] }} por Pessoa</td>
+              <td><span style="color: #118671;">R$</span> {{ ponto['valor_acima_dez_pessoas'] }} por Pessoa</td>
               </tr>
               </table>
           </div>
           <div id="item-3">
             <h4>Distância</h4>
-            <p>{{ ponto [13] }} KM</p>
+            <p>{{ ponto ['distancia'] }} KM</p>
           </div>
           <div id="item-4">
             <h4>Resumo</h4>
-            <p>{{ ponto [7] }}</p>
-            <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=55 86 9410-9118&text=Olá!%20Vi%20sobre%20o%20{{ ponto [1] }}%20no%20Veja%20Pedro%20II.%20Gostaria%20de%20obter%20informações%20sobre%20as%20opções%20de%20roteiros%20e%20como%20participar.">Tenho Interesse</a>
+            <p>{{ ponto ['descricao_resumida'] }}</p>
+            <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=55 86 9410-9118&text=Olá!%20Vi%20sobre%20o%20{{ ponto ['nome'] }}%20no%20Veja%20Pedro%20II.%20Gostaria%20de%20obter%20informações%20sobre%20as%20opções%20de%20roteiros%20e%20como%20participar.">Tenho Interesse</a>
           </div>
         </div>
   </div>

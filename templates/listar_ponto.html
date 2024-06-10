@@ -48,15 +48,15 @@
         </tr>
         {% for ponto in pontos %}
         <tr>
-        <td>{{ ponto[0] }}</td>
-        <td><a href="/ponto/{{ ponto [0] }}" style="text-decoration: none;">{{ ponto[1] }}</a></td>
-        <td><img src="/{{ ponto[8] }}" alt="" style="max-width: 5rem;"></img></td>
-        <td>{{ ponto[11] }}</td>
+        <td>{{ ponto['id'] }}</td>
+        <td><a href="/ponto/{{ ponto ['id'] }}" style="text-decoration: none;">{{ ponto['nome'] }}</a></td>
+        <td><img src="/{{ ponto['fotos1'] }}" alt="" style="max-width: 5rem;"></img></td>
+        <td>{{ ponto['categoria'] }}</td>
         <td>
             <a href="{{url_for('pontos.editar_ponto',
-            id=ponto[0])}}">Editar</a>
+            id=ponto['id'])}}">Editar</a>
             <a href="{{url_for('pontos.excluir_ponto',
-            id=ponto[0])}}">Excluir</a>
+            id=ponto['id'])}}">Excluir</a>
         </td>
         </tr>
         <tr>

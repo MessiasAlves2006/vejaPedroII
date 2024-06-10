@@ -47,14 +47,14 @@
         </tr>
         {% for guia in guias %}
         <tr>
-        <td>{{ guia[0] }}</td>
-        <td>{{ guia[1] }}</td>
-        <td><img src="/{{ guia[5] }}" alt="" style="max-width: 5rem;"></img></td>
+        <td>{{ guia['id'] }}</td>
+        <td>{{ guia['nome'] }}</td>
+        <td><img src="/{{ guia['foto'] }}" alt="" style="max-width: 5rem;"></img></td>
         <td>
             <a href="{{url_for('guias.editar_guia',
-            id=guia[0])}}">Editar</a>
+            id=guia['id'])}}">Editar</a>
             <a href="{{url_for('guias.excluir_guia',
-            id=guia[0])}}">Excluir</a>
+            id=guia['id'])}}">Excluir</a>
         </td>
         </tr>
         <tr>

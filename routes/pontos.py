@@ -17,7 +17,7 @@ database = os.environ['database']
 
 def obter_pontos():
     conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor()
+    cursor = conn.cursor(dictionary=True)
     cursor.execute('SELECT * FROM pontos')
     pontos = cursor.fetchall()
     cursor.close()
@@ -26,7 +26,7 @@ def obter_pontos():
 
 def pesquisar_ponto(pesquisa):
     conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor()
+    cursor = conn.cursor(dictionary=True)
     cursor.execute('SELECT id FROM pontos WHERE UPPER(nome) = %s', (pesquisa,))
     resultado = cursor.fetchone()
     cursor.close()
@@ -35,7 +35,7 @@ def pesquisar_ponto(pesquisa):
 
 def selecionando_ponto(id):
     conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor()
+    cursor = conn.cursor(dictionary=True)
     cursor.execute('SELECT * FROM pontos WHERE id = %s', (id,))
     ponto = cursor.fetchone()
     cursor.close()
@@ -44,13 +44,14 @@ def selecionando_ponto(id):
 
 def filtrando_pontos():
     pontos = obter_pontos()
-    cachoeiras = [ponto for ponto in pontos if ponto[11] == "Cachoeiras"]
-    mirantes_paisagens = [ponto for ponto in pontos if ponto[11] == "Mirantes e Paisagens"]
-    historico_cultural = [ponto for ponto in pontos if ponto[11] == "Histórico e Cultural"]
-    pontos_filtrados = []
-    pontos_filtrados.append(cachoeiras)
-    pontos_filtrados.append(mirantes_paisagens)
-    pontos_filtrados.append(historico_cultural)
+    cachoeiras = [ponto for ponto in pontos if ponto['categoria'] == "Cachoeiras"]
+    mirantes_paisagens = [ponto for ponto in pontos if ponto['categoria'] == "Mirantes e Paisagens"]
+    historico_cultural = [ponto for ponto in pontos if ponto['categoria'] == "Histórico e Cultural"]
+    pontos_filtrados = {
+        'Cachoeiras': cachoeiras,
+        'Mirantes e Paisagens': mirantes_paisagens,
+        'Histórico e Cultural': historico_cultural
+    }
     return pontos_filtrados
 
 @pontos_route.route('/listar')

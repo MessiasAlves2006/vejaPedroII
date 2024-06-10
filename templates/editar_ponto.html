@@ -36,82 +36,82 @@
           </div>
         </div>
     </nav>
-    <form action="{{ url_for('pontos.atualizar_ponto', id=ponto[0]) }}" method="post">
+    <form action="{{ url_for('pontos.atualizar_ponto', id=ponto['id']) }}" method="post">
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Nome</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="nome" name="nome" value="{{ ponto[1] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="nome" name="nome" value="{{ ponto['nome'] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Descrição</label>
-        <textarea class="form-control" id="descricao" name="descricao" rows="3">{{ ponto[2] }}</textarea>
+        <textarea class="form-control" id="descricao" name="descricao" rows="3">{{ ponto['descricao'] }}</textarea>
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Valor por uma pessoa</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="valor_uma_pessoa" name="valor_uma_pessoa" value="{{ ponto [3] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="valor_uma_pessoa" name="valor_uma_pessoa" value="{{ ponto ['valor_uma_pessoa'] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Valor por duas a cinco pessoas</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="valor_duas_cinco_pessoas" name="valor_duas_cinco_pessoas" value="{{ ponto [4] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="valor_duas_cinco_pessoas" name="valor_duas_cinco_pessoas" value="{{ ponto ['valor_duas_cinco_pessoas'] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Valor por seis a dez pessoas</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="valor_seis_dez_pessoas" name="valor_seis_dez_pessoas" value="{{ ponto [5] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="valor_seis_dez_pessoas" name="valor_seis_dez_pessoas" value="{{ ponto ['valor_seis_dez_pessoas'] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Distância</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="distancia" name="distancia" value="{{ ponto [13] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="distancia" name="distancia" value="{{ ponto ['distancia'] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="floatingTextarea2" class="form-label">Descrição resumida</label>
-        <textarea class="form-control" id="descricao_resumida" name="descricao_resumida" rows="3" maxlength="230" oninput="updateCounterDescricaoResumida(this)">{{ ponto[7] }}</textarea>
+        <textarea class="form-control" id="descricao_resumida" name="descricao_resumida" rows="3" maxlength="230" oninput="updateCounterDescricaoResumida(this)">{{ ponto['descricao_resumida'] }}</textarea>
         <small id="descricao_resumida_counter" class="form-text text-muted">
           0/230
         </small>
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Foto 1</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="fotos1" name="fotos1" value="{{ ponto[8] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="fotos1" name="fotos1" value="{{ ponto['fotos1'] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Foto 2</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="fotos2" name="fotos2" value="{{ ponto[9] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="fotos2" name="fotos2" value="{{ ponto['fotos2'] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Foto 3</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="fotos3" name="fotos3" value="{{ ponto[10] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="fotos3" name="fotos3" value="{{ ponto['fotos3'] }}">
       </div>
       <div class="form-check mx-5 py-3">
-        <input class="form-check-input" type="radio" id="categoria" name="categoria" value="Cachoeiras" {% if ponto[11] == "Cachoeiras" %} checked {% endif %}>
+        <input class="form-check-input" type="radio" id="categoria" name="categoria" value="Cachoeiras" {% if ponto['categoria'] == "Cachoeiras" %} checked {% endif %}>
         <label class="form-check-label" for="flexRadioDefault1">
           Cachoeiras
         </label>
       </div>
       <div class="form-check mx-5 py-3">
-        <input class="form-check-input" type="radio" id="categoria" name="categoria" id="categoria" name="categoria" value="Mirantes e Paisagens" {% if ponto[11] == "Mirantes e Paisagens" %} checked {% endif %}>
+        <input class="form-check-input" type="radio" id="categoria" name="categoria" id="categoria" name="categoria" value="Mirantes e Paisagens" {% if ponto['categoria'] == "Mirantes e Paisagens" %} checked {% endif %}>
         <label class="form-check-label" for="flexRadioDefault3">
           Mirantes e Paisagens
         </label>
       </div>
       <div class="form-check mx-5 py-3">
-        <input class="form-check-input" type="radio" id="categoria" name="categoria" id="categoria" name="categoria" value="Histórico e Cultural" {% if ponto[11] == "Histórico e Cultural" %} checked {% endif %}>
+        <input class="form-check-input" type="radio" id="categoria" name="categoria" id="categoria" name="categoria" value="Histórico e Cultural" {% if ponto['categoria'] == "Histórico e Cultural" %} checked {% endif %}>
         <label class="form-check-label" for="flexRadioDefault2">
           Histórico e Cultural
         </label>
       </div>
       <div class="form-check mx-5 py-3">
-        <input class="form-check-input" type="radio" id="grau_dificuldade" name="grau_dificuldade" value="Facil" {% if ponto[12] == "Facil" %} checked {% endif %}>
+        <input class="form-check-input" type="radio" id="grau_dificuldade" name="grau_dificuldade" value="Facil" {% if ponto['grau_dificuldade'] == "Facil" %} checked {% endif %}>
         <label class="form-check-label" for="flexRadioDefault1">
           Facil
         </label>
       </div>
       <div class="form-check mx-5 py-3">
-        <input class="form-check-input" type="radio" id="grau_dificuldade" name="grau_dificuldade" value="Medio" {% if ponto[12] == "Medio" %} checked {% endif %}>
+        <input class="form-check-input" type="radio" id="grau_dificuldade" name="grau_dificuldade" value="Medio" {% if ponto['grau_dificuldade'] == "Medio" %} checked {% endif %}>
         <label class="form-check-label" for="flexRadioDefault3">
           Medio
         </label>
       </div>
       <div class="form-check mx-5 py-3">
-        <input class="form-check-input" type="radio" id="grau_dificuldade" name="grau_dificuldade" value="Dificil" {% if ponto[12] == "Dificil" %} checked {% endif %}>
+        <input class="form-check-input" type="radio" id="grau_dificuldade" name="grau_dificuldade" value="Dificil" {% if ponto['grau_dificuldade'] == "Dificil" %} checked {% endif %}>
         <label class="form-check-label" for="flexRadioDefault2">
           Dificil
         </label>

@@ -43,18 +43,18 @@
         {% endfor %}
       {% endif %}
     {% endwith %}
-    <form action="{{ url_for('usuarios.atualizar_usuario', id=usuario[0]) }}" method="post">
+    <form action="{{ url_for('usuarios.atualizar_usuario', id=usuario['id']) }}" method="post">
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Nome</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="nome" name="nome" value="{{ usuario[1] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="nome" name="nome" value="{{ usuario['nome'] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Email</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="email" name="email" value="{{ usuario[2] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="email" name="email" value="{{ usuario['email'] }}">
       </div>
       <div class="mx-5 py-3">
         <label for="exampleInputEmail1" class="form-label">Senha</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="senha" name="senha" value="{{ usuario[3] }}">
+        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="senha" name="senha" value="{{ usuario['senha'] }}">
       </div>
       <button type="submit" value="Inserir" class="btn btn-primary mx-3 px-3 my-4">Confirmar</button>
     </form>
