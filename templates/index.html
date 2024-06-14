@@ -68,7 +68,7 @@
       </div>
       <div class="carousel-inner">
         <div class="carousel-item active">
-          <a href="/ponto/4">
+          <a href="/ponto/Mirante do Gritador">
             <img src="{{url_for('static', filename='img/mirante_gritador1.png')}}" class="d-block w-100 h-c" alt="...">
             <div class="carousel-caption d-none d-md-block">
               <h5>Mirante do Gritador</h5>
@@ -77,7 +77,7 @@
           </a>
         </div>
         <div class="carousel-item">
-          <a href="/ponto/3">
+          <a href="/ponto/City Tour">
             <img src="{{url_for('static', filename='img/city_tour2.png')}}" class="d-block w-100 h-c" alt="...">
             <div class="carousel-caption d-none d-md-block">
               <h5>City Tour</h5>
@@ -86,7 +86,7 @@
           </a>
         </div>
         <div class="carousel-item">
-          <a href="/ponto/2">
+          <a href="/ponto/Circuito dos Minerais">
             <img src="{{url_for('static', filename='img/circuito_minerais1.png')}}" class="d-block w-100 h-c" alt="...">
             <div class="carousel-caption d-none d-md-block">
               <h5>Circuitos dos minerais</h5>
@@ -111,7 +111,7 @@
       
         <!-- Card  -->
         {% for ponto in pontos %}
-        <a href="/ponto/{{ ponto ['id'] }}"  style="text-decoration: none;">
+        <a href="/ponto/{{ ponto ['nome'] }}"  style="text-decoration: none;">
           <div class="card">
             <!-- card-header -->
             <div class="card-header">

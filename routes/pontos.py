@@ -20,16 +20,16 @@ def pesquisar_ponto(pesquisa):
     conn = sqlite3.connect('vejap2.db')
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
-    cursor.execute('SELECT id FROM pontos WHERE UPPER(nome) = ?', (pesquisa,))
+    cursor.execute('SELECT nome FROM pontos WHERE UPPER(nome) = ?', (pesquisa,))
     resultado = cursor.fetchone()
     conn.close()
     return resultado
 
-def selecionando_ponto(id):
+def selecionando_ponto(nome):
     conn = sqlite3.connect('vejap2.db')
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
-    cursor.execute('SELECT * FROM pontos WHERE id = ?', (id,))
+    cursor.execute('SELECT * FROM pontos WHERE nome = ?', (nome,))
     ponto = cursor.fetchone()
     conn.close()
     return ponto
@@ -92,15 +92,15 @@ def adicionar_ponto():
     conn.close
     return redirect(url_for('pontos.listar_Ponto'))
 
-@pontos_route.route('/editar/<int:id>')
+@pontos_route.route('/editar/<string:nome>')
 @superuser_required
-def editar_ponto(id):
-    ponto = selecionando_ponto(id)
+def editar_ponto(nome):
+    ponto = selecionando_ponto(nome)
     return render_template('editar_ponto.html', ponto=ponto)
 
-@pontos_route.route('/atualizar/<int:id>', methods=['POST'])
+@pontos_route.route('/atualizar/<string:nome>', methods=['POST'])
 @superuser_required
-def atualizar_ponto(id):
+def atualizar_ponto(nome):
     nome = request.form['nome']
     descricao = request.form['descricao']
     valor_uma_pessoa = request.form['valor_uma_pessoa']
@@ -133,25 +133,25 @@ def atualizar_ponto(id):
             categoria = ?,
             grau_dificuldade = ?,
             distancia = ?
-            WHERE id = ?;
+        WHERE nome = ?;
     """,(
         nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas,
         valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida,
-        fotos1, fotos2, fotos3, categoria, grau_dificuldade, distancia, id
+        fotos1, fotos2, fotos3, categoria, grau_dificuldade, distancia, nome
     ))
     conn.commit()
     conn.close()
     return redirect(url_for('pontos.listar_Ponto'))
 
-@pontos_route.route('/excluir/<int:id>')
+@pontos_route.route('/excluir/<string:nome>')
 @superuser_required
-def excluir_ponto(id):
+def excluir_ponto(nome):
     conn = sqlite3.connect('vejap2.db')
     cursor = conn.cursor()
     cursor.execute("""
         DELETE FROM pontos
         WHERE id = ?;
-    """, (id,))
+    """, (nome,))
     conn.commit()
     conn.close()
     return redirect(url_for('listar_Ponto'))

@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, flash, url_for, request, redirect
 from .pontos import pesquisar_ponto, selecionando_ponto, filtrando_pontos, pontos_pg_inicial
 
+
 home_route = Blueprint('home', __name__)
 
 @home_route.route('/')
@@ -14,7 +15,7 @@ def search():
     pesquisa = request.form['pesquisar'].upper()
     resultado = pesquisar_ponto(pesquisa)
     if resultado:
-        return redirect(url_for('home.exibir_ponto', id=resultado['id']))
+        return redirect(url_for('home.exibir_ponto', nome=resultado['nome']))
     else:
         flash('Nenhum resultado encontrado para sua pesquisa.')
         return redirect(url_for('home.index'))
@@ -27,9 +28,9 @@ def explorer():
     historico_cultural = pontos_filtrados['Histórico e Cultural']
     return render_template('explorer.html', cachoeiras=cachoeiras, mirantes_paisagens=mirantes_paisagens, historico_cultural=historico_cultural) 
 
-@home_route.route('/ponto/<int:id>')
-def exibir_ponto(id):
-    ponto = selecionando_ponto(id)
+@home_route.route('/ponto/<string:nome>')
+def exibir_ponto(nome):
+    ponto = selecionando_ponto(nome)
     return render_template('ponto.html', ponto=ponto)
 
 if __name__ == '__main__':
