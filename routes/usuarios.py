@@ -4,17 +4,13 @@ from flask_mail import Mail, Message
 from functools import wraps
 import smtplib
 from email.mime.text import MIMEText
-import mysql.connector
 import secrets
 import string
 import os
+import sqlite3
 
 load_dotenv()
 chave = os.environ['chave']
-host = os.environ['host']
-user = os.environ['user']
-password = os.environ['password']
-database = os.environ['database']
 email_senha = os.environ['email_senha']
 app.secret_key = chave
 
@@ -23,11 +19,11 @@ usuarios_route = Blueprint('usuarios', __name__)
 app.secret_key = chave
 
 def is_superuser(usuario_id):
-    conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor(dictionary=True)
-    cursor.execute('SELECT is_superuser FROM usuarios WHERE id = %s', (usuario_id,))
+    conn = sqlite3.connect('vejap2.db')
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+    cursor.execute('SELECT is_superuser FROM usuarios WHERE id = ?', (usuario_id,))
     resultado = cursor.fetchone()
-    cursor.close()
     conn.close()
     return resultado['is_superuser'] == 1
 
@@ -49,11 +45,11 @@ def login_usuario():
     email = request.form['email']
     senha = request.form['senha']
 
-    conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor(dictionary=True)
-    cursor.execute("SELECT * FROM usuarios WHERE email = %s", (email,))
+    conn = sqlite3.connect('vejap2.db')
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM usuarios WHERE email = ?", (email,))
     usuario = cursor.fetchone()
-    cursor.close()
     conn.close()
     
     if usuario and usuario['senha'] == senha:
@@ -73,19 +69,19 @@ def cadastrar_usuario():
     email = request.form['email']
     senha = request.form['senha'] 
 
-    conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor(dictionary=True)
-    cursor.execute('SELECT * FROM usuarios WHERE email = %s', (email,))
+    conn = sqlite3.connect('vejap2.db')
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+    cursor.execute('SELECT * FROM usuarios WHERE email = ?', (email,))
     usuario_existente = cursor.fetchone()
     if usuario_existente:
         flash('E-mail já cadastrado. Tente outro e-mail.', 'error')
         return redirect(url_for('usuarios.inserir_user'))  
     else:
-        insert_query = 'INSERT INTO usuarios (nome, email, senha) VALUES (%s, %s, %s)'
-        values = (nome, email, senha)
-        cursor.execute(insert_query, values)
+        cursor.execute("""
+            INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)
+        """, (nome, email, senha))
         conn.commit()
-        cursor.close()
         conn.close()
         flash('Cadastro realizado com sucesso!', 'success')
         return redirect(url_for('usuarios.login'))
@@ -94,11 +90,11 @@ def cadastrar_usuario():
 def exibir_perfil():
     usuario_id = session.get('usuario_logado')
     if usuario_id:
-        conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-        cursor = conn.cursor(dictionary=True)
-        cursor.execute('SELECT * FROM usuarios WHERE id = %s', (usuario_id,))
+        conn = sqlite3.connect('vejap2.db')
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM usuarios WHERE id = ?', (usuario_id,))
         usuario = cursor.fetchone()
-        cursor.close()
         conn.close()
         if usuario:
             return render_template('configurar_perfil.html', usuario=usuario, is_superuser=is_superuser(usuario_id))
@@ -113,30 +109,24 @@ def recuperar_senha():
     if request.method == 'POST':
         if 'email' in request.form:
             email = request.form['email']
-            conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
+            conn = sqlite3.connect('vejap2.db')
             cursor = conn.cursor()
-            cursor.execute("SELECT * FROM usuarios WHERE email = %s", (email,))
+            cursor.execute("SELECT * FROM usuarios WHERE email = ?", (email,))
             email_verificado = cursor.fetchone()
-            cursor.close()
             conn.close()
             if email_verificado:
                 codigo_recuperacao = secrets.randbelow(1000000)
                 while codigo_recuperacao < 100000:
                     codigo_recuperacao = secrets.randbelow(1000000)
                 
-                query = """
-                    UPDATE usuarios
-                    SET codigo_recuperacao = %s
-                    WHERE email = %s
-                """
-                values = (
-                    codigo_recuperacao, email
-                )
-                conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
+                conn = sqlite3.connect('vejap2.db')
                 cursor = conn.cursor()
-                cursor.execute(query, values)
+                cursor.execute("""
+                    UPDATE usuarios
+                    SET codigo_recuperacao = ?
+                    WHERE email = ?;
+                """, (codigo_recuperacao, email))
                 conn.commit()
-                cursor.close()
                 conn.close()
 
                 corpo_email = render_template('email_recuperacao_senha.html', codigo=codigo_recuperacao)
@@ -158,11 +148,10 @@ def recuperar_senha():
 
         elif 'codigo' in request.form:
             codigo_usuario = request.form['codigo']
-            conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
+            conn = sqlite3.connect('vejap2.db')
             cursor = conn.cursor()
-            cursor.execute("SELECT * FROM usuarios WHERE codigo_recuperacao = %s", (codigo_usuario,))
+            cursor.execute("SELECT * FROM usuarios WHERE codigo_recuperacao = ?", (codigo_usuario,))
             usuario = cursor.fetchone()
-            cursor.close()
             conn.close()
             if usuario:
                 senha = usuario[3]
@@ -178,21 +167,17 @@ def atualizar_usuario(id):
     nome = request.form['nome']
     email = request.form['email']
     senha = request.form['senha']
-    conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
+
+    conn = sqlite3.connect('vejap2.db')
     cursor = conn.cursor()
-    query = """
+    cursor.execute("""
         UPDATE usuarios
-        SET nome = %s,
-            email = %s,
-            senha = %s
-        WHERE id = %s
-    """
-    values = (
-        nome, email, senha, id
-    )
-    cursor.execute(query, values)
+        SET nome = ?,
+            email = ?,
+            senha = ?
+        WHERE id = ?;
+    """, (nome, email, senha, id))
     conn.commit()
-    cursor.close()
     conn.close()
     flash('Credenciais alterado com sucesso', 'info')
     return redirect(url_for('usuarios.exibir_perfil'))

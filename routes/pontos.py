@@ -1,44 +1,36 @@
 from flask import Blueprint, render_template, url_for, request, redirect
-from dotenv import load_dotenv
 from functools import wraps
-import mysql.connector
 import secrets
 import string
-import os
+import sqlite3
 from routes.usuarios import superuser_required
 
 pontos_route = Blueprint('pontos', __name__)
 
-load_dotenv()  
-host = os.environ['host']
-user = os.environ['user']
-password = os.environ['password']
-database = os.environ['database']
-
 def obter_pontos():
-    conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor(dictionary=True)
+    conn = sqlite3.connect('vejap2.db')
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
     cursor.execute('SELECT * FROM pontos')
     pontos = cursor.fetchall()
-    cursor.close()
     conn.close()
     return pontos
 
 def pesquisar_ponto(pesquisa):
-    conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor(dictionary=True)
-    cursor.execute('SELECT id FROM pontos WHERE UPPER(nome) = %s', (pesquisa,))
+    conn = sqlite3.connect('vejap2.db')
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+    cursor.execute('SELECT id FROM pontos WHERE UPPER(nome) = ?', (pesquisa,))
     resultado = cursor.fetchone()
-    cursor.close()
     conn.close()
     return resultado
 
 def selecionando_ponto(id):
-    conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor(dictionary=True)
-    cursor.execute('SELECT * FROM pontos WHERE id = %s', (id,))
+    conn = sqlite3.connect('vejap2.db')
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+    cursor.execute('SELECT * FROM pontos WHERE id = ?', (id,))
     ponto = cursor.fetchone()
-    cursor.close()
     conn.close()
     return ponto
 
@@ -91,13 +83,12 @@ def adicionar_ponto():
     grau_dificuldade = request.form['grau_dificuldade']
     distancia = request.form['distancia']
 
-    conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
+    conn = sqlite3.connect('vejap2.db')
     cursor = conn.cursor()
-    insert_query = 'INSERT INTO pontos (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria, grau_dificuldade, distancia) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)'
-    values = (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria, grau_dificuldade, distancia)
-    cursor.execute(insert_query, values)
+    cursor.execute("""
+        INSERT INTO pontos (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria, grau_dificuldade, distancia) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """, (nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas, valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida, fotos1, fotos2, fotos3, categoria, grau_dificuldade, distancia))
     conn.commit()
-    cursor.close()
     conn.close
     return redirect(url_for('pontos.listar_Ponto'))
 
@@ -125,46 +116,43 @@ def atualizar_ponto(id):
     grau_dificuldade = request.form['grau_dificuldade']
     distancia = request.form['distancia']
     
-    query = """
+    conn = sqlite3.connect('vejap2.db')
+    cursor = conn.cursor()
+    cursor.execute("""
         UPDATE pontos
-        SET nome = %s,
-            descricao = %s,
-            valor_uma_pessoa = %s,
-            valor_duas_cinco_pessoas = %s,
-            valor_seis_dez_pessoas = %s,
-            valor_acima_dez_pessoas = %s,
-            descricao_resumida = %s,
-            fotos1 = %s,
-            fotos2 = %s,
-            fotos3 = %s,
-            categoria = %s,
-            grau_dificuldade = %s,
-            distancia = %s
-        WHERE id = %s
-    """
-    values = (
+        SET nome = ?,
+            descricao = ?,
+            valor_uma_pessoa = ?,
+            valor_duas_cinco_pessoas = ?,
+            valor_seis_dez_pessoas = ?,
+            valor_acima_dez_pessoas = ?,
+            descricao_resumida = ?,
+            fotos1 = ?,
+            fotos2 = ?,
+            fotos3 = ?,
+            categoria = ?,
+            grau_dificuldade = ?,
+            distancia = ?
+            WHERE id = ?;
+    """,(
         nome, descricao, valor_uma_pessoa, valor_duas_cinco_pessoas,
         valor_seis_dez_pessoas, valor_acima_dez_pessoas, descricao_resumida,
         fotos1, fotos2, fotos3, categoria, grau_dificuldade, distancia, id
-    )
-    conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
-    cursor = conn.cursor()
-    cursor.execute(query, values)
+    ))
     conn.commit()
-    cursor.close()
     conn.close()
     return redirect(url_for('pontos.listar_Ponto'))
 
 @pontos_route.route('/excluir/<int:id>')
 @superuser_required
 def excluir_ponto(id):
-    conn = mysql.connector.connect(host=host, user=user, password=password, database=database)
+    conn = sqlite3.connect('vejap2.db')
     cursor = conn.cursor()
-    delete_query = 'DELETE FROM pontos WHERE id = %s'
-    value_to_delete = (id,)
-    cursor.execute(delete_query, value_to_delete)
+    cursor.execute("""
+        DELETE FROM pontos
+        WHERE id = ?;
+    """, (id,))
     conn.commit()
-    cursor.close()
     conn.close()
     return redirect(url_for('listar_Ponto'))
 

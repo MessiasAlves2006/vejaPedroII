@@ -1,6 +1,5 @@
 from flask import Blueprint, render_template, flash, url_for, request, redirect
 from .pontos import pesquisar_ponto, selecionando_ponto, filtrando_pontos, pontos_pg_inicial
-from .guias import obter_guias
 
 home_route = Blueprint('home', __name__)
 
@@ -32,11 +31,6 @@ def explorer():
 def exibir_ponto(id):
     ponto = selecionando_ponto(id)
     return render_template('ponto.html', ponto=ponto)
-
-@home_route.route('/guias')
-def guias():
-    guias = obter_guias()
-    return render_template('guias.html', guias=guias)
 
 if __name__ == '__main__':
     app.run(debug=True)
