@@ -4340,17 +4340,13 @@ footer{
   color: var(--bs-card-color);
 }
 
-.card-title{
-  
-}
-
 .card-subtitle {
   margin-top: calc(-0.5 * var(--bs-card-title-spacer-y));
   margin-bottom: 0;
 }
 
 .card-text {
-  height: 146px;
+  height: 130px;
 }
 
 .card-text:last-child {

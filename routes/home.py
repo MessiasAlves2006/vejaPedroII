@@ -33,5 +33,9 @@ def exibir_ponto(nome):
     ponto = selecionando_ponto(nome)
     return render_template('ponto.html', ponto=ponto)
 
+@home_route.route('/aboutUs')
+def sobreNos():
+    return render_template('sobreNos.html')
+
 if __name__ == '__main__':
     app.run(debug=True)
