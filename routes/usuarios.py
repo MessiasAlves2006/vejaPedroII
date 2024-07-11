@@ -1,6 +1,5 @@
 from flask import Flask, Blueprint, render_template, session, flash, url_for, abort, request, app, redirect
 from dotenv import load_dotenv
-from flask_mail import Mail, Message
 from functools import wraps
 import smtplib
 from email.mime.text import MIMEText
@@ -11,6 +10,7 @@ import sqlite3
 
 load_dotenv()
 chave = os.environ['chave']
+token = os.environ['token']
 email_senha = os.environ['email_senha']
 app.secret_key = chave
 
@@ -25,7 +25,7 @@ def is_superuser(usuario_id):
     cursor.execute('SELECT is_superuser FROM usuarios WHERE id = ?', (usuario_id,))
     resultado = cursor.fetchone()
     conn.close()
-    return resultado['is_superuser'] == 1
+    return resultado['is_superuser'] == token
 
 def superuser_required(f):
     @wraps(f)
@@ -56,7 +56,7 @@ def login_usuario():
         session['usuario_logado'] = usuario['id']
         return redirect(url_for('home.index'))
     else:
-        flash('Credenciais incorretas. Tente novamente.', 'error')
+        flash('Credenciais incorretas. Tente novamente.', 'dark')
         return render_template('login.html')
 
 @usuarios_route.route('/cadastro_usuario')
@@ -75,7 +75,7 @@ def cadastrar_usuario():
     cursor.execute('SELECT * FROM usuarios WHERE email = ?', (email,))
     usuario_existente = cursor.fetchone()
     if usuario_existente:
-        flash('E-mail já cadastrado. Tente outro e-mail.', 'error')
+        flash('E-mail já cadastrado. Tente outro e-mail.', 'danger')
         return redirect(url_for('usuarios.inserir_user'))  
     else:
         cursor.execute("""
@@ -99,7 +99,7 @@ def exibir_perfil():
         if usuario:
             return render_template('configurar_perfil.html', usuario=usuario, is_superuser=is_superuser(usuario_id))
         else:
-            flash('Usuário não encontrado', 'error')
+            flash('Usuário não encontrado', 'danger')
             return redirect(url_for('home.index'))
     else:
         return redirect(url_for('usuarios.login'))
@@ -144,7 +144,7 @@ def recuperar_senha():
                 return redirect(url_for('usuarios.recuperar_senha'))
 
             else:
-                flash('E-mail não encontrado.', 'error')
+                flash('E-mail não encontrado.', 'danger')
 
         elif 'codigo' in request.form:
             codigo_usuario = request.form['codigo']
@@ -189,7 +189,7 @@ def logout():
         flash('Você saiu com sucesso.', 'info')
         return redirect(url_for('home.index'))
     else:
-        flash('Você não está logado.', 'error')
+        flash('Você não está logado.', 'danger')
     return redirect(url_for('usuarios.login'))
 
 if __name__ == '__main__':

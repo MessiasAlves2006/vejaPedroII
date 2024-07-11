@@ -35,7 +35,7 @@
     </nav>
     {% if not 'codigo_enviado' in session %}
     <main class="form-signin w-50 m-auto">
-        <form action="/recuperar_senha" method="post">
+        <form action="{{ url_for('usuarios.recuperar_senha')}}" method="post">
           <div class="form-floating">
             <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
             <label for="email">Email</label>

@@ -4319,14 +4319,13 @@ footer{
 }
 
 .card-body {
-  min-width: 68vw;
   flex: 1 1 auto;
   padding: var(--bs-card-spacer-y) var(--bs-card-spacer-x);
   color: var(--bs-card-color);
 }
 
-.card-title {
-  margin-bottom: var(--bs-card-title-spacer-y);
+.card-title{
+  b;
 }
 
 .card-subtitle {
@@ -5922,11 +5921,10 @@ footer{
 
 .carousel-inner {
   position: relative;
-  width: 95%;
+  width: 100%;
   overflow: hidden;
-  margin: 20px auto 0 auto;
-  
 }
+
 .carousel-inner::after {
   display: block;
   clear: both;
@@ -6104,6 +6102,17 @@ footer{
   left: 15%;
   padding-top: 1.25rem;
   padding-bottom: 1.25rem;
+  color: #fff;
+  text-align: center;
+}
+
+.carousel-caption-explorer {
+  position: absolute;
+  right: 25%;
+  bottom: 0.01rem;
+  left: 0rem;
+  padding-top: 1.25rem;
+  padding-bottom: 0rem;
   color: #fff;
   text-align: center;
 }

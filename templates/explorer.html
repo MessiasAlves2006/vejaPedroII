@@ -53,45 +53,53 @@
         </div>
     </nav> 
     <main>
-
       <section>
           <h3 class="categoria-explorer">Cachoeiras</h3>
-          {% for ponto in cachoeiras %}
-          <div class="card mb-3">
-            <div class="row g-0">
-              <div class="col-md-4">
-                <div id="carouselExampleFade" id="carouselExampleInterval" class="carousel slide carousel-fade" data-bs-ride="carousel">
-                  <div class="carousel-inner">
-                    <div class="carousel-item active" data-bs-interval="3000">
-                      <img src="{{ ponto ['fotos1'] }}" class="d-block w-100" alt="...">
+          <div class="album py-5 bg-body-tertiary">
+            <div class="container">
+              <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+                {% for ponto in cachoeiras %}
+                <div class="col">
+                  <div class="card shadow-sm">
+                    <div id="carouselExampleFade" id="carouselExampleInterval" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                      <div class="carousel-inner">
+                        <div class="carousel-item active" data-bs-interval="3000">
+                          <img src="{{ ponto ['fotos1'] }}" class="d-block w-100">
+                          <div class="carousel-caption-explorer d-none d-md-block">
+                            <h5 class="card-title">{{ ponto ['nome'] }}</h5>
+                          </div>
+                        </div>
+                        <div class="carousel-item" data-bs-interval="3000">
+                          <img src="{{ ponto ['fotos2'] }}" class="d-block w-100" alt="...">
+                          <div class="carousel-caption-explorer d-none d-md-block">
+                            <h5 class="card-title">{{ ponto ['nome'] }}</h5>
+                          </div>
+                        </div>
+                        <div class="carousel-item" data-bs-interval="3000">
+                          <img src="{{ ponto ['fotos3'] }}" class="d-block w-100" alt="...">
+                          <div class="carousel-caption-explorer d-none d-md-block">
+                            <h5 class="card-title">{{ ponto ['nome'] }}</h5>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    <div class="carousel-item" data-bs-interval="3000">
-                      <img src="{{ ponto ['fotos2'] }}" class="d-block w-100" alt="...">
+                    <div class="card-body">
+                      <p class="card-text">{{ ponto ['descricao_resumida'] }}</p>
+                      <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                          <a href="/ponto/{{ ponto ['nome'] }}" class="btn btn-sm btn-outline-secondary">Visitar</a>
+                          <a href="https://api.whatsapp.com/send?phone=55 86 9410-9118&text=Olá!%20Vi%20sobre%20o%20{{ ponto ['nome'] }}%20no%20Veja%20Pedro%20II.%20Gostaria%20de%20obter%20informações%20sobre%20as%20opções%20de%20roteiros%20e%20como%20participar." class="btn btn-sm btn-outline-secondary">Contato</a>
+                        </div>
+                        <small class="text-body-secondary">Apartir de R${{ ponto ['valor_uma_pessoa'] }}</small>
+                        <small class="text-body-secondary">{{ ponto ['grau_dificuldade'] }}</small>
+                      </div>
                     </div>
-                    <div class="carousel-item" data-bs-interval="3000">
-                      <img src="{{ ponto ['fotos3'] }}" class="d-block w-100" alt="...">
-                    </div>
-                  </div>
-                  </div>
-              </div>
-                <div class="col-md-4">
-                  <div class="card-body">
-                    <a href="/ponto/{{ ponto ['nome'] }}" style="text-decoration: none;"><h5 class="card-title">{{ ponto ['nome'] }}</h5></a>
-                    <p class="card-text">{{ ponto ['descricao_resumida'] }}</p>
-                    <p class="text-body-secondary-explorer">
-                      <span class="material-symbols-outlined" style="color: #118671;">attach_money</span>
-                      Apartir de R${{ ponto ['valor_uma_pessoa'] }}
-                      <span class="material-symbols-outlined" style="color: #118671;">distance</span>
-                      {{ ponto ['distancia'] }} KM
-                      <span class="material-symbols-outlined" style="color: #118671;">warning</span>
-                      {{ ponto ['grau_dificuldade'] }}
-                    </p>
-                    <a href="https://api.whatsapp.com/send?phone=55 86 9410-9118&text=Olá!%20Vi%20sobre%20o%20{{ ponto ['nome'] }}%20no%20Veja%20Pedro%20II.%20Gostaria%20de%20obter%20informações%20sobre%20as%20opções%20de%20roteiros%20e%20como%20participar." class="btn btn-primary">Tenho Interesse</a>
                   </div>
                 </div>
+                {% endfor %}
+              </div>
             </div>
           </div>
-          {% endfor %}
       </section>
 
       <section>
