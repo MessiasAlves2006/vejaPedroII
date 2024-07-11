@@ -3093,6 +3093,22 @@ textarea.form-control-lg {
   --bs-btn-disabled-border-color: #6c757d;
   --bs-gradient: none;
 }
+.btn-outline-success-explorer {
+  --bs-btn-color: #198754;
+  --bs-btn-border-color:  #198754;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--vejapedroii-cor-tema-verde-escuro);
+  --bs-btn-hover-border-color: #198754;
+  --bs-btn-focus-shadow-rgb: 25, 135, 84;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #198754;
+  --bs-btn-active-border-color: #198754;
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: #198754;
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: #198754;
+  --bs-gradient: none;
+}
 
 .btn-outline-success {
   --bs-btn-color: #fff;
@@ -4325,12 +4341,16 @@ footer{
 }
 
 .card-title{
-  b;
+  
 }
 
 .card-subtitle {
   margin-top: calc(-0.5 * var(--bs-card-title-spacer-y));
   margin-bottom: 0;
+}
+
+.card-text {
+  height: 146px;
 }
 
 .card-text:last-child {
@@ -5921,6 +5941,13 @@ footer{
 
 .carousel-inner {
   position: relative;
+  width: 95%;
+  overflow: hidden;
+  margin: 20px auto 0 auto;
+}
+
+.carousel-inner-explorer {
+  position: relative;
   width: 100%;
   overflow: hidden;
 }
@@ -6097,7 +6124,6 @@ footer{
 
 .carousel-caption {
   position: absolute;
-  right: 15%;
   bottom: 1.25rem;
   left: 15%;
   padding-top: 1.25rem;
@@ -6110,8 +6136,6 @@ footer{
   position: absolute;
   right: 25%;
   bottom: 0.01rem;
-  left: 0rem;
-  padding-top: 1.25rem;
   padding-bottom: 0rem;
   color: #fff;
   text-align: center;
