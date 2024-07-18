@@ -105,24 +105,20 @@
               <table class="table-sm container-fluid my-2">
               <tr>
               <th >Quantidade de Pessoas</th>
-              <th >Preços</th>
+              <th >Preço</th>
               </tr>
               <tr class="table table-striped">
-              <td>1</td>
-              <td><span style="color: #118671;">R$</span> {{ ponto['valor_uma_pessoa'] }}</td>
+              <td>
+                <div class="btn-group" role="group" aria-label="Basic example">
+                  <button onclick="quantidadePessoas(-1)" type="button" class="btn btn-sucess">-</button>
+                  <button id="contadorPessoas" class="btn btn-sucess">0</button>
+                  <button onclick="quantidadePessoas(1)" type="button" class="btn btn-sucess">+</button>
+                </div>
+              </td>
+              <td><span style="color: #118671;" id="preco">Preço: R$ 0.00</span></td>
               </tr>
               <tr>
-              <td>2 a 5</td>
-              <td><span style="color: #118671;">R$</span> {{ ponto['valor_duas_cinco_pessoas'] }}</td>
-              </tr>
-              <tr class="table table-striped">
-              <td>6 a 10</td>
-              <td><span style="color: #118671;">R$</span> {{ ponto['valor_seis_dez_pessoas'] }}</td>
-              </tr>
-              <tr>
-              <td>acima de 10</td>
-              <td><span style="color: #118671;">R$</span> {{ ponto['valor_acima_dez_pessoas'] }} por Pessoa</td>
-              </tr>
+              
               </table>
               <p>Cliente Sem Transporte, Ver Frete De Acordo Com Numero de Pessoas no Grupo.</p>
           </div>
@@ -152,4 +148,58 @@
   </footer>
 </body>
 <script src="{{url_for('static', filename='bootstrap.bundle.min.js')}}"></script>
+<script>
+  // Inicializa o contador
+let contadorPessoas = 0;
+let pontoData = {};
+
+// Função para buscar dados do backend
+async function buscarDados(nome) {
+    try {
+        const response = await fetch(`/api/ponto/${nome}`);
+        pontoData = await response.json();
+    } catch (error) {
+        console.error('Erro ao buscar dados:', error);
+    }
+}
+
+// Função para calcular o preço com base na quantidade de pessoas
+function calcularPreco(contadorPessoas) {
+    if (contadorPessoas <= 0) {
+        return 0;
+    } else if (contadorPessoas == 1) {
+        return pontoData.valor_uma_pessoa * 1;
+    } else if (contadorPessoas <= 5) {
+        return pontoData.valor_duas_cinco_pessoas * 1 ;
+    } else if (contadorPessoas <= 10) {
+        return pontoData.valor_seis_dez_pessoas * 1;
+    } else {
+        return contadorPessoas * pontoData.valor_seis_dez_pessoas / 10; // quantidade de pessoas * preço de seis a dez pessoas
+    }
+}
+
+// Função para modificar o valor do contador
+function quantidadePessoas(valor) {
+    // Adiciona o valor (pode ser positivo ou negativo) ao contador
+    contadorPessoas += valor;
+
+    // Garante que o contador não seja negativo
+    if (contadorPessoas < 0) {
+        contadorPessoas = 0;
+    }
+
+    // Atualiza o elemento HTML com o novo valor do contador
+    document.getElementById('contadorPessoas').innerText = contadorPessoas;
+
+    // Calcula e exibe o novo preço
+    let preco = calcularPreco(contadorPessoas);
+    document.getElementById('preco').innerText = 'Preço: R$ ' + preco.toFixed(2);
+}
+
+// Chama a função de buscar dados ao carregar a página
+window.onload = function() {
+    const nomePonto = "{{ ponto['nome'] }}"; // Passa o nome do ponto como variável do template
+    buscarDados(nomePonto);
+}
+</script>
 </html> 

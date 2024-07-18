@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, flash, url_for, request, redirect
+from flask import Blueprint, render_template, flash, url_for, request, redirect, jsonify
 from .pontos import pesquisar_ponto, selecionando_ponto, filtrando_pontos, pontos_pg_inicial
 
 
@@ -32,6 +32,16 @@ def explorer():
 def exibir_ponto(nome):
     ponto = selecionando_ponto(nome)
     return render_template('ponto.html', ponto=ponto)
+
+@home_route.route('/api/ponto/<string:nome>')
+def criar_json(nome):
+    ponto = selecionando_ponto(nome)
+    if ponto:
+        ponto = dict(ponto)
+        print(ponto)
+    else:
+        ponto = {}
+    return jsonify(ponto)
 
 @home_route.route('/aboutUs')
 def sobreNos():
