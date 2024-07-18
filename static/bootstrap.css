@@ -4280,8 +4280,8 @@ footer{
 }
 
 .card {
-  --bs-card-spacer-y: 1rem;
-  --bs-card-spacer-x: 1rem;
+  --bs-card-spacer-y: 0.5rem;
+  --bs-card-spacer-x: 0.5rem;
   --bs-card-title-spacer-y: 0.5rem;
   --bs-card-border-width: 1px;
   --bs-card-border-color: var(--bs-border-color-translucent);
@@ -4344,6 +4344,8 @@ footer{
 
 .card-text {
   height: 130px;
+  width: 350px;
+  font-size: 15px;
 }
 
 .card-text:last-child {
