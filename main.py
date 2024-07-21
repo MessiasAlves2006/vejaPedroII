@@ -9,6 +9,7 @@ load_dotenv()
 chave = os.environ['chave']
 
 app= Flask(__name__)
+
 app.secret_key = chave
 
 app.register_blueprint(home_route)

@@ -1,7 +1,6 @@
 from flask import Blueprint, render_template, flash, url_for, request, redirect, jsonify
 from .pontos import pesquisar_ponto, selecionando_ponto, filtrando_pontos, pontos_pg_inicial
 
-
 home_route = Blueprint('home', __name__)
 
 @home_route.route('/')
