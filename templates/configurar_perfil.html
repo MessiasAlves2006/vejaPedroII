@@ -49,17 +49,13 @@
         <label for="exampleInputEmail1" class="form-label">Email</label>
         <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="email" name="email" value="{{ usuario['email'] }}">
       </div>
-      <div class="mx-5 py-3">
-        <label for="exampleInputEmail1" class="form-label">Senha</label>
-        <input class="form-control form-control-lg" type="text" aria-label=".form-control-lg example" id="senha" name="senha" value="{{ usuario['senha'] }}">
-      </div>
       <button type="submit" value="Inserir" class="btn btn-primary mx-3 px-3 my-4">Confirmar</button>
     </form>
     <a href="/usuario/logout"><button class="btn btn-danger mx-3 px-3 my-4">Deslogar</button></a>
     {% if is_superuser %}
       <a href="/pontos/listar" class="btn btn-primary mx-3 px-3 my-4">Listar Pontos</a>
     {% endif %}
-    <footer class="py-3 my-0">
+    <footer class="py-4 my-6">
       <ul class="nav justify-content-center border-bottom pb-3 mb-3">
         <li class="nav-item"><a href="/" class="nav-link px-2 text-body-secondary">Início</a></li>
         <li class="nav-item">

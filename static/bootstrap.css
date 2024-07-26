@@ -6119,6 +6119,7 @@ footer{
 
 .carousel-caption {
   position: absolute;
+  right: 15%;
   bottom: 1.25rem;
   left: 15%;
   padding-top: 1.25rem;

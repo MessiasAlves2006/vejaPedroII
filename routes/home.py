@@ -37,7 +37,6 @@ def criar_json(nome):
     ponto = selecionando_ponto(nome)
     if ponto:
         ponto = dict(ponto)
-        print(ponto)
     else:
         ponto = {}
     return jsonify(ponto)

@@ -33,8 +33,16 @@
           </div>
         </div>
     </nav>
-    {% if not 'codigo_enviado' in session %}
-    <main class="form-signin w-50 m-auto">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <main class="form-signin w-50 m-auto" id="email-form" {% if 'codigo_enviado' in session or 'alterando_senha' in session %}style="display:none;"{% endif %}>
         <form action="{{ url_for('usuarios.recuperar_senha')}}" method="post">
           <div class="form-floating">
             <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
@@ -43,39 +51,38 @@
           <button class="btn btn-success ms-6 w-50 my-5" type="submit">Enviar Código</button>
         </form>
     </main>
-    {% endif %}
-        {% with messages = get_flashed_messages(with_categories=true) %}
-          {% if messages %}
-            {% for category, message in messages %}
-              <div class="alert alert-{{ category }}">{{ message }}</div>
-            {% endfor %}
-          {% endif %}
-        {% endwith %}
-        
-        {% if 'codigo_enviado' in session %}
-        <main class="form-signin w-50 m-auto">
-            <form action="{{ url_for('usuarios.recuperar_senha')}}" method="post">
-              <div class="form-floating">
-                <input type="text" class="form-control" id="codigo" name="codigo" placeholder="Código de Recuperação" required>
-                <label for="codigo">Código de Recuperação</label>
-              </div>
-              <button class="btn btn-success ms-6 w-50 my-5" type="submit">Verificar Código</button>
-            </form>
-        </main>
-        {% endif %}
+
+    <main class="form-signin w-50 m-auto" id="codigo-form" {% if not 'codigo_enviado' in session %}style="display:none;"{% endif %}>
+        <form action="{{ url_for('usuarios.recuperar_senha')}}" method="post">
+          <div class="form-floating">
+            <input type="text" class="form-control" id="codigo" name="codigo" placeholder="Código de Recuperação" required>
+            <label for="codigo">Código de Recuperação</label>
+          </div>
+          <button class="btn btn-success ms-6 w-50 my-5" type="submit">Verificar Código</button>
+        </form>
+    </main>
+
+    <main class="form-signup w-50 m-auto" id="nova-senha-form" {% if not 'alterando_senha' in session %}style="display:none;"{% endif %}>
+        <form action="{{ url_for('usuarios.recuperar_senha')}}" method="post">
+          <div class="form-floating">
+            <input type="password" class="form-control" id="novaSenha" name="novaSenha" required>
+            <label for="novaSenha">Nova Senha</label>
+          </div>
+          <button class="btn btn-success ms-6 w-50 my-5" type="submit">Enviar</button>
+        </form>
+    </main>
+
     <footer class="py-3 my-0">
         <ul class="nav justify-content-center border-bottom pb-3 mb-3">
           <li class="nav-item"><a href="/" class="nav-link px-2 text-body-secondary">Início</a></li>
-          <li class="nav-item">
-            <a class="nav-link" href="/explorer">Explore</a>
-        </li>
-        <li>
-          <a href="mailto:vejapedroii.bmo.suporte@outlook.com" class="nav-link px-2 text-body-secondary">Contato</a>
-        </li>
-          <a class="instagram" href="https://www.instagram.com/vejapedroii?igsh=MWJkZTl0YzZjY3E3aA==" target="_blank"><img src="{{url_for('static', filename='img/Instagram_icon-icons.com_66804.png')}}" alt=""></a>
+          <li class="nav-item"><a class="nav-link" href="/explorer">Explore</a></li>
+          <li class="nav-item"><a href="mailto:vejapedroii.bmo.suporte@outlook.com" class="nav-link px-2 text-body-secondary">Contato</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.instagram.com/vejapedroii?igsh=MWJkZTl0YzZjY3E3aA==" target="_blank"><img src="{{url_for('static', filename='img/Instagram_icon-icons.com_66804.png')}}" alt="Instagram"></a></li>
         </ul>
         <p class="text-center text-body-secondary">© 2024 VejaPedroII</p>
     </footer>
+
+    <script src="{{url_for('static', filename='bootstrap.bundle.min.js')}}"></script>
+    <script src="{{url_for('static', filename='recuperarSenha.js')}}"></script>
 </body>
-<script src="{{url_for('static', filename='bootstrap.bundle.min.js')}}"></script>
 </html>
