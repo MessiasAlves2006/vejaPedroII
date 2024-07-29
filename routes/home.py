@@ -32,14 +32,16 @@ def exibir_ponto(nome):
     ponto = selecionando_ponto(nome)
     return render_template('ponto.html', ponto=ponto)
 
-@home_route.route('/api/ponto/<string:nome>')
+@home_route.route('/ponto/json/<string:nome>')
 def criar_json(nome):
-    ponto = selecionando_ponto(nome)
+    ponto = selecionando_ponto(nome)  # Assumindo que essa função retorna um dicionário
     if ponto:
         ponto = dict(ponto)
+        return jsonify({"sucess":True, "ponto": ponto})
     else:
-        ponto = {}
-    return jsonify(ponto)
+        
+        return jsonify({}), 404  # Retorna um JSON vazio e um status 404 se o ponto não for encontrado
+
 
 @home_route.route('/aboutUs')
 def sobreNos():
