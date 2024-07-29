@@ -1,65 +1,64 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const pontoId = window.location.pathname.split('/').pop(); // Obtém o nome do ponto da URL
+    const pontoId = window.location.pathname.split('/').pop();
+    fetch(`/ponto/json/${pontoId}`)
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data.ponto) {
+            const ponto = data.ponto;
+            const baseUrl = '/';
+            document.getElementById('primeiraImagem').src = baseUrl + ponto.fotos1;
+            document.getElementById('segundaImagem').src = baseUrl + ponto.fotos2;
+            document.getElementById('terceiraImagem').src = baseUrl + ponto.fotos3;
 
-    fetch(`api/ponto/${pontoId}`)
-        .then(response => response.json())
-        .then(data => {
-            // Atualiza o conteúdo da página com os dados recebidos
-            document.getElementById('nomePonto').textContent = data.nome;
-            document.getElementById('descricao').textContent = data.descricao;
-            document.getElementById('distancia').textContent = `${data.distancia} km`;
+            // Adicione os valores ao objeto global para acesso na função quantidadePessoas
+            window.valoresPonto = {
+                valorUmaPessoa: parseFloat(ponto.valor_uma_pessoa),
+                valorDuasCincoPessoas: parseFloat(ponto.valor_duas_cinco_pessoas),
+                valorSeisDezPessoas: parseFloat(ponto.valor_seis_dez_pessoas),
+                valorAcimaDezPessoas: parseFloat(ponto.valor_acima_dez_pessoas)
+            };
 
-            // Atualiza as imagens do carousel
-            const carouselItems = document.querySelectorAll('.carousel-item img');
-            carouselItems[0].src = data.fotos1;
-            carouselItems[1].src = data.fotos2;
-            carouselItems[2].src = data.fotos3;
+            // Inicializa o preço com 0 pessoas
+            atualizarPreco(0);
 
-            function quantidadePessoas(inc) {
-                let quantidade = parseInt(document.getElementById('contadorPessoas').textContent, 10);
-                quantidade += inc;
-                if (quantidade < 0) quantidade = 0; // Não permite número negativo
-                document.getElementById('contadorPessoas').textContent = quantidade;
-                atualizarPreco();
-            }
-
-            // Configura a calculadora de preços
-            const precoElement = document.getElementById('preco');
-            const contadorPessoas = document.getElementById('contadorPessoas');
             
-            function atualizarPreco() {
-                const quantidade = parseInt(contadorPessoas.textContent, 10);
-                let preco;
-                if (quantidade === 1) {
-                    preco = data.valor_uma_pessoa;
-                } else if (quantidade >= 2 && quantidade <= 5) {
-                    preco = data.valor_duas_cinco_pessoas;
-                } else if (quantidade >= 6 && quantidade <= 10) {
-                    preco = data.valor_seis_dez_pessoas;
-                } else {
-                    preco = data.valor_acima_dez_pessoas;
-                }
-                precoElement.textContent = `R$ ${preco}`;
-            }
-
-            document.querySelector('button[onclick="quantidadePessoas(-1)"]').addEventListener('click', () => {
-                let quantidade = parseInt(contadorPessoas.textContent, 10);
-                if (quantidade > 0) {
-                    quantidade -= 1;
-                    contadorPessoas.textContent = quantidade;
-                    atualizarPreco();
-                }
-            });
-
-            document.querySelector('button[onclick="quantidadePessoas(1)"]').addEventListener('click', () => {
-                let quantidade = parseInt(contadorPessoas.textContent, 10);
-                quantidade += 1;
-                contadorPessoas.textContent = quantidade;
-                atualizarPreco();
-            });
-
-            // Inicializa o preço
-            atualizarPreco();
-        })
-        .catch(error => console.error('Erro ao carregar os dados do ponto:', error));
+        } else {
+            console.log("A propriedade 'ponto' não foi encontrada no objeto retornado.");
+        }
+    })
+    .catch(error => {
+        console.error('Houve um problema com a requisição fetch:', error);
+    });
 });
+
+function quantidadePessoas(delta) {
+    const contadorElement = document.getElementById('contadorPessoas');
+    let quantidade = parseInt(contadorElement.innerText) + delta;
+    if (quantidade < 0) {
+        quantidade = 0;
+    }
+    contadorElement.innerText = quantidade;
+    atualizarPreco(quantidade);
+}
+
+function atualizarPreco(quantidade) {
+    const precoElement = document.getElementById('preco');
+    let preco = 0;
+
+    if (quantidade === 1) {
+        preco = window.valoresPonto.valorUmaPessoa;
+    } else if (quantidade > 1 && quantidade <= 5) {
+        preco = window.valoresPonto.valorDuasCincoPessoas;
+    } else if (quantidade > 5 && quantidade <= 10) {
+        preco = window.valoresPonto.valorSeisDezPessoas;
+    } else if (quantidade > 10) {
+        preco = window.valoresPonto.valorAcimaDezPessoas * quantidade;
+    }
+
+    precoElement.innerText = `R$ ${preco.toFixed(2)}`;
+}
