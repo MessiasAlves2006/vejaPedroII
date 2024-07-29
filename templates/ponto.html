@@ -56,13 +56,13 @@
   <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
       <div class="carousel-inner">
         <div class="carousel-item active" data-bs-interval="5000">
-          <img src="/{{ ponto['fotos1'] }}" class="d-block w-100 h-c" alt="..." >
+          <img loading="lazy" src="/{{ ponto['fotos1'] }}" class="d-block w-100 h-c" alt="..." >
         </div>
         <div class="carousel-item" data-bs-interval="3000">
-          <img src="/{{ ponto ['fotos2'] }}" class="d-block w-100 h-c" alt="...">
+          <img loading="lazy"  src="/{{ ponto ['fotos2'] }}" class="d-block w-100 h-c" alt="...">
         </div>
         <div class="carousel-item" data-bs-interval="3000">
-          <img src="/{{ ponto ['fotos3'] }}" class="d-block w-100 h-c" alt="...">
+          <img loading="lazy"  src="/{{ ponto ['fotos3'] }}" class="d-block w-100 h-c" alt="...">
         </div>
       </div>
       <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
@@ -156,6 +156,7 @@
     gtag('config', 'G-5VRH1TGYYQ');
   </script>
   <script src="{{url_for('static', filename='bootstrap.bundle.min.js')}}"></script>
+  <script src="{{url_for('static', filename='lazyloading.js')}}"></script>
   <script>
     // Inicializa o contador
   let contadorPessoas = 0;
