@@ -65,7 +65,7 @@
             <div class="col">
               <div class="card shadow-sm">
                 <a style="text-decoration: none;" href="/ponto/{{ ponto ['nome'] }}">
-                          <img src="{{ ponto ['fotos1'] }}" class="d-block w-100">
+                          <img loading="lazy" src="{{ ponto ['fotos1'] }}" class="d-block w-100">
                   <div class="card-body">
                     <h5 class="card-title">{{ ponto ['nome'] }}</h5>
                     <p class="card-text">
@@ -105,7 +105,7 @@
             <div class="col">
               <div class="card shadow-sm">
                 <a style="text-decoration: none;" href="/ponto/{{ ponto ['nome'] }}">
-                          <img src="{{ ponto ['fotos1'] }}" class="d-block w-100">
+                          <img loading="lazy" src="{{ ponto ['fotos1'] }}" class="d-block w-100">
                   <div class="card-body">
                     <h5 class="card-title">{{ ponto ['nome'] }}</h5>
                     <p class="card-text">
@@ -145,7 +145,7 @@
             <div class="col">
               <div class="card shadow-sm">
                 <a style="text-decoration: none;" href="/ponto/{{ ponto ['nome'] }}">
-                          <img src="{{ ponto ['fotos1'] }}" class="d-block w-100">
+                          <img loading="lazy" src="{{ ponto ['fotos1'] }}" class="d-block w-100">
                   <div class="card-body">
                     <h5 class="card-title">{{ ponto ['nome'] }}</h5>
                     <p class="card-text">
@@ -197,6 +197,7 @@
     </footer>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5VRH1TGYYQ"></script>
+    <script src="{{url_for('static', filename='lazyloading.js')}}"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
