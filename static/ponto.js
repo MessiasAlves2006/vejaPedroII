@@ -15,16 +15,21 @@ document.addEventListener('DOMContentLoaded', () => {
         if (data.ponto) {
             const ponto = data.ponto;
 
-            document.getElementById('nomePonto').textContent = ponto.nome;
+            document.getElementById('nome').textContent = ponto.nome;
             document.getElementById('descricao').textContent = ponto.descricao;
             document.getElementById('distancia').textContent = `${ponto.distancia} km`;
 
             // Montar a URL correta para as imagens
             const baseUrl = '/';
             document.getElementById('primeiraImagem').src = baseUrl + ponto.fotos1;
-            document.getElementById('segundaImagem').src = baseUrl + ponto.fotos2;
-            document.getElementById('terceiraImagem').src = baseUrl + ponto.fotos3;
+            document.getElementById('segundaImagem').src = baseUrl + ponto.fotos3;
+            document.getElementById('terceiraImagem').src = baseUrl + ponto.fotos2;
 
+            document.getElementById('primeiraimagem').href = baseUrl + ponto.fotos1;
+            document.getElementById('segundaimagem').href = baseUrl + ponto.fotos3;
+            document.getElementById('terceiraimagem').href = baseUrl + ponto.fotos2;
+
+            
              // Adicione os valores ao objeto global para acesso na função quantidadePessoas
              window.valoresPonto = {
                 valorUmaPessoa: parseFloat(ponto.valor_uma_pessoa),
@@ -72,3 +77,4 @@ function atualizarPreco(quantidade) {
 
     precoElement.innerText = `R$ ${preco.toFixed(2)}`;
 }
+

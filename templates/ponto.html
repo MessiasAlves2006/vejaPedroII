@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords" content="Vejap2 - {{ ponto ['nome'] }}"> 
-    <meta name="description" content="Conheça as melhores atrações turísticas de Pedro II, Piauí no site vejap2. Descubra o que fazer e onde ir em P2. Veja Pedro II agora! {{ ponto ['descricao_resumida'] }}">
+    <meta name="keywords" content="Vejap2 - ", id="nomePonto"> 
+    <meta name="description" content="Conheça as melhores atrações turísticas de Pedro II, Piauí no site vejap2. Descubra o que fazer e onde ir em P2. Veja Pedro II agora!">
     <meta name="robots" content="index, follow">
     <meta http-equiv="Content-Language" content="pt-BR">
     <meta property="og:title" content="Vejap2 - Descubra as Melhores Atrações Turísticas de Pedro II, Piauí">
@@ -13,6 +13,8 @@
     <meta property="og:url" content="https://www.vejap2.com/">
     <link rel="stylesheet" href="{{url_for('static', filename='bootstrap.css')}}">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simplelightbox/2.14.1/simple-lightbox.min.css">
+
     <title>Pagina Ponto</title>
 </head>
 <body>
@@ -52,30 +54,21 @@
         </div>
       </div>
   </nav>
-  
-  <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
-    <div class="carousel-inner">
-        <div class="carousel-item active" data-bs-interval="5000">
-          <img id="primeiraImagem" loading="lazy" src="" class="d-block w-100 h-c" alt="Primeira Imagem">
-        </div>
-        <div class="carousel-item" data-bs-interval="3000">
-          <img id="segundaImagem" loading="lazy"  src="" class="d-block w-100 h-c" alt="segunda Imagem">
-        </div>
-        <div class="carousel-item" data-bs-interval="3000">
-          <img id="terceiraImagem" loading="lazy"  src="" class="d-block w-100 h-c" alt="terceira Imagem">
-        </div>
-    </div>
-    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-    </button>
-  </div>
+
+<div class="image-gallery">
+  <a href="https://via.placeholder.com/400x300.png?text=Imagem+1" class="image-item main-image" id="primeiraimagem">
+    <img id="primeiraImagem" src="" alt="Primeira Imagem">
+  </a>
+  <a href="https://via.placeholder.com/400x400.png?text=Imagem+2" class="image-item vertical-image" id="segundaimagem">
+    <img id="segundaImagem" src="" alt="Segunda Imagem">
+  </a>
+  <a href="https://via.placeholder.com/200x200.png?text=Imagem+3" class="image-item small-image" id="terceiraimagem">
+    <img id="terceiraImagem" src="" alt="Terceira Imagem">
+  </a>
+</div>
+
   <br>
-  <h1 class="titulo-ponto" id="nomePonto">Nome</h1>
+  <h1 class="titulo-ponto" id="nome" alt="Nome"></h1>
   <div class="container-ponto">
     <div class="pontoContainer h-75">
         <div id="item-1">
@@ -135,5 +128,18 @@
   <script src="{{url_for('static', filename='bootstrap.bundle.min.js')}}"></script>
   <script src="{{url_for('static', filename='lazyloading.js')}}"></script>
   <script src="{{url_for('static', filename='ponto.js')}}"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/simplelightbox/2.14.1/simple-lightbox.min.js"></script>
+  <script>
+      document.addEventListener("DOMContentLoaded", function() {
+          var lightbox = new SimpleLightbox('.image-gallery a', {
+              captions: true,
+              captionDelay: 250,
+              nav: true,
+              close: true,
+              showCounter: true,
+              navText: ['&larr;', '&rarr;'] // Adiciona texto personalizado para as setas de navegação
+          });
+      });
+  </script>
 </body>
 </html> 
