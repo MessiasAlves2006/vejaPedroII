@@ -4911,31 +4911,34 @@ footer{
 .image-gallery {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  grid-template-rows: 2fr 1fr;
+  grid-template-rows: 2fr 2fr;
   gap: 8px;
   padding: 10px;
-  min-height: 0;
+  max-height: 500px;
 }
 .image-item {
   position: relative;
 }
 .image-item img {
   width: 100%;
-  min-height: 100%;
+  height: 100%;
   object-fit: cover;
   display: block;
 }
 .main-image {
+  height: 500px;
   grid-column: 1 / 2;
   grid-row: 1 / 3;
 }
 .vertical-image {
+  height: 300px;
   grid-column: 2 / 3;
   grid-row: 1 / 2;
 }
 .small-image {
+  height: 200px;
   grid-column: 2 / 3;
-  grid-row: 2 / 3;
+  grid-row: 2 / 2;
 }
 
 .progress-bar-striped {
