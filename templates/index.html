@@ -14,6 +14,7 @@
     <title>Pagina Inicial</title>
     <link rel="stylesheet" href="{{url_for('static', filename='cards.css')}}" />
     <link rel="stylesheet" href="{{url_for('static', filename='bootstrap.css')}}">
+    <link rel="stylesheet" href="{{url_for('static', filename='index.css')}}">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
 </head>
 <body>
@@ -66,10 +67,10 @@
         <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
         <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
       </div>
-      <div class="carousel-inner">
-        <div class="carousel-item active">
+      <div class="carousel-inner" id="app">
+        <div class="carousel-item active progressive">
           <a href="/ponto/Mirante do Gritador">
-            <img loading="lazy" src="{{url_for('static', filename='img/mirante_gritador1.png')}}" class="d-block w-100 h-c" alt="...">
+            <img loading="lazy" src="{{url_for('static', filename='img/mirante_gritador1.png')}}" data-src="{{url_for('static', filename='img/mirante_gritador2.png')}}" class="d-block w-100 h-c lazy">
             <div class="carousel-caption d-none d-md-block">
               <h5>Mirante do Gritador</h5>
               <p>Contato direto com a natureza, 30 min. de transporte em estrada pavimentada para se chegar um Ponto de Contemplação da paisagem, com vista bucólica a 729m de Altitude.</p>
@@ -87,7 +88,7 @@
         </div>
         <div class="carousel-item">
           <a href="/ponto/Circuito dos Minerais">
-            <img loading="lazy" src="{{url_for('static', filename='img/circuito_minerais1.png')}}" class="d-block w-100 h-c" alt="...">
+            <img loading="lazy" src="{{url_for('static', filename='img/circuito_minerais1.png')}}" class="d-block w-100 h-c " alt="...">
             <div class="carousel-caption d-none d-md-block">
               <h5>Circuitos dos minerais</h5>
               <p>Passeio panorâmico nos garimpos de extração da pedra Opala e finalizando com visita na cidade, aos centros de beneficiamento e confecção de joias artesanais em arranjos produtivos.
@@ -170,7 +171,7 @@
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5VRH1TGYYQ"></script>
     <script src="{{url_for('static', filename='bootstrap.bundle.min.js')}}"></script>
-    <script src="{{url_for('static', filename='lazyloading.js')}}"></script>
+    <script src="{{url_for('static', filename='index.js')}}"></script>
     <script>
       function scrollContainer(direction) {
       var container = document.getElementById('cardcontainer');
@@ -184,6 +185,16 @@
       gtag('js', new Date());
 
       gtag('config', 'G-5VRH1TGYYQ');
+    </script>
+    <script>
+      (function() {
+        new Progressive({
+          el: '"#app"',
+          lazyClass: 'lazy',
+          removePreview: true,
+          scale: true
+        }).fire()
+      })()
     </script>
 </body>
 </html>

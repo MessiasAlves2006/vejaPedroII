@@ -29,6 +29,11 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('segundaimagem').href = baseUrl + ponto.fotos3;
             document.getElementById('terceiraimagem').href = baseUrl + ponto.fotos2;
 
+            // Montar a mensagem para WhatsApp
+            const nomeLocal = ponto.nome;
+            const mensagem = `Olá, vi sobre ${nomeLocal} no Veja Pedro II. Gostaria de obter informações sobre as opções de roteiros e como participar.`;
+            const whatsappUrl = `https://wa.me/556294420340?text=${encodeURIComponent(mensagem)}`;
+            document.getElementById('whatsapp').href = whatsappUrl;
             
              // Adicione os valores ao objeto global para acesso na função quantidadePessoas
              window.valoresPonto = {
