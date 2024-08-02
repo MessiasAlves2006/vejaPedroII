@@ -12,6 +12,7 @@
     <meta property="og:image" content="https://www.vejap2.com/static/img/vejapedroii-logo-branca.png">
     <meta property="og:url" content="https://www.vejap2.com/">
     <link rel="stylesheet" href="{{url_for('static', filename='bootstrap.css')}}">
+    <link href="https://unpkg.com/progressive-image/dist/index.css" rel="stylesheet" type="text/css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simplelightbox/2.14.1/simple-lightbox.min.css">
 
@@ -57,13 +58,13 @@
 
 <div class="image-gallery">
   <a href="https://via.placeholder.com/400x300.png?text=Imagem+1" class="image-item main-image" id="primeiraimagem">
-    <img id="primeiraImagem" src="" alt="Primeira Imagem">
+    <img id="primeiraImagem" src="" data-src="" class="lazy preview progressive" alt="Primeira Imagem" >
   </a>
   <a href="https://via.placeholder.com/400x400.png?text=Imagem+2" class="image-item vertical-image" id="segundaimagem">
-    <img id="segundaImagem" src="" alt="Segunda Imagem">
+    <img id="segundaImagem" src="" data-src="" class="lazy preview progressive" alt="Segunda Imagem">
   </a>
   <a href="https://via.placeholder.com/200x200.png?text=Imagem+3" class="image-item small-image" id="terceiraimagem">
-    <img id="terceiraImagem" src="" alt="Terceira Imagem">
+    <img id="terceiraImagem" src="" data-src="" class="lazy preview progressive" alt="Terceira Imagem">
   </a>
 </div>
 <span></span>
@@ -132,7 +133,6 @@
     gtag('config', 'G-5VRH1TGYYQ');
   </script>
   <script src="{{url_for('static', filename='bootstrap.bundle.min.js')}}"></script>
-  <script src="{{url_for('static', filename='lazyloading.js')}}"></script>
   <script src="{{url_for('static', filename='ponto.js')}}"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/simplelightbox/2.14.1/simple-lightbox.min.js"></script>
   <script>
@@ -146,6 +146,19 @@
               navText: ['&larr;', '&rarr;'] // Adiciona texto personalizado para as setas de navegação
           });
       });
+  </script>
+  <script src="https://unpkg.com/progressive-image/dist/index.js"></script>
+  <script>
+    (function(){
+      new Progressive({
+        el: '#app',
+        lazyClass: 'lazy',
+        removePreview: true,
+        scale: true,
+        throttle: 300, // Taxa de verificação em milissegundos
+        delay: 100 // Atraso em milissegundos antes de carregar a imagem full
+      }).fire()
+    })()
   </script>
 </body>
 </html> 
