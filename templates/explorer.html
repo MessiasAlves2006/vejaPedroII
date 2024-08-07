@@ -58,14 +58,14 @@
     <main>
     
       <h1 class="categoria-explorer">Cachoeiras</h1>
-      <div class="album py-5 bg-body-tertiary">
+      <div class="album py-5 bg-body-tertiary flex">
         <div class="container">
           <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
           {% for ponto in cachoeiras %}
             <div class="col">
               <div class="card shadow-sm">
                 <a style="text-decoration: none;" href="/ponto/{{ ponto ['nome'] }}">
-                    <img src="{{ ponto ['fotos1'] }}" data-src="{{ ponto ['fotos1'] }}" class="d-block w-100 lazyload">
+                    <img src="{{ ponto ['fotos1'] }}" data-src="{{ ponto ['fotos1'] }}" class="d-block w-100 imgExplorer lazyload">
                   <div class="card-body">
                     <h5 class="card-title">{{ ponto ['nome'] }}</h5>
                     <p class="card-text">
@@ -98,14 +98,14 @@
       </div>
 
       <h1 class="categoria-explorer">Mirantes e Paisagens</h1>
-      <div class="album py-5 bg-body-tertiary">
+      <div class="album py-5 bg-body-tertiary flex">
         <div class="container">
           <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
             {% for ponto in mirantes_paisagens %}
             <div class="col">
               <div class="card shadow-sm">
                 <a style="text-decoration: none;" href="/ponto/{{ ponto ['nome'] }}">
-                    <img src="{{ ponto ['fotos1'] }}" data-src="{{ ponto ['fotos1'] }}" class="d-block w-100 lazyload">
+                    <img src="{{ ponto ['fotos1'] }}" data-src="{{ ponto ['fotos1'] }}" class="d-block w-100 imgExplorer lazyload">
                   <div class="card-body">
                     <h5 class="card-title">{{ ponto ['nome'] }}</h5>
                     <p class="card-text">
@@ -138,14 +138,14 @@
       </div>
       
       <h1 class="categoria-explorer">Histórico e Cultural</h1>
-      <div class="album py-5 bg-body-tertiary">
+      <div class="album py-5 bg-body-tertiary flex">
         <div class="container">
           <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
             {% for ponto in historico_cultural %}
             <div class="col">
               <div class="card shadow-sm">
                 <a style="text-decoration: none;" href="/ponto/{{ ponto ['nome'] }}">
-                    <img src="{{ ponto ['fotos1'] }}" data-src="{{ ponto ['fotos1'] }}" class="d-block w-100 lazyload">
+                    <img src="{{ ponto ['fotos1'] }}" data-src="{{ ponto ['fotos1'] }}" class="d-block w-100 imgExplorer lazyload">
                   <div class="card-body">
                     <h5 class="card-title">{{ ponto ['nome'] }}</h5>
                     <p class="card-text">
@@ -158,7 +158,7 @@
                         {{ ponto ['tempo_passeio'] }} horas
                       </small>
                     </p>
-                    <div class="d-flex justify-content-between align-items-center my-2">
+                    <div class="d-flex justify-content-between align-items-center my-4">
                         <small class="text-body-secondary">
                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-geo-alt" viewBox="0 0 16 16">
                           <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10"/>
