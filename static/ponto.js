@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('nome').textContent = ponto.nome;
             document.getElementById('descricao').textContent = ponto.descricao;
             document.getElementById('distancia').textContent = `${ponto.distancia} km`;
+            document.getElementById('tempo').textContent = `${ponto.tempo_passeio} hrs`;
 
             // Montar a URL correta para as imagens
             const baseUrl = '/';
@@ -29,8 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('terceiraImagem').setAttribute('data-src', baseUrl + ponto.fotos3);
 
             document.getElementById('primeiraimagem').href = baseUrl + ponto.fotos1;
-            document.getElementById('segundaimagem').href = baseUrl + ponto.fotos3;
-            document.getElementById('terceiraimagem').href = baseUrl + ponto.fotos2;
+            document.getElementById('segundaimagem').href = baseUrl + ponto.fotos2;
+            document.getElementById('terceiraimagem').href = baseUrl + ponto.fotos3;
             // Montar a mensagem para WhatsApp
             const nomeLocal = ponto.nome;
             const mensagem = `Olá, vi sobre ${nomeLocal} no Veja Pedro II. Gostaria de obter informações sobre as opções de roteiros e como participar.`;

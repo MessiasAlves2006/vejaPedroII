@@ -196,6 +196,7 @@ p {
 }
 
 .pontoContainer {
+  margin-top: 10px;
   display: block;
   overflow-y: scroll;
   scroll-behavior: smooth;
@@ -11072,15 +11073,16 @@ footer {
 /* SECTION GRID 3 */
 .grid3 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 10px;
   margin: 0 auto;
-  max-width: 1200px;
+  max-width: 1600px;
   max-height: 600px;
   padding: 10px;
 }
 
 .grid3-item:nth-child(1) {
+  grid-column: 1 / 4;
   grid-row: 1 / 3;
 }
 
@@ -11091,7 +11093,7 @@ footer {
 }
 
 .columns {
-  max-height: 280px;
+  max-height: 370px;
 }
 
 .grid3-item img {
