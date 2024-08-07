@@ -82,24 +82,30 @@
             <p id="descricao"></p>
         </div>
         <div id="item-2">
-            <h4>Valores</h4>
-            <p>Valores Serviço de Guias: Transporte do Cliente.</p>
-            <table class="table-sm container-fluid my-2">
-                <tr>
-                    <th>Quantidade de Pessoas</th>
-                    <th>Preço</th>
-                </tr>
-                <tr class="table table-striped">
-                    <td>
-                        <div class="btn-group" role="group" aria-label="Basic example">
-                            <button onclick="quantidadePessoas(-1)" type="button" class="btn btn-sucess">-</button>
-                            <button id="contadorPessoas" class="btn btn-sucess">0</button>
-                            <button onclick="quantidadePessoas(1)" type="button" class="btn btn-sucess">+</button>
-                        </div>
-                    </td>
-                    <td id="preco"></td>
-                </tr>
-            </table>
+          <h4>Valores</h4>
+          <p>Valores Serviço de Guias: Transporte do Cliente.</p>
+          <table class="table-sm container-fluid my-2">
+              <tr>
+                  <th>Quantidade de Pessoas</th>
+                  <th>Preço</th>
+              </tr>
+              <tr class="table table-striped">
+                  <td>
+                      <select id="quantidadeSelect" class="form-select" onchange="atualizarPrecoPorSelecao()" style="width: 150px;">
+                          <option value="1">1</option>
+                          <option value="2-5">2 a 5</option>
+                          <option value="6-10">6 a 10</option>
+                          <option value="acima10">Acima de 10</option>
+                      </select>
+                      <div id="controleAcimaDez" class="btn-group mt-2 d-none" role="group" aria-label="Controle de quantidade">
+                          <button onclick="quantidadePessoas(-1)" type="button" class="btn btn-sucess">-</button>
+                          <button id="contadorPessoas" class="btn btn-sucess">0</button>
+                          <button onclick="quantidadePessoas(1)" type="button" class="btn btn-sucess">+</button>
+                      </div>
+                  </td>
+                  <td id="preco">R$ 0,00</td>
+              </tr>
+          </table>
         </div>
         <div id="item-3">
             <h4>Distância</h4>

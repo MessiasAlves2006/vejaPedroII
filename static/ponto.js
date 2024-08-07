@@ -45,10 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 valorSeisDezPessoas: parseFloat(ponto.valor_seis_dez_pessoas),
                 valorAcimaDezPessoas: parseFloat(ponto.valor_acima_dez_pessoas)
             };
-
-            // Inicializa o preço com 0 pessoas
-            atualizarPreco(0);
-
+        
+            atualizarPrecoPorSelecao();
 
         } else {
             console.log("A propriedade 'ponto' não foi encontrada no objeto retornado.");
@@ -62,9 +60,13 @@ document.addEventListener('DOMContentLoaded', () => {
 function quantidadePessoas(delta) {
     const contadorElement = document.getElementById('contadorPessoas');
     let quantidade = parseInt(contadorElement.innerText) + delta;
-    if (quantidade < 0) {
-        quantidade = 0;
+
+    if (quantidade < 10) {
+        quantidade = 10;
+        document.getElementById('quantidadeSelect').value = '6-10';
+        document.getElementById('controleAcimaDez').classList.add('d-none');
     }
+
     contadorElement.innerText = quantidade;
     atualizarPreco(quantidade);
 }
@@ -86,3 +88,27 @@ function atualizarPreco(quantidade) {
     precoElement.innerText = `R$ ${preco.toFixed(2)}`;
 }
 
+function atualizarPrecoPorSelecao() {
+    const selectElement = document.getElementById('quantidadeSelect');
+    const selectedValue = selectElement.value;
+    const controleAcimaDez = document.getElementById('controleAcimaDez');
+    const contadorElement = document.getElementById('contadorPessoas');
+
+    if (selectedValue === 'acima10') {
+        controleAcimaDez.classList.remove('d-none');
+        contadorElement.innerText = 10; // Inicializa o contador manual com 10
+        atualizarPreco(10);
+    } else {
+        controleAcimaDez.classList.add('d-none');
+        contadorElement.innerText = 0; // Reseta o contador manual
+        let quantidade = 0;
+        if (selectedValue === '1') {
+            quantidade = 1;
+        } else if (selectedValue === '2-5') {
+            quantidade = 5; // Usar o valor máximo do intervalo para calcular o preço
+        } else if (selectedValue === '6-10') {
+            quantidade = 10; // Usar o valor máximo do intervalo para calcular o preço
+        }
+        atualizarPreco(quantidade);
+    }
+}
