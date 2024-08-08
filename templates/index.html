@@ -31,6 +31,12 @@
               <li class="nav-item">
                 <a class="nav-link" href="/explorer">Explore</a>
               </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/acontur">Acontur</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/aboutUS">Sobre Nós</a>
+              </li>
             </ul>
             <form class="d-flex" role="search" action="/search" method="post">
               <input class="form-control me-2" type="search" id="pesquisar" name="pesquisar"  placeholder="Pesquisar" aria-label="Search">
@@ -163,10 +169,16 @@
         <li class="nav-item"><a href="/" class="nav-link px-2 text-body-secondary">Início</a></li>
         <li class="nav-item">
           <a class="nav-link" href="/explorer">Explore</a>
-      </li>
-      <li>
-        <a href="mailto:vejapedroii.bmo.suporte@outlook.com" class="nav-link px-2 text-body-secondary">Contato</a>
-      </li>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/acontur">Acontur</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/aboutUS">Sobre Nós</a>
+        </li>
+        <li>
+          <a href="mailto:vejapedroii.bmo.suporte@outlook.com" class="nav-link px-2 text-body-secondary">Contato</a>
+        </li>
         <a class="instagram" href="https://www.instagram.com/vejapedroii?igsh=MWJkZTl0YzZjY3E3aA==" target="_blank"><img src="{{url_for('static', filename='img/Instagram_icon-icons.com_66804.png')}}" alt="">
         </a>
       </ul>
@@ -178,7 +190,7 @@
     <script>
       function scrollContainer(direction) {
       var container = document.getElementById('cardcontainer');
-      var scrollAmount = 340; // Largura do cartão + margem
+      var scrollAmount = 1020; // Largura do cartão + margem
       container.scrollLeft += scrollAmount * direction;
     }
     </script>

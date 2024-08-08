@@ -47,5 +47,9 @@ def criar_json(nome):
 def sobreNos():
     return render_template('sobreNos.html')
 
+@home_route.route('/acontur')
+def acontur():
+    return render_template('acontur.html')
+
 if __name__ == '__main__':
     app.run(debug=True)
