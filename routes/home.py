@@ -45,7 +45,7 @@ def criar_json(nome):
 
 @home_route.route('/aboutUs')
 def sobreNos():
-    return render_template('sobreNos.html')
+    return 404
 
 @home_route.route('/acontur')
 def acontur():
