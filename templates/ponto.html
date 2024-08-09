@@ -64,17 +64,31 @@
   <section class="grid3">
     <div class="grid3-item">
       <a href="https://via.placeholder.com/400x300.png?text=Imagem+1" id="primeiraimagem">
-        <img id="primeiraImagem" src="" data-src="" class="lazyload">
+        <img 
+        id="primeiraImagem" 
+        src="" 
+        data-src="" 
+        class="lazyload"
+        >
       </a>
     </div>
     <div class="grid3-item columns">
       <a href="https://via.placeholder.com/400x400.png?text=Imagem+2" id="segundaimagem">
-        <img id="segundaImagem" src="" data-src="" class="lazyload">
+        <img 
+        id="segundaImagem" 
+        src="" 
+        data-src="" 
+        class="lazyload"
+        >
       </a>
     </div>
     <div class="grid3-item columns">
       <a href="https://via.placeholder.com/200x200.png?text=Imagem+3" id="terceiraimagem">
-        <img id="terceiraImagem" src="" data-src="" class="lazyload">
+        <img 
+        id="terceiraImagem" 
+        src="" 
+        data-src="" 
+        class="lazyload">
       </a>
     </div>
   </section>
@@ -151,7 +165,7 @@
     </ul>
     <p class="text-center text-body-secondary">© 2024 VejaPedroII</p>
   </footer>
-
+  <script src="{{url_for('static', filename='lazysizes/lazysizes.min.js')}}" async=""></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5VRH1TGYYQ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -163,7 +177,6 @@
   <script src="{{url_for('static', filename='bootstrap.bundle.min.js')}}"></script>
   <script src="{{url_for('static', filename='ponto.js')}}"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/simplelightbox/2.14.1/simple-lightbox.min.js"></script>
-  <script src="{{url_for('static', filename='lazysizes/lazysizes.min.js')}}" async=""></script>
   <script>
       document.addEventListener("DOMContentLoaded", function() {
           var lightbox = new SimpleLightbox('.grid3 a', {

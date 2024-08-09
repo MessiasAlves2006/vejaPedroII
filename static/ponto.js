@@ -20,11 +20,13 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('distancia').textContent = `${ponto.distancia} km`;
             document.getElementById('tempo').textContent = `${ponto.tempo_passeio} hrs`;
 
+            console.log(ponto.fotos1);
             // Montar a URL correta para as imagens
             const baseUrl = '/';
-            document.getElementById('primeiraImagem').src = baseUrl + ponto.fotos1;
-            document.getElementById('segundaImagem').src = baseUrl + ponto.fotos2;
-            document.getElementById('terceiraImagem').src = baseUrl + ponto.fotos3;
+            const imglow = "/static/img/";
+            document.getElementById('primeiraImagem').src = imglow + ponto.fotos1;
+            document.getElementById('segundaImagem').src = imglow + ponto.fotos2;
+            document.getElementById('terceiraImagem').src = imglow + ponto.fotos3;
             document.getElementById('primeiraImagem').setAttribute('data-src', baseUrl + ponto.fotos1);
             document.getElementById('segundaImagem').setAttribute('data-src', baseUrl + ponto.fotos2);
             document.getElementById('terceiraImagem').setAttribute('data-src', baseUrl + ponto.fotos3);

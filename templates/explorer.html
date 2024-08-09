@@ -71,7 +71,7 @@
             <div class="col">
               <div class="card shadow-sm">
                 <a style="text-decoration: none;" href="/ponto/{{ ponto ['nome'] }}">
-                    <img src="{{ ponto ['fotos1'] }}" data-src="{{ ponto ['fotos1'] }}" class="d-block w-100 imgExplorer lazyload">
+                    <img src="/static/img/{{ ponto ['fotos1'] }}" data-src="{{ ponto ['fotos1'] }}" class="d-block w-100 imgExplorer lazyload">
                   <div class="card-body">
                     <h5 class="card-title">{{ ponto ['nome'] }}</h5>
                     <p class="card-text">
@@ -111,7 +111,7 @@
             <div class="col">
               <div class="card shadow-sm">
                 <a style="text-decoration: none;" href="/ponto/{{ ponto ['nome'] }}">
-                    <img src="{{ ponto ['fotos1'] }}" data-src="{{ ponto ['fotos1'] }}" class="d-block w-100 imgExplorer lazyload">
+                    <img src="/static/img/{{ ponto ['fotos1'] }}" data-src="{{ ponto ['fotos1'] }}" class="d-block w-100 imgExplorer lazyload">
                   <div class="card-body">
                     <h5 class="card-title">{{ ponto ['nome'] }}</h5>
                     <p class="card-text">
@@ -151,7 +151,7 @@
             <div class="col">
               <div class="card shadow-sm">
                 <a style="text-decoration: none;" href="/ponto/{{ ponto ['nome'] }}">
-                    <img src="{{ ponto ['fotos1'] }}" data-src="{{ ponto ['fotos1'] }}" class="d-block w-100 imgExplorer lazyload">
+                    <img src="/static/img/{{ ponto ['fotos1'] }}" data-src="{{ ponto ['fotos1'] }}" class="d-block w-100 imgExplorer lazyload">
                   <div class="card-body">
                     <h5 class="card-title">{{ ponto ['nome'] }}</h5>
                     <p class="card-text">
@@ -210,18 +210,6 @@
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5VRH1TGYYQ"></script>
     <script src="{{url_for('static', filename='lazysizes/lazysizes.min.js')}}" async=""></script>
-    <script>
-      (function(){
-        new Progressive({
-          el: '#app',
-          lazyClass: 'lazy',
-          removePreview: true,
-          scale: true,
-          throttle: 300, // Taxa de verificação em milissegundos
-          delay: 100 // Atraso em milissegundos antes de carregar a imagem full
-        }).fire()
-      })()
-    </script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}

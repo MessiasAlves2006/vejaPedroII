@@ -11137,4 +11137,43 @@ h1 {
   max-width: 1440px;
 }
 
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 10px;
+  margin: 0 auto;
+  max-width: 800px;
+  max-height: 300px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.grid2-item:nth-child(1) {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+}
+
+.grid2-item {
+  display: grid;
+  max-height: 600px;
+  overflow: hidden; /* Esconde o excesso de conteúdo */
+}
+
+.columns {
+  max-height: 370px;
+}
+
+.grid2-item img {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  
+}
+
+
 /*# sourceMappingURL=bootstrap.css.map */
