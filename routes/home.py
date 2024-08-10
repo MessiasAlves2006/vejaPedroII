@@ -49,7 +49,7 @@ def sobreNos():
 
 @home_route.route('/acontur')
 def acontur():
-    return render_template('acontur.html')
+    return 404#render_template('acontur.html')
 
 if __name__ == '__main__':
     app.run(debug=True)
