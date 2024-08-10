@@ -6965,7 +6965,7 @@ footer {
 .text-body{
   align-items: center;
   font-size: 1.2rem;
-  width: 70vw;
+  width: 50vw;
   white-space: normal;
 }
 
@@ -11139,43 +11139,35 @@ h1 {
 
 .grid2 {
   display: grid;
-  grid-template-columns: repeat(2fr, 1fr);
-  grid-gap: 10px;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 20px;
   margin: 0 auto;
-  max-width: 800px;
-  max-height: 300px;
-  padding: 10px;
-  overflow: hidden;
-}
-
-.grid2-item:nth-child(1) {
-  grid-column: 1 / 2;
+  max-width: 1000px; /* Aumentei o max-width para dar mais espaço à imagem */
+  padding: 20px;
 }
 
 .grid2-item {
-  display: grid;
-  max-height: 300px;
-  overflow: hidden; /* Esconde o excesso de conteúdo */
-}
-
-.columns {
-  max-height: 300px;
+  display: flex;
+  align-items: center;
 }
 
 .grid2-item img {
-  grid-column: 1;
-  grid-row: 1;
-  align-self: center;
-  justify-self: center;
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-width: 500px; /* Aumentei o max-width para que a imagem seja maior */
   object-fit: cover;
   display: block;
-  
+  align-self: center;
+  justify-self: center;
 }
 
-.indexhero {
-  max-width: 100%;
+.grid2-item:first-child {
+  flex-direction: column;
+  justify-content: center;
+}
+
+.grid2-item:last-child {
+  justify-content: flex-end;
 }
 
 
