@@ -20,20 +20,35 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('distancia').textContent = `${ponto.distancia} km`;
             document.getElementById('tempo').textContent = `${ponto.tempo_passeio} hrs`;
 
-            console.log(ponto.fotos1);
             // Montar a URL correta para as imagens
             const baseUrl = '/';
             const imglow = "/static/img/";
-            document.getElementById('primeiraImagem').src = imglow + ponto.fotos1;
-            document.getElementById('segundaImagem').src = imglow + ponto.fotos2;
-            document.getElementById('terceiraImagem').src = imglow + ponto.fotos3;
-            document.getElementById('primeiraImagem').setAttribute('data-src', baseUrl + ponto.fotos1);
-            document.getElementById('segundaImagem').setAttribute('data-src', baseUrl + ponto.fotos2);
-            document.getElementById('terceiraImagem').setAttribute('data-src', baseUrl + ponto.fotos3);
 
+            const primeiraImagem = document.getElementById('primeiraImagem');
+            const segundaImagem = document.getElementById('segundaImagem');
+            const terceiraImagem = document.getElementById('terceiraImagem');
+
+            // Configurar src e data-src
+            primeiraImagem.src = imglow + ponto.fotos1;
+            segundaImagem.src = imglow + ponto.fotos2;
+            terceiraImagem.src = imglow + ponto.fotos3;
+
+            primeiraImagem.setAttribute('data-src', baseUrl + ponto.fotos1);
+            segundaImagem.setAttribute('data-src', baseUrl + ponto.fotos2);
+            terceiraImagem.setAttribute('data-src', baseUrl + ponto.fotos3);
+
+            // Configurar href
             document.getElementById('primeiraimagem').href = baseUrl + ponto.fotos1;
             document.getElementById('segundaimagem').href = baseUrl + ponto.fotos2;
             document.getElementById('terceiraimagem').href = baseUrl + ponto.fotos3;
+
+            // Forçar o lazyload a processar as novas imagens
+            if ('lazySizes' in window) {
+                lazySizes.loader.unveil(primeiraImagem);
+                lazySizes.loader.unveil(segundaImagem);
+                lazySizes.loader.unveil(terceiraImagem);
+            }
+
             // Montar a mensagem para WhatsApp
             const nomeLocal = ponto.nome;
             const mensagem = `Olá, vi sobre ${nomeLocal} no Veja Pedro II. Gostaria de obter informações sobre as opções de roteiros e como participar.`;
