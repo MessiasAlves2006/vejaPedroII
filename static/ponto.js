@@ -20,34 +20,48 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('distancia').textContent = `${ponto.distancia} km`;
             document.getElementById('tempo').textContent = `${ponto.tempo_passeio} hrs`;
 
-            // Montar a URL correta para as imagens
+            
+            const grid3 = document.querySelector('.grid3');
+
+            // Função para criar e configurar um item da grid
+            function criarGridItem(idImagem, srcLowRes, srcHighRes, hrefLink) {
+                // Criar os elementos
+                const gridItem = document.createElement('div');
+                const link = document.createElement('a');
+                const img = document.createElement('img');
+
+                // Configurar os atributos dos elementos
+                gridItem.classList.add('grid3-item');
+                link.href = hrefLink;
+                img.id = idImagem;
+                img.src = srcLowRes;
+                img.setAttribute('data-src', srcHighRes);
+                img.classList.add('lazyload');
+
+                // Montar a estrutura
+                link.appendChild(img);
+                gridItem.appendChild(link);
+
+                return gridItem;
+            }
+
+            // Dados para as imagens
             const baseUrl = '/';
             const imglow = "/static/img/";
 
-            const primeiraImagem = document.getElementById('primeiraImagem');
-            const segundaImagem = document.getElementById('segundaImagem');
-            const terceiraImagem = document.getElementById('terceiraImagem');
+            const dadosImagens = [
+                { id: 'primeiraImagem', lowRes: imglow + ponto.fotos1, highRes: baseUrl + ponto.fotos1, link: baseUrl + ponto.fotos1 },
+                { id: 'segundaImagem', lowRes: imglow + ponto.fotos2, highRes: baseUrl + ponto.fotos2, link: baseUrl + ponto.fotos2 },
+                { id: 'terceiraImagem', lowRes: imglow + ponto.fotos3, highRes: baseUrl + ponto.fotos3, link: baseUrl + ponto.fotos3 }
+            ];
 
-            // Configurar src e data-src
-            primeiraImagem.src = imglow + ponto.fotos1;
-            segundaImagem.src = imglow + ponto.fotos2;
-            terceiraImagem.src = imglow + ponto.fotos3;
+            // Inserir os itens na grid3
+            dadosImagens.forEach(dado => {
+                const gridItem = criarGridItem(dado.id, dado.lowRes, dado.highRes, dado.link);
+                grid3.appendChild(gridItem);
+            });
 
-            primeiraImagem.setAttribute('data-src', baseUrl + ponto.fotos1);
-            segundaImagem.setAttribute('data-src', baseUrl + ponto.fotos2);
-            terceiraImagem.setAttribute('data-src', baseUrl + ponto.fotos3);
 
-            // Configurar href
-            document.getElementById('primeiraimagem').href = baseUrl + ponto.fotos1;
-            document.getElementById('segundaimagem').href = baseUrl + ponto.fotos2;
-            document.getElementById('terceiraimagem').href = baseUrl + ponto.fotos3;
-
-            // Forçar o lazyload a processar as novas imagens
-            if ('lazySizes' in window) {
-                lazySizes.loader.unveil(primeiraImagem);
-                lazySizes.loader.unveil(segundaImagem);
-                lazySizes.loader.unveil(terceiraImagem);
-            }
 
             // Montar a mensagem para WhatsApp
             const nomeLocal = ponto.nome;
