@@ -21,47 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('tempo').textContent = `${ponto.tempo_passeio} hrs`;
 
             
-            const grid3 = document.querySelector('.grid3');
-
-            // Função para criar e configurar um item da grid
-            function criarGridItem(idImagem, srcLowRes, srcHighRes, hrefLink) {
-                // Criar os elementos
-                const gridItem = document.createElement('div');
-                const link = document.createElement('a');
-                const img = document.createElement('img');
-
-                // Configurar os atributos dos elementos
-                gridItem.classList.add('grid3-item');
-                link.href = hrefLink;
-                img.id = idImagem;
-                img.src = srcLowRes;
-                img.setAttribute('data-src', srcHighRes);
-                img.classList.add('lazyload');
-
-                // Montar a estrutura
-                link.appendChild(img);
-                gridItem.appendChild(link);
-
-                return gridItem;
-            }
-
-            // Dados para as imagens
-            const baseUrl = '/';
-            const imglow = "/static/img/";
-
-            const dadosImagens = [
-                { id: 'primeiraImagem', lowRes: imglow + ponto.fotos1, highRes: baseUrl + ponto.fotos1, link: baseUrl + ponto.fotos1 },
-                { id: 'segundaImagem', lowRes: imglow + ponto.fotos2, highRes: baseUrl + ponto.fotos2, link: baseUrl + ponto.fotos2 },
-                { id: 'terceiraImagem', lowRes: imglow + ponto.fotos3, highRes: baseUrl + ponto.fotos3, link: baseUrl + ponto.fotos3 }
-            ];
-
-            // Inserir os itens na grid3
-            dadosImagens.forEach(dado => {
-                const gridItem = criarGridItem(dado.id, dado.lowRes, dado.highRes, dado.link);
-                grid3.appendChild(gridItem);
-            });
-
-
+            // Montar a URL correta para as imagens
+            // Configurar href para links das imagens
+            document.getElementById('primeiraimagem').href = "/" + ponto.fotos1;
+            document.getElementById('segundaimagem').href = "/" + ponto.fotos2;
+            document.getElementById('terceiraimagem').href = "/" + ponto.fotos3;
 
             // Montar a mensagem para WhatsApp
             const nomeLocal = ponto.nome;

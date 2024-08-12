@@ -62,7 +62,34 @@
       </div>
   </nav>
 
-  <section class="grid3"></section>
+  <section class="grid3">
+    <div class="grid3-item">
+      <a href="https://via.placeholder.com/400x300.png?text=Imagem+1" id="primeiraimagem">
+        <img 
+        src="/static/img/{{ ponto ['fotos1'] }}" 
+        data-src="/{{ ponto ['fotos1'] }}"
+        class="lazyload lazyloading lazyloaded"
+        >
+      </a>
+    </div>
+    <div class="grid3-item columns">
+      <a href="https://via.placeholder.com/400x400.png?text=Imagem+2" id="segundaimagem">
+        <img 
+        src="/static/img/{{ ponto ['fotos2'] }}"
+        data-src="/{{ ponto ['fotos2'] }}"
+        class="lazyload lazyloading lazyloaded"
+        >
+      </a>
+    </div>
+    <div class="grid3-item columns">
+      <a href="https://via.placeholder.com/200x200.png?text=Imagem+3" id="terceiraimagem">
+        <img
+        src="/static/img/{{ ponto ['fotos3'] }}" 
+        data-src="/{{ ponto ['fotos3'] }}"
+        class="lazyload lazyloading lazyloaded">
+      </a>
+    </div>
+  </section>
 
   <div class="container-ponto mb-5">
     <h1 id="nome" alt="Nome"></h1>
