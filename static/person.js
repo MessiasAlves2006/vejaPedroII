@@ -1,19 +1,110 @@
-let Acontur = ["Acontur", "Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur cum odio facere rem deserunt explicabo voluptatibus autem porro, vel error illo. Quod, totam explicabo dolores dicta doloribus excepturi numquam Dolorum atque dolore, beatae libero autem, ea odit aut mollitia rerum aspernatur quos ut, numquam ab. Ullam fuga quo, similique accusamus aliquid, ea temporibus esse sint ipsa maxime impedit quisquamAnimi tempore ipsum laborum ducimus, esse natus aliquam? Ea enim sint quo laborum voluptas rerum! Neque velit veritatis id nihil ab, cupiditate at, earum, reprehenderit distinctio nobis molestiae! Libero, numquam?Magni exercitationem nesciunt excepturi corrupti corporis repudiandae fugit hic doloremque iusto dolores facilis in rerum architecto, ab ut et quisquam ea repellat dicta distinctio aspernatur atque. Pariatur libero nam porro?", "email@mail.com", "www.facebook.com/user", "5586999999999", "www.instragram.com/user", "https://via.placeholder.com/400x300.png?text=Imagem+principal", "https://via.placeholder.com/400x300.png?text=Imagem+secundaria", "https://via.placeholder.com/400x300.png?text=Imagem+secundaria"];
+class criarPagina {
+    constructor(pessoa) {
+        document.getElementById('nome').textContent = pessoa.nome;
+        document.getElementById('descricao').textContent = pessoa.descricao;
+        document.getElementById('gmail').href = "mailto:" + pessoa.gmail;
+        document.getElementById('facebook').href = pessoa.facebook;
+        document.getElementById('likedin').href = pessoa.lik;
+        document.getElementById('whatsapp').href = pessoa.whatsapp;
+        document.getElementById('instagram').href = pessoa.instagram;
+        document.getElementById('fotoPerfil').src = pessoa.fotoPerfil;
+        document.getElementById('primeiraImagem').src = pessoa.imagem1;
+        document.getElementById('segundaImagem').src = pessoa.imagem2;
+        document.getElementById('terceiraImagem').src = pessoa.imagem3;
+        document.getElementById('primeiraImagem').setAttribute('data-src', pessoa.imagem1);
+        document.getElementById('segundaImagem').setAttribute('data-src', pessoa.imagem2);
+        document.getElementById('terceiraImagem').setAttribute('data-src', pessoa.imagem3);
 
-document.getElementById('nome').textContent = Acontur[0];
-document.getElementById('descricao').textContent = Acontur[1];
-document.getElementById('gmail').href = Acontur[2];
-document.getElementById('facebook').href = Acontur[3];
-document.getElementById('whatsapp').href = Acontur[4];
-document.getElementById('instagram').href = Acontur[5];
+        document.getElementById('primeiraimagem').href = pessoa.imagem1;
+        document.getElementById('segundaimagem').href = pessoa.imagem2;
+        document.getElementById('terceiraimagem').href = pessoa.imagem3;
+    }
+};
 
-document.getElementById('primeiraImagem').src = Acontur[6];
-document.getElementById('segundaImagem').src = Acontur[7];
-document.getElementById('terceiraImagem').src = Acontur[8];
-document.getElementById('primeiraImagem').setAttribute('data-src', Acontur[6]);
-document.getElementById('segundaImagem').setAttribute('data-src', Acontur[7]);
-document.getElementById('terceiraImagem').setAttribute('data-src', Acontur[8]);
+let pessoas = {
+    Acontur: acontur = {
+        nome: 'Acontur',
+        descricao: 'uma breve descrição',
+        gmail: 'email@mail.com',
+        facebook: '@user1',
+        instagram: '@user1',
+        whatsapp: '86999555000',
+        imagem1: 'https://via.placeholder.com/400x400.png?text=placeholder',
+        imagem2: 'https://via.placeholder.com/400x400.png?text=placeholder',
+        imagem3: 'https://via.placeholder.com/400x400.png?text=placeholder'
+    },
+    Messias: messias = {
+        nome: 'Messias Alves',
+        descricao: 'uma breve descrição',
+        gmail: 'email@mail.com',
+        likedin: '@user1',
+        instagram: '@user1',
+        whatsapp: '86999555000',
+        fotoPerfil: 'https://via.placeholder.com/200x200.png?text=messias'
+    },
+    Bruno: bruno = {
+        nome: 'Bruno Brito',
+        descricao: 'uma breve descrição',
+        gmail: 'email@mail.com',
+        likedin: '@user1',
+        instagram: '@user1',
+        whatsapp: '86999555000',
+        fotoPerfil: 'https://via.placeholder.com/400x300.png?text=Bruno'
+    },
+    Matheus: matheus = {
+        nome: 'Matheus',
+        descricao: 'uma breve descrição',
+        gmail: 'email@mail.com',
+        likedin: '@user1',
+        instagram: '@user1',
+        whatsapp: '86999555000',
+        fotoPerfil: 'https://via.placeholder.com/400x400.png?text=placeholder'
+    },
+    Diego: diego = {
+        nome: 'Diego',
+        descricao: 'uma breve descrição',
+        gmail: 'email@mail.com',
+        likedin: '@user1',
+        instagram: '@user1',
+        whatsapp: '86999555000',
+        fotoPerfil: 'https://via.placeholder.com/400x400.png?text=placeholder'
+    },
+    Igor: igor = {
+        nome: 'Igor',
+        descricao: 'uma breve descrição',
+        gmail: 'email@mail.com',
+        likedin: '@user1',
+        instagram: '@user1',
+        whatsapp: '86999555000',
+        fotoPerfil: 'https://via.placeholder.com/400x400.png?text=placeholder'
+    },
+    Riquelme: riquelme = {
+        nome: 'Riquelme',
+        descricao: 'uma breve descrição',
+        gmail: 'email@mail.com',
+        likedin: '@user1',
+        instagram: '@user1',
+        whatsapp: '86999555000',
+        fotoPerfil: 'https://via.placeholder.com/400x400.png?text=placeholder'
+    },
+    Daniel: daniel = {
+        nome: 'Daniel',
+        descricao: 'uma breve descrição',
+        gmail: 'email@mail.com',
+        likedin: '@user1',
+        instagram: '@user1',
+        whatsapp: '86999555000',
+        fotoPerfil: 'https://via.placeholder.com/400x400.png?text=placeholder'
+    },
+    Vitor: vitor = {
+        nome: 'Vitor',
+        descricao: 'uma breve descrição',
+        gmail: 'email@mail.com',
+        likedin: '@user1',
+        instagram: '@user1',
+        whatsapp: '86999555000',
+        fotoPerfil: 'https://via.placeholder.com/400x400.png?text=placeholder'
+    }
+};
 
-document.getElementById('primeiraimagem').href = Acontur[6];
-document.getElementById('segundaimagem').href = Acontur[7];
-document.getElementById('terceiraimagem').href = Acontur[8];
+new criarPagina(pessoas.Messias);

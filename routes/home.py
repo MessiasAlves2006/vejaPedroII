@@ -42,14 +42,13 @@ def criar_json(nome):
         
         return jsonify({}), 404  # Retorna um JSON vazio e um status 404 se o ponto não for encontrado
 
-
-@home_route.route('/aboutUs')
-def sobreNos():
-    return 404
+@home_route.route('/aboutUS')
+def aboutUS():
+    return render_template('sobrenos.html')
 
 @home_route.route('/acontur')
 def acontur():
-    return 404#render_template('acontur.html')
+    return render_template('acontur.html')
 
 if __name__ == '__main__':
     app.run(debug=True)
