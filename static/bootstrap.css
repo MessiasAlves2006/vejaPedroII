@@ -11182,10 +11182,21 @@ h1 {
 .grid1 {
   display: grid;
   grid-template-columns: 1fr 2fr;
+  justify-content: flex-start;
   grid-gap: 20px;
-  margin: 0 auto;
-  max-width: 100%; /* Aumentei o max-width para dar mais espaço à imagem */
+  max-width: 80%; /* Aumentei o max-width para dar mais espaço à imagem */
   padding: 20px;
+}
+
+@media (min-width: 960px) {
+  .grid1 {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    justify-content: flex-start;
+    grid-gap: 20px;
+    max-width: 100%; /* Aumentei o max-width para dar mais espaço à imagem */
+    padding: 20px;
+  }
 }
 
 .grid1-item {
@@ -11226,6 +11237,10 @@ h1 {
 
 .text-color {
   color: #000;
+}
+
+.p_aboutus {
+  max-width: 580px;
 }
 
 
