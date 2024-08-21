@@ -195,13 +195,6 @@ p {
   margin: auto;
 }
 
-.pontoContainer {
-  margin-top: 10px;
-  display: block;
-  overflow-y: scroll;
-  scroll-behavior: smooth;
-}
-
 abbr[title] {
   -webkit-text-decoration: underline dotted;
   text-decoration: underline dotted;
@@ -11200,10 +11193,21 @@ h1 {
   align-items: center;
 }
 
+.grid1-item2 {
+  max-height: 100%;
+}
+
+.grid1-item3 {
+  grid-template-columns: 1 / 2;
+  display: flex;
+  max-width: 150px;
+  align-items: center;
+}
+
 .grid1-item img {
   width: 100%;
   height: auto;
-  max-width: 400px; /* Aumentei o max-width para que a imagem seja maior */
+  max-width: 500px; /* Aumentei o max-width para que a imagem seja maior */
   object-fit: cover;
   display: block;
   align-self: center;
@@ -11216,10 +11220,13 @@ h1 {
 }
 
 .grid1-item:last-child {
+  color: #000;
   justify-content: flex-end;
 }
 
 .text-color {
   color: #000;
 }
+
+
 /*# sourceMappingURL=bootstrap.css.map */
