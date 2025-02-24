@@ -365,7 +365,7 @@ Object.keys(categorias).forEach(categoria => {
             cardDiv.classList.add('card', 'shadow-sm');
 
             const link = document.createElement('a');
-            link.href = `/paginas/ponto.html#${ponto.id}`;
+            link.href = `/ponto.html#${ponto.id}`;
             link.style.textDecoration = 'none';
 
             const img = document.createElement('img');

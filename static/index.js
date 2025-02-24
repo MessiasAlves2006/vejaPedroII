@@ -203,7 +203,7 @@ const cardContainer = document.getElementById('cardcontainer');
 
 pontos.forEach(ponto => {
 const card = document.createElement('a');
-card.href = `/paginas/ponto.html#${ponto.id}`;
+card.href = `/ponto.html#${ponto.id}`;
 card.style.textDecoration = 'none';
 
 card.innerHTML = `
