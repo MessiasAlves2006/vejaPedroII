@@ -117,28 +117,43 @@
     scroll-behavior: smooth;
   }
 
+  .item {
+    flex: 0 0 auto; /* Não permite que os cartões sejam achatados */
+    overflow: hidden;
+    transition: 0.2s ease-out;
+    font-size: 1rem;
+  }
+  
+  .container-aboutus_wrapper{
+    max-width: 100vw;
+    width: 20rem;
+    position: relative;
+  }
+  
+  .container-aboutus{
+    display: flex;
+    overflow-x: scroll; /* Ativa a barra de rolagem horizontal */
+    scroll-snap-type: mandatory;
+    scroll-behavior: smooth;
+  }
 }
 
 .item {
   flex: 0 0 auto; /* Não permite que os cartões sejam achatados */
-  margin: 30px;
   overflow: hidden;
   transition: 0.2s ease-out;
-  margin-right: 10px; /* Espaço entre os cartões */
-  
+  font-size: 1rem;
 }
 
 .container-aboutus_wrapper{
   max-width: 100vw;
+  width: 50rem;
   position: relative;
-  overflow: hidden;
-  margin: auto;
 }
 
 .container-aboutus{
   display: flex;
-  overflow-x: scroll; 
-  white-space: nowrap;
+  overflow-x: scroll; /* Ativa a barra de rolagem horizontal */
   scroll-snap-type: mandatory;
   scroll-behavior: smooth;
 }

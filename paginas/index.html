@@ -12,60 +12,35 @@
     <meta property="og:image" content="https://www.vejap2.com/static/img/vejapedroii-logo-branca.png">
     <meta property="og:url" content="https://www.vejap2.com/">
     <title>Pagina Inicial</title>
-    <link rel="stylesheet" href="{{url_for('static', filename='cards.css')}}" />
-    <link rel="stylesheet" href="{{url_for('static', filename='bootstrap.css')}}">
+    <link rel="stylesheet" href="/static/cards.css" />
+    <link rel="stylesheet" href="/static/bootstrap.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
 </head>
 <body>
     <nav class="navbar navbar-expand-lg bg-body-tertiary" style="background-color: #118671;">
         <div class="container-fluid">
-          <a class="navbar-brand" href="/"><img src="{{url_for('static', filename='img/vejapedroii-logo-branca.png')}}" alt="" class="brand"></a>
+          <a class="navbar-brand" href="/paginas/index.html"><img src="/static/img/vejapedroii-logo-branca.png" alt="" class="brand"></a>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
           </button>
           <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 nav-underline">
               <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="/">Início</a>
+                <a class="nav-link active" aria-current="page" href="/paginas/index.html">Início</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="/explorer">Explore</a>
+                <a class="nav-link" href="/paginas/explorer.html">Explore</a>
               </li>
-              <li class="nav-item">
+              <!-- <li class="nav-item">
                 <a class="nav-link" href="/acontur">Acontur</a>
-              </li>
+              </li> -->
               <li class="nav-item">
-                <a class="nav-link" href="/aboutUS">Sobre Nós</a>
+                <a class="nav-link" href="/paginas/sobrenos.html">Sobre Nós</a>
               </li>
             </ul>
-            <form class="d-flex" role="search" action="/search" method="post">
-              <input class="form-control me-2" type="search" id="pesquisar" name="pesquisar"  placeholder="Pesquisar" aria-label="Search">
-              <button class="btn btn-outline-success" type="submit">
-                <span class="material-symbols-outlined lupa">
-                search
-                </span>
-              </button>
-            </form>
-            <nav class="navbar bg-body-tertiary">
-              <form class="container-fluid justify-content-start">
-                {% if 'usuario_logado' not in session %}
-                  <a href="/usuario/login"><button class="btn btn-outline-success me-2 btn-sm" type="button">Entra</button></a>
-                  <a href="/usuario/cadastro_usuario"><button class="btn btn-outline-success me-2" type="button">Cadastre-se</button></a>
-                {% else %}
-                <a href="/usuario/configurar_perfil"><button class="btn btn-outline-success me-2" type="button">Perfil</button></a>
-                {% endif %}
-              </form>
-            </nav>
           </div>
         </div>
     </nav>
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}
-        {% for category, message in messages %}
-          <div class="alert alert-{{ category }}">{{ message }}</div>
-        {% endfor %}
-      {% endif %}
-    {% endwith %}
     <div id="carouselExampleCaptions" class="carousel slide">
       <div class="carousel-indicators">
         <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
@@ -74,10 +49,10 @@
       </div>
       <div class="carousel-inner">
         <div class="carousel-item active">
-          <a href="/ponto/Mirante do Gritador">
+          <a href="/paginas/ponto.html#4">
             <img   
-            src="{{url_for('static', filename='img/static/img/mirante_gritador1.png')}}"
-            data-src="{{url_for('static', filename='img/mirante_gritador1.png')}}"class="lazyload d-block w-100 h-c lazyloading lazyloaded">
+            src="/static/img/static/img/mirante_gritador1.png"
+            data-src="/static/img/mirante_gritador1.png"class="lazyload d-block w-100 h-c lazyloading lazyloaded">
             <div class="carousel-caption d-none d-md-block">
               <h5>Mirante do Gritador</h5>
               <p>Contato direto com a natureza, 30 min. de transporte em estrada pavimentada para se chegar um Ponto de Contemplação da paisagem, com vista bucólica a 729m de Altitude.</p>
@@ -85,8 +60,8 @@
           </a>
         </div>
         <div class="carousel-item">
-          <a href="/ponto/City Tour">
-            <img src="{{url_for('static', filename='img/static/img/city_tour2.png')}}" data-src="{{url_for('static', filename='img/city_tour2.png')}}" class="lazyload d-block w-100 h-c lazyloading lazyloaded" alt="...">
+          <a href="/paginas/ponto.html#3">
+            <img src="/static/img/static/img/city_tour2.png" data-src="/static/img/city_tour2.png" class="lazyload d-block w-100 h-c lazyloading lazyloaded" alt="...">
             <div class="carousel-caption d-none d-md-block">
               <h5>City Tour</h5>
               <p>Visita panorâmica ao Casario do final do século XIX.</p>
@@ -94,8 +69,8 @@
           </a>
         </div>
         <div class="carousel-item">
-          <a href="/ponto/Circuito dos Minerais">
-            <img src="{{url_for('static', filename='img/static/img/circuito_minerais1.png')}}" data-src="{{url_for('static', filename='img/circuito_minerais1.png')}}"class="lazyload d-block w-100 h-c lazyloading lazyloaded" alt="...">
+          <a href="/paginas/ponto.html#2">
+            <img src="/static/img/static/img/circuito_minerais1.png" data-src="/static/img/circuito_minerais1.png"class="lazyload d-block w-100 h-c lazyloading lazyloaded" alt="...">
             <div class="carousel-caption d-none d-md-block">
               <h5>Circuitos dos minerais</h5>
               <p>Passeio panorâmico nos garimpos de extração da pedra Opala e finalizando com visita na cidade, aos centros de beneficiamento e confecção de joias artesanais em arranjos produtivos.
@@ -118,30 +93,7 @@
       <div class="container" id="cardcontainer">
       
         <!-- Card  -->
-        {% for ponto in pontos %}
-        <a href="/ponto/{{ ponto ['nome'] }}"  style="text-decoration: none;">
-          <div class="card">
-            <!-- card-header -->
-            <div class="card-header">
-              <img 
-                src="/static/img/{{ ponto['fotos1'] }}" 
-                data-src="{{ ponto['fotos1'] }}" 
-                class="card-img lazyload lazyloading lazyloaded" 
-              />
-            </div>
-            <!-- card-header -->
-    
-            <!-- card-body -->
-            <div class="cartao-body">
-              <h2 class="card-titulo">{{ ponto ['nome'] }}</h2>
-              <p class="card-texto">
-                {{ ponto ['descricao_resumida'] }}
-              </p>
-            </div>
-            <!-- card-body -->
-          </div>
-        </a>
-        {% endfor %}
+        
       </div>
       <button class="button-prev" onclick="scrollContainer(-1)">❮</button>
       <button class="button-next" onclick="scrollContainer(1)">❯</button>
@@ -152,7 +104,7 @@
         <div>
           <h2 class="fw-bold text-body-emphasis">Ajude o Projeto</h2>
           <p class="text-body">Sua voz importa! Envie suas sugestões, reclamações ou reporte bugs e ajude-nos a melhorar o Projeto.</p>
-          <a href="mailto:vejapedroii.bmo.suporte@outlook.com">
+          <a href="mailto:vejapedroii.bmo@gmail.com">
             <button type="button" class="btn btn-primary btn-lg px-4 me-md-2 fw-bold my-3">Email</button>
           </a>
         </div>
@@ -164,30 +116,30 @@
     
 
     <a href="https://api.whatsapp.com/send?phone=55 86 9410-9118&text=Olá!%20Vi%20sobre%20os%20passeios%20turísticos%20no%20Veja%20Pedro%20II.%20Gostaria%20de%20obter%20informações%20sobre%20as%20opções%20de%20roteiros%20e%20como%20participar.
-    "><img src="{{url_for('static', filename='img/whatsapicon.png')}}" class="icone-whatsapp" alt="WhatsApp"></a>
+    "><img src="/static/img/whatsapicon.png" class="icone-whatsapp" alt="WhatsApp"></a>
     
     <footer class="py-3 my-0">
       <ul class="nav justify-content-center border-bottom pb-3 mb-3 mt-3">
-        <li class="nav-item"><a href="/" class="nav-link px-2 text-body-secondary">Início</a></li>
+        <li class="nav-item"><a href="/paginas/index.html" class="nav-link px-2 text-body-secondary">Início</a></li>
         <li class="nav-item">
-          <a class="nav-link" href="/explorer">Explore</a>
+          <a class="nav-link" href="/paginas/explorer.html">Explore</a>
         </li>
-        <li class="nav-item">
+        <!-- <li class="nav-item">
           <a class="nav-link" href="/acontur">Acontur</a>
-        </li>
+        </li> -->
         <li class="nav-item">
-          <a class="nav-link" href="/aboutUS">Sobre Nós</a>
+          <a class="nav-link" href="/paginas/sobrenos.html">Sobre Nós</a>
         </li>
         <li>
           <a href="mailto:vejapedroii.bmo.suporte@outlook.com" class="nav-link px-2 text-body-secondary">Contato</a>
         </li>
-        <a class="instagram" href="https://www.instagram.com/vejapedroii?igsh=MWJkZTl0YzZjY3E3aA==" target="_blank"><img src="{{url_for('static', filename='img/Instagram_icon-icons.com_66804.png')}}" alt=""></a>
+        <a class="instagram" href="https://www.instagram.com/vejapedroii?igsh=MWJkZTl0YzZjY3E3aA==" target="_blank"><img src="/static/img/Instagram_icon-icons.com_66804.png" alt=""></a>
       </ul>
       <p class="text-center text-body-secondary">© 2024 VejaPedroII</p>
     </footer>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5VRH1TGYYQ"></script>
-    <script src="{{url_for('static', filename='bootstrap.bundle.min.js')}}"></script>
+    <script src="/static/bootstrap.bundle.min.js"></script>
     <script>
       function scrollContainer(direction) {
       var container = document.getElementById('cardcontainer');
@@ -202,6 +154,7 @@
 
       gtag('config', 'G-5VRH1TGYYQ');
     </script>
-    <script src="{{url_for('static', filename='lazysizes/lazysizes.min.js')}}" async=""></script>
+    <script src="/static/lazysizes/lazysizes.min.js" async=""></script>
+    <script src="/static/index.js"></script>
 </body>
 </html>

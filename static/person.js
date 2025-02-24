@@ -15,16 +15,22 @@ class criarPagina {
         });
         document.getElementById('nome').textContent = pessoa.nome;
         document.getElementById('descricao').textContent = pessoa.descricao;
+        document.getElementById('fotoPerfil').src = pessoa.fotoPerfilGrande;
         document.getElementById('gmail').href = "mailto:" + pessoa.gmail;
-        document.getElementById('likedin').href = pessoa.likedin;
-        document.getElementById('whatsapp').href = pessoa.whatsapp;
-        document.getElementById('instagram').href = pessoa.instagram;
-        if (larguraViewport < 978) {
-            document.getElementById('fotoPerfil').src = pessoa.fotoperfilPequeno;
+        if (pessoa.likedin) {
+          document.getElementById('likedin').href = pessoa.likedin;
+          document.getElementById('likedin').style.display = 'inline'; // Mostra o link
+        } else {
+          document.getElementById('likedin').style.display = 'none'; // Oculta o link
         }
-        else {
-            document.getElementById('fotoPerfil').src = pessoa.fotoPerfilGrande;
+
+        if (pessoa.github) {
+          document.getElementById('github').href = pessoa.github;
+          document.getElementById('github').style.display = 'inline'; // Mostra o link
+        } else {
+          document.getElementById('github').style.display = 'none'; // Oculta o link
         }
+        
     }
 };
 
@@ -62,83 +68,67 @@ let pessoas = {
     },
     Messias: messias = {
         nome: 'Messias Alves',
-        descricao: 'Desenvolvedor fullstack responsavel pela estrutura do site em html 5 e em javasrcipt resumindo  a acabeca do projeto',
+        descricao: 'Membro desde 2022 e lider dos programadores do projeto. Desenvolvedor Fullstack responsável pelo Front-End e Back End do Site.',
         gmail: 'messiasalvesdesousa098@gmail.com',
-        likedin: '@user1',
-        instagram: '@user1',
-        whatsapp: `https://wa.me/558695695005?text=${encodeURIComponent("Ola! Messias vi sobre você no VejaP2.")}`,
-        fotoperfilPequeno: 'https://via.placeholder.com/150x150.png?text=Messias',
-        fotoPerfilGrande: 'https://via.placeholder.com/400x300.png?text=Messias'
+        likedin: 'https://www.linkedin.com/in/messias-alves-de-sousa-a5182923a/',
+        github: 'https://github.com/ksy5',
+        fotoPerfilGrande: '/static/img/messiasgrande.jpeg'
     },
     Bruno: bruno = {
         nome: 'Bruno Brito',
-        descricao: 'uma breve descrição',
-        gmail: 'email@mail.com',
-        likedin: '@user1',
-        instagram: '@user1',
-        whatsapp: '86999555000',
-        fotoperfilPequeno: 'https://via.placeholder.com/150x150.png?text=Bruno',
-        fotoPerfilGrande: 'https://via.placeholder.com/400x300.png?text=Bruno'
+        descricao: 'Lider do projeto desde sua criação em 2022, programador full-stack responsável pelo Front-End e Back End do site.',
+        gmail: 'brunobritovd1@gmail.com',
+        likedin: 'https://www.linkedin.com/in/bruno-brito-veloso-dantas-bb6b54321/',
+        github: 'https://github.com/Bruno-britovd',
+        fotoPerfilGrande: '/static/img/brunogrande.jpeg'
     },
     Matheus: matheus = {
         nome: 'Matheus',
-        descricao: 'uma breve descrição',
-        gmail: 'email@mail.com',
-        likedin: '@user1',
-        instagram: '@user1',
-        whatsapp: '86999555000',
-        fotoperfilPequeno: 'https://via.placeholder.com/150x150.png?text=Matheus',
-        fotoPerfilGrande: 'https://via.placeholder.com/400x300.png?text=Matheus'
+        descricao: 'Membro do projeto desde 2022, programador e pentester oficial do site.',
+        gmail: 'mbaroscastrom@mail.com',
+        likedin: '',
+        github: '',
+        fotoPerfilGrande: '/static/img/matheusgrande.jpeg'
     },
     Diego: diego = {
         nome: 'Diego',
-        descricao: 'uma breve descrição',
-        gmail: 'email@mail.com',
-        likedin: '@user1',
-        instagram: '@user1',
-        whatsapp: '86999555000',
-        fotoperfilPequeno: 'https://via.placeholder.com/150x150.png?text=Diego',
-        fotoPerfilGrande: 'https://via.placeholder.com/400x300.png?text=Diego'
+        descricao: 'Membro do projeto desde 2023, lider da equipe de Design do site.',
+        gmail: 'brunobritovd1@gmail.com',
+        likedin: '',
+        github: 'https://github.com/Diegodearaujo244',
+        fotoPerfilGrande: '/static/img/diegogrande.png'
     },
     Igor: igor = {
         nome: 'Igor',
-        descricao: 'uma breve descrição',
-        gmail: 'email@mail.com',
-        likedin: '@user1',
-        instagram: '@user1',
-        whatsapp: '86999555000',
-        fotoperfilPequeno: 'https://via.placeholder.com/150x150.png?text=Igor',
-        fotoPerfilGrande: 'https://via.placeholder.com/400x300.png?text=Igor'
+        descricao: 'Membro do projeto desde 2022, integrante da equipe de Design e Marketing do site.',
+        gmail: 'brunobritovd1@gmail.com',
+        likedin: '',
+        github: '',
+        fotoPerfilGrande: '/static/img/igorgrande.jpeg'
     },
     Riquelme: riquelme = {
         nome: 'Riquelme',
-        descricao: 'uma breve descrição',
-        gmail: 'email@mail.com',
-        likedin: '@user1',
-        instagram: '@user1',
-        whatsapp: '86999555000',
-        fotoperfilPequeno: 'https://via.placeholder.com/150x150.png?text=Riquelme',
-        fotoPerfilGrande: 'https://via.placeholder.com/400x300.png?text=Riquelme'
+        descricao: 'Membro do projeto desde 2022, integrante da equipe de programação do site e marketing.',
+        gmail: 'brunobritovd1@gmail.com',
+        likedin: '',
+        github: 'https://github.com/Riquelme-404',
+        fotoPerfilGrande: '/static/img/riquelmegrande.jpeg'
     },
     Daniel: daniel = {
         nome: 'Daniel',
-        descricao: 'uma breve descrição',
-        gmail: 'email@mail.com',
-        likedin: '@user1',
-        instagram: '@user1',
-        whatsapp: '86999555000',
-        fotoperfilPequeno: 'https://via.placeholder.com/150x150.png?text=Daniel',
-        fotoPerfilGrande: 'https://via.placeholder.com/400x300.png?text=Daniel'
+        descricao: 'Membro do projeto desde 2023, integrante da equipe de programação do site.',
+        gmail: 'brunobritovd1@gmail.com',
+        likedin: '',
+        github: 'https://github.com/danieluchoaa',
+        fotoPerfilGrande: '/static/img/danielgrande.jpeg'
     },
     Vitor: vitor = {
         nome: 'Vitor',
-        descricao: 'uma breve descrição',
-        gmail: 'email@mail.com',
-        likedin: '@user1',
-        instagram: '@user1',
-        whatsapp: '86999555000',
-        fotoperfilPequeno: 'https://via.placeholder.com/150x150.png?text=Vitor',
-        fotoPerfilGrande: 'https://via.placeholder.com/400x300.png?text=Vitor'
+        descricao: 'Membro desde 2022, integrante da equipe de marketing do site.',
+        gmail: 'brunobritovd1@gmail.com',
+        likedin: '',
+        github: '',
+        fotoPerfilGrande: '/static/img/vitorgrande.jpeg'
     }
 };
 

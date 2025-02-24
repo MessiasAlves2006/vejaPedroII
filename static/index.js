@@ -1,4 +1,5 @@
-[
+
+const pontos = [
     {
         "id": "1",
         "nome": "Cachoeira do Urubu Rei",
@@ -8,9 +9,9 @@
         "valor_seis_dez_pessoas": "215.00",
         "valor_acima_dez_pessoas": "21.50",
         "descricao_resumida": "PASSEIOS com  Visita e banho em uma das mais altas cascatas do Piauí.",
-        "fotos1": "static/img/cachoeira_urubu_rei1.png",
-        "fotos2": "static/img/cachoeira_urubu_rei2.png",
-        "fotos3": "static/img/cachoeira_urubu_rei2.png",
+        "fotos1": "/static/img/cachoeira_urubu_rei1.png",
+        "fotos2": "/static/img/cachoeira_urubu_rei2.png",
+        "fotos3": "/static/img/cachoeira_urubu_rei2.png",
         "categoria": "Cachoeiras",
         "grau_dificuldade": "Dificil",
         "distancia": "16",
@@ -20,59 +21,19 @@
     {
         "id": "2",
         "nome": "Circuito dos Minerais",
-        "descricao": "Passeio panorâmico nos garimpos de extração da pedra Opala e finalizando com visita na cidade, aos centros de beneficiamento e confecção de joias artesanais em arranjos produtivos, oportunizando ao visitante, a experiência de contemplar a atividade garimpeira, bem como a Confecção Manual das Joias em mineral agregando o metal como prata ou ouro. Acesso moderado com caminhada  em terrenos ora com pedregulhos, ora argiloso, quando das visitas aos garimpos. 
-        PERÍODO BOM PARA ESTE PASSEIO: O ANO TODO.
-        DISTANTE 10KM mas com acesso bom para carro de passeio.
-        DURAÇÃO DESTE PASSEIO: CERCA DE 03 HORAS
-        PASSEIO MEDIANTE AGENDAMENTO, E RECOMENDADO SEMPRE COM NOSSOS GUIAS DE TURISMO CREDENCIADOS, CALÇADOS E ROUPAS ADEQUADOS PARA TRILHAS, LANCHE, E BASTANTE ÁGUA P/ BEBER",
+        "descricao": "Passeio panorâmico nos garimpos de extração da pedra Opala e finalizando com visita na cidade, aos centros de beneficiamento e confecção de joias artesanais em arranjos produtivos, oportunizando ao visitante, a experiência de contemplar a atividade garimpeira, bem como a Confecção Manual das Joias em mineral agregando o metal como prata ou ouro. Acesso moderado com caminhada  em terrenos ora com pedregulhos, ora argiloso, quando das visitas aos garimpos. PERÍODO BOM PARA ESTE PASSEIO: O ANO TODO. DISTANTE 10KM mas com acesso bom para carro de passeio. DURAÇÃO DESTE PASSEIO: CERCA DE 03 HORAS PASSEIO MEDIANTE AGENDAMENTO, E RECOMENDADO SEMPRE COM NOSSOS GUIAS DE TURISMO CREDENCIADOS, CALÇADOS E ROUPAS ADEQUADOS PARA TRILHAS, LANCHE, E BASTANTE ÁGUA P/ BEBER",
         "valor_uma_pessoa": "120.00",
         "valor_duas_cinco_pessoas": "155.00",
         "valor_seis_dez_pessoas": "175.00",
         "valor_acima_dez_pessoas": "17.50",
         "descricao_resumida": "Passeio panorâmico nos garimpos de extração da pedra Opala e finalizando com visita na cidade, aos centros de beneficiamento e confecção de joias artesanais.",
-        "fotos1": "static/img/circuito_minerais1.png",
-        "fotos2": "static/img/cachoeira_urubu_rei2.png",
-        "fotos3": "static/img/cachoeira_urubu_rei3.png",
+        "fotos1": "/static/img/circuito_minerais1.png",
+        "fotos2": "/static/img/cachoeira_urubu_rei2.png",
+        "fotos3": "/static/img/cachoeira_urubu_rei3.png",
         "categoria": "Histórico e Cultural",
         "grau_dificuldade": "Facil",
         "distancia": "10",
         "tempo_passeio": "3" 
-    },
-
-    {
-        "id": "3",
-        "nome": "City Tour",
-        "descricao": "Visita panorâmica ao Casario do final do século XIX, sempre com explanações dos guias de turismo credenciados e experientes; Conhecimento e compras de arranjos produtivos locais em joias artesanais de Opala; Visita ao mercado do artesão com vasta exposição de artesanato em tecelagem no fio de algodão,  PERÍODO BOM PARA ESTE PASSEIO: O ANO TODO. DURAÇÃO DESTE PASSEIO: CERCA DE ATÉ 03 HORAS PASSEIO MEDIANTE AGENDAMENTO. RECOMENDADO SEMPRE COM NOSSOS GUIAS DE TURISMO CREDENCIADOS",
-        "valor_uma_pessoa": "85.00",
-        "valor_duas_cinco_pessoas": "120.00",
-        "valor_seis_dez_pessoas": "175.00",
-        "valor_acima_dez_pessoas": "17.50",
-        "descricao_resumida": "Visita panorâmica ao Casario do final do século XIX.",
-        "fotos1": "static/img/city_tour1.png",
-        "fotos2": "static/img/city_tour2.png",
-        "fotos3": "static/img/city_tour3.png",
-        "categoria": "Histórico e Cultural",
-        "grau_dificuldade": "Facil",
-        "distancia": "0",
-        "tempo_passeio": "3"
-    },
-
-    {
-        "id": "4",
-        "nome": "Mirante do Gritador",
-        "descricao": "Contato direto com a natureza, 30 min. de transporte em estrada pavimentada para se chegar um Ponto de Contemplação da paisagem, com vista bucólica a 729m de Altitude, GRAU DE DIFICULDADE LEVE PERÍODO BOM PARA ESTE PASSEIO : O ANO TODO. DISTANTE 12KM DA CIDADE. DURAÇÃO: CERCA DE 01 HORA RECOMENDADO SEMPRE CONTRATAR GUIAS DE TURISMO CREDENCIADOS.",
-        "valor_uma_pessoa": "65.00",
-        "valor_duas_cinco_pessoas": "85.00",
-        "valor_seis_dez_pessoas": "105.00",
-        "valor_acima_dez_pessoas": "10.50",
-        "descricao_resumida": "Contemplação da paisagem, com vista bucólica a 729m de Altitude.",
-        "fotos1": "static/img/mirante_gritador1.png",
-        "fotos2": "static/img/mirante_gritador2.png",
-        "fotos3": "static/img/mirante_gritador3.png",
-        "categoria": "Mirantes e Paisagens",
-        "grau_dificuldade": "Facil",
-        "distancia": "12",
-        "tempo_passeio": "1"
     },
 
     {
@@ -84,9 +45,9 @@
         "valor_seis_dez_pessoas": "195.00",
         "valor_acima_dez_pessoas": "19.50",
         "descricao_resumida": "PASSEIO com Visita e banho em uma das mais bonitas cascatas do Piauí.",
-        "fotos1": "static/img/cachoeira_salto_liso1.png",
-        "fotos2": "static/img/cachoeira_salto_liso2.png",
-        "fotos3": "static/img/cachoeira_salto_liso2.png",
+        "fotos1": "/static/img/cachoeira_salto_liso1.png",
+        "fotos2": "/static/img/cachoeira_salto_liso2.png",
+        "fotos3": "/static/img/cachoeira_salto_liso2.png",
         "categoria": "Cachoeiras",
         "grau_dificuldade": "Medio",
         "distancia": "16",
@@ -102,9 +63,9 @@
         "valor_seis_dez_pessoas": "195.00",
         "valor_acima_dez_pessoas": "19.50",
         "descricao_resumida": "PASSEIO com: Visita e banho em 02 cachoeiras (Buriti, Samambaia, e uma piscina natural). Local ideal pra banho em águas frias e cristalinas.",
-        "fotos1": "static/img/circuito_samambaia1.png",
-        "fotos2": "static/img/circuito_samambaia2.png",
-        "fotos3": "static/img/circuito_samambaia3.png",
+        "fotos1": "/static/img/circuito_samambaia1.png",
+        "fotos2": "/static/img/circuito_samambaia2.png",
+        "fotos3": "/static/img/circuito_samambaia3.png",
         "categoria": "Cachoeiras",
         "grau_dificuldade": "Medio",
         "distancia": "14",
@@ -120,85 +81,13 @@
         "valor_seis_dez_pessoas": "200.00",
         "valor_acima_dez_pessoas": "20.00",
         "descricao_resumida": "PASSEIO com: Visita e banho em linda cascata de águas cristalinas.",
-        "fotos1": "static/img/cachoeira_tombador1.png",
-        "fotos2": "static/img/cachoeira_tombador2.png",
-        "fotos3": "static/img/cachoeira_tombador2.png",
+        "fotos1": "/static/img/cachoeira_tombador1.png",
+        "fotos2": "/static/img/cachoeira_tombador2.png",
+        "fotos3": "/static/img/cachoeira_tombador2.png",
         "categoria": "Cachoeiras",
         "grau_dificuldade": "Facil",
         "distancia": "40",
         "tempo_passeio": "6"
-    },
-
-    {
-        "id": "8",
-        "nome": "Sítios Arqueológicos Povoado Torre",
-        "descricao": "PASSEIO com visita aos Sítios Arqueológicos com pinturas rupestres: ACESSO: Com 25 min de carro, - uma trilha a pé em cerca de 150 mt, e se chega  a Inúmeros Painéis de Inscrições Rupestres que nos relatam a presença de civilizações de povos originários em nossa região  DURAÇÃO DO PASSEIO: Cerca de 02 horas. PERÍODO BOM PARA ESTE PASSEIO: O ANO TODO. GRAU DE DIFICULDADE: LEVE DISTANCIA DA CIDADE: 08KM RECOMENDADO SEMPRE CONTRATAR GUIAS DE TURISMO CREDENCIADOS, CALÇADOS E ROUPAS ADEQUADOS PARA TRILHAS, LANCHE, E BASTANTE ÁGUA P/ BEBER",
-        "valor_uma_pessoa": "95.00",
-        "valor_duas_cinco_pessoas": "125.00",
-        "valor_seis_dez_pessoas": "145.00",
-        "valor_acima_dez_pessoas": "14.50",
-        "descricao_resumida": "PASSEIO com visita aos Sítios Arqueológicos com pinturas rupestres.",
-        "fotos1": "static/img/sitio_arqueologico_torre1.png",
-        "fotos2": "static/img/sitio_arqueologico_torre2.png",
-        "fotos3": "static/img/sitio_arqueologico_torre3.png",
-        "categoria": "Histórico e Cultural",
-        "grau_dificuldade": "Facil",
-        "distancia": "8",
-        "tempo_passeio": "2"
-    },
-
-    {
-        "id": "9",
-        "nome": "Sítio Buritizinho",
-        "descricao": "PASSEIO para: Conhecer todo o processo do beneficiamento da cana de açúcar, em estilo colonial Com 15 min de carro a se chegar em um Engenho Puxado a boi e Casa de Farinha Temática em Estilo Antigo, o Visitante degusta o Caldo de cana, Rapadura e a Tapioca, todos fresquinhos, além de poder interagir com o processo. DURAÇÃO DO PASSEIO: Cerca de 02 horas. PERÍODO BOM PARA ESTE PASSEIO: DATAS ESPECIAIS OU AGENDADO. GRAU DE DIFICULDADE: LEVE DISTANCIA DA CIDADE: 03KM RECOMENDADO SEMPRE CONTRATAR GUIAS DE TURISMO CREDENCIADOS",
-        "valor_uma_pessoa": "110.00",
-        "valor_duas_cinco_pessoas": "135.00",
-        "valor_seis_dez_pessoas": "155.00",
-        "valor_acima_dez_pessoas": "15.50",
-        "descricao_resumida": "PASSEIO para: Conhecer todo o processo do beneficiamento da cana de açúcar, em estilo colonial.",
-        "fotos1": "static/img/sitio_buritizinho1.png",
-        "fotos2": "static/img/sitio_buritizinho2.png",
-        "fotos3": "static/img/sitio_buritizinho2.png",
-        "categoria": "Histórico e Cultural",
-        "grau_dificuldade": "Facil",
-        "distancia": "3",
-        "tempo_passeio": "2"
-    },
-
-    {
-        "id": "10",
-        "nome":"Crepúsculo Mirante da Arára" ,
-        "descricao": "PASSEIO DE CONTEMPLAÇÃO: Contato direto com a natureza n alto da serra. ACESSO: Um tracking com 15 minutos de caminhada, com bucólica visão dos povoados Arara e Mangabeira e em dias claros, chegando a vislumbrar um magnífico CREPÚSCULO. DURAÇÃO DO PASSEIO: Cerca de 02 horas. PERÍODO BOM PARA ESTE PASSEIO: O ANO TODO. GRAU DE DIFICULDADE: LEVE DISTANCIA DA CIDADE: 12KM RECOMENDADO SEMPRE CONTRATAR GUIAS DE TURISMO CREDENCIADOS, CALÇADOS E ROUPAS ADEQUADOS PARA TRILHAS, LANCHE, E BASTANTE ÁGUA P/ BEBER ",
-        "valor_uma_pessoa": "105.00",
-        "valor_duas_cinco_pessoas": "135.00",
-        "valor_seis_dez_pessoas": "145.00",
-        "valor_acima_dez_pessoas": "14.50",
-        "descricao_resumida": "PASSEIO DE CONTEMPLAÇÃO:  Contato direto com a natureza no alto da serra.",
-        "fotos1": "static/img/crepusculo_mirante_arara1.png",
-        "fotos2": "static/img/crepusculo_mirante_arara2.png",
-        "fotos3": "static/img/crepusculo_mirante_arara3.png",
-        "categoria": "Mirantes e Paisagens",
-        "grau_dificuldade": "Facil",
-        "distancia": "12",
-        "tempo_passeio": "2"
-    },
-
-    {
-        "id": "11",
-        "nome": "Parque Ambiental Pirapora",
-        "descricao": "PASSEIO CONTEMPLATIVO: ACESSO: Um passeio a pé pela história, ecologia,  com muitas revelações nas explanações dos guias de turismo credenciados e experientes, além de uma exuberante paisagem em uma reserva ambiental a cerca de 600 m do centro da cidade. DURAÇÃO DO PASSEIO: Cerca de 02 horas. PERÍODO BOM PARA ESTE PASSEIO: O ANO TODO. GRAU DE DIFICULDADE: LEVE DISTANCIA DA CIDADE: 600M INICIAR SEMPRE PELA MANHÃ RECOMENDADO SEMPRE CONTRATAR GUIAS DE TURISMO CREDENCIADOS, CALÇADOS E ROUPAS ADEQUADOS PARA TRILHAS, LANCHE, E BASTANTE ÁGUA P/ BEBER ",
-        "valor_uma_pessoa": "85.00",
-        "valor_duas_cinco_pessoas": "105.00",
-        "valor_seis_dez_pessoas": "130.00",
-        "valor_acima_dez_pessoas": "13.00",
-        "descricao_resumida": "Um passeio a pé pela história e ecologia, além de uma exuberante paisagem em uma reserva ambiental.",
-        "fotos1": "static/img/parque_ambiental_pirapora1.png",
-        "fotos2": "static/img/parque_ambiental_pirapora2.png",
-        "fotos3": "static/img/parque_ambiental_pirapora2.png",
-        "categoria": "Mirantes e Paisagens",
-        "grau_dificuldade": "Facil",
-        "distancia": "0.6",
-        "tempo_passeio": "2"
     },
 
     {
@@ -210,9 +99,9 @@
         "valor_seis_dez_pessoas": "170.00",
         "valor_acima_dez_pessoas": "17.00",
         "descricao_resumida": "PASSEIO CONTEMPLATIVO DE TRILHA ECOLÓGICA, VISTA DE MIRANTE BUCÓLICO.",
-        "fotos1": "static/img/assentamento_salobro1.png",
-        "fotos2": "static/img/assentamento_salobro2.png",
-        "fotos3": "static/img/assentamento_salobro3.png",
+        "fotos1": "/static/img/assentamento_salobro1.png",
+        "fotos2": "/static/img/assentamento_salobro2.png",
+        "fotos3": "/static/img/assentamento_salobro3.png",
         "categoria": "Mirantes e Paisagens",
         "grau_dificuldade": "Facil",
         "distancia": "10",
@@ -228,9 +117,9 @@
         "valor_seis_dez_pessoas": "215.00",
         "valor_acima_dez_pessoas": "21.50",
         "descricao_resumida": "PASSEIO DE AVENTURA: É um local que oferece uma incrível aventura onde se pode contemplar  a formação das rochas mais antigas da região.",
-        "fotos1": "static/img/trilha_canion_apertado_da_hora1.png",
-        "fotos2": "static/img/trilha_canion_apertado_da_hora2.png",
-        "fotos3": "static/img/trilha_canion_apertado_da_hora3.png",
+        "fotos1": "/static/img/trilha_canion_apertado_da_hora1.png",
+        "fotos2": "/static/img/trilha_canion_apertado_da_hora2.png",
+        "fotos3": "/static/img/trilha_canion_apertado_da_hora3.png",
         "categoria": "Mirantes e Paisagens",
         "grau_dificuldade": "Dificil",
         "distancia": "13",
@@ -246,29 +135,11 @@
         "valor_seis_dez_pessoas": "265.00",
         "valor_acima_dez_pessoas": "26.50",
         "descricao_resumida": "PASSEIO DE AVENTURA de onde se tem uma vista magnifica de toda a região, sendo este local, o ponto das maiores altitudes de Pedro II.",
-        "fotos1": "static/img/pedra_leao1.png",
-        "fotos2": "static/img/pedra_leao2.png",
-        "fotos3": "static/img/pedra_leao3.png",
+        "fotos1": "/static/img/pedra_leao1.png",
+        "fotos2": "/static/img/pedra_leao2.png",
+        "fotos3": "/static/img/pedra_leao3.png",
         "categoria": "Mirantes e Paisagens",
         "grau_dificuldade": "Dificil",
-        "distancia": "14",
-        "tempo_passeio": "5"
-    },
-
-    {
-        "id": "15",
-        "nome": "Trilha dos Mirantes",
-        "descricao": "PASSEIO DE ECOTURISMO E AVENTURA ACESSO: De transporte até o Povoado, De onde se inicia a caminhada em trilha médio moderada, passando pelos MIRANTE DO LUIZ JÚLIO, guia cona a História deste icônico Personagem, Pelo MIRANTE DA PEDRA LASCADA, de onde já se tem uma VISTA PRIVILEGIADA da vasta e bucólica paisagem. E no final da caminhada, o MIRANTE DO RETORNO, de onde se tem uma VISTA MAGNIFICA DE TODA A REGIÃO, sendo este local, o ponto das maiores altitudes de Pedro II. DURAÇÃO  DO PASSEIO: Cerca de 05 horas. PERÍODO BOM PARA ESTE PASSEIO: O ANO TODO. GRAU DE DIFICULDADE: MÉDIO MODERADO DISTANTE: 14km INICIAR SEMPRE PELA MANHÃ, OU ATÉ UMAS 15H00 RECOMENDADO SEMPRE CONTRATAR GUIAS DE TURISMO CREDENCIADOS, CALÇADOS E ROUPAS ADEQUADOS PARA TRILHAS, LANCHE, E BASTANTE ÁGUA P/ BEBER",
-        "valor_uma_pessoa": "100.00",
-        "valor_duas_cinco_pessoas": "140.00",
-        "valor_seis_dez_pessoas": "150.00",
-        "valor_acima_dez_pessoas": "15.00",
-        "descricao_resumida": "PASSEIO DE ECOTURISMO E AVENTURA de onde se tem uma VISTA MAGNIFICA DE TODA A REGIÃO, sendo este local, o ponto das maiores altitudes de Pedro II.",
-        "fotos1": "static/img/trilha_mirante1.png",
-        "fotos2": "static/img/trilha_mirante2.png",
-        "fotos3": "static/img/trilha_mirante2.png",
-        "categoria": "Mirantes e Paisagens",
-        "grau_dificuldade": "Medio",
         "distancia": "14",
         "tempo_passeio": "5"
     },
@@ -282,9 +153,9 @@
         "valor_seis_dez_pessoas": "180.00",
         "valor_acima_dez_pessoas": "18.00",
         "descricao_resumida": "PASSEIO CULTURAL E ECOLÓGICO saída para visitar vários sítios arqueológicos com pinturas rupestres, contemplando os registros e vestígios dos povos originários no entorno do povoado.",
-        "fotos1": "static/img/turismo_base_comunitaria1.png",
-        "fotos2": "static/img/turismo_base_comunitaria2.png",
-        "fotos3": "static/img/turismo_base_comunitaria3.png",
+        "fotos1": "/static/img/turismo_base_comunitaria1.png",
+        "fotos2": "/static/img/turismo_base_comunitaria2.png",
+        "fotos3": "/static/img/turismo_base_comunitaria3.png",
         "categoria": "Histórico e Cultural",
         "grau_dificuldade": "Facil",
         "distancia": "10",
@@ -300,9 +171,9 @@
         "valor_seis_dez_pessoas": "265.00",
         "valor_acima_dez_pessoas": "26.50",
         "descricao_resumida": "Visita aos sítios arqueológicos com pinturas rupestres Com lindas e bucólicas formações rochosas, contemplando os registros e vestígios dos povos originários no entorno do povoado.",
-        "fotos1": "static/img/sitio_arqueologico_lapa1.png",
-        "fotos2": "static/img/sitio_arqueologico_lapa2.png",
-        "fotos3": "static/img/sitio_arqueologico_lapa3.png",
+        "fotos1": "/static/img/sitio_arqueologico_lapa1.png",
+        "fotos2": "/static/img/sitio_arqueologico_lapa2.png",
+        "fotos3": "/static/img/sitio_arqueologico_lapa3.png",
         "categoria": "Histórico e Cultural",
         "grau_dificuldade": "Medio",
         "distancia": "57",
@@ -318,15 +189,45 @@
         "valor_seis_dez_pessoas": "205.00",
         "valor_acima_dez_pessoas": "20.50",
         "descricao_resumida": "Visita aos sítios arqueológicos com pinturas rupestres, a contemplar os registros e vestígios dos povos originários no hoje povoado Lapa.",
-        "fotos1": "static/img/sitio_arqueologico_buriti_grande_aquiles1.png",
-        "fotos2": "static/img/sitio_arqueologico_buriti_grande_aquiles2.png",
-        "fotos3": "static/img/sitio_arqueologico_buriti_grande_aquiles3.png",
+        "fotos1": "/static/img/sitio_arqueologico_buriti_grande_aquiles1.png",
+        "fotos2": "/static/img/sitio_arqueologico_buriti_grande_aquiles2.png",
+        "fotos3": "/static/img/sitio_arqueologico_buriti_grande_aquiles3.png",
         "categoria": "Histórico e Cultural",
         "grau_dificuldade": "Medio",
         "distancia": "9",
         "tempo_passeio": "4"
     }
-]
+];
 
+const cardContainer = document.getElementById('cardcontainer');
 
+pontos.forEach(ponto => {
+const card = document.createElement('a');
+card.href = `/paginas/ponto.html#${ponto.id}`;
+card.style.textDecoration = 'none';
 
+card.innerHTML = `
+    <div class="card">
+    <!-- card-header -->
+    <div class="card-header">
+        <img 
+        src="/static/img/${ponto.fotos1}" 
+        data-src="${ponto.fotos1}" 
+        class="card-img lazyload lazyloading lazyloaded" 
+        />
+    </div>
+    <!-- card-header -->
+
+    <!-- card-body -->
+    <div class="cartao-body">
+        <h2 class="card-titulo">${ponto.nome}</h2>
+        <p class="card-texto">
+        ${ponto.descricao_resumida}
+        </p>
+    </div>
+    <!-- card-body -->
+    </div>
+`;
+
+cardContainer.appendChild(card);
+});
